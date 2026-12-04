@@ -554,6 +554,19 @@ p,li,.cap,.sec-note{text-wrap:pretty}
 .wf-donut{align-self:center;justify-self:center;width:96px;height:96px;border-radius:50%;background:conic-gradient(#9AA3AF 0 45%,#C9CED6 45% 75%,#E3E6EA 75%);-webkit-mask:radial-gradient(circle,transparent 40%,#000 41%);mask:radial-gradient(circle,transparent 40%,#000 41%)}
 .wf-legend{display:flex;gap:1rem;font-size:.75rem;color:var(--mute)}
 @media(max-width:700px){.dash2{grid-template-columns:1fr}.d-arrow{transform:rotate(90deg);justify-self:center}}
+
+/* round 3: larger nav, about and grades */
+.nav{font-size:1.0625rem;gap:2rem}
+.pill{font-size:1rem;padding:.55rem 1.15rem}
+.mark{font-size:1.3rem}
+.prof-say{font-size:clamp(1.7rem,3vw,2.75rem);max-width:26ch}
+.prof-k{font-size:1rem}
+.prof-side{gap:2.25rem}
+.prof-side h3{font-size:.875rem;margin-bottom:.8rem}
+.chips{gap:.6rem}
+.chips span{font-size:1.0625rem;padding:.5rem 1rem}
+.chips span b{padding:.05rem .5rem;margin-right:.55rem}
+@media(max-width:880px){.nav{font-size:2.2rem}.chips span{font-size:.9375rem;padding:.4rem .8rem}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -979,9 +992,9 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- PROFILE -->
 <section class="sec" id="profile">
   <div class="prof">
-    <div class="prof-main"><p class="prof-k">About</p><p class="prof-say" data-reveal>I study Robotics &amp; Mechatronics at Nanyang Polytechnic and graduate in 2027. I like finding work people still do by hand, and <mark>building tools that do it for them.</mark></p></div>
+    <div class="prof-main"><p class="prof-k">About</p><p class="prof-say" data-reveal>Robotics &amp; Mechatronics at Nanyang Polytechnic, class of 2027. From sales orders to customer support to my own watch business, I find the slow, manual steps and <mark>replace them with tools that work.</mark></p></div>
     <div class="prof-side">
-      <div data-reveal><h3>Selected grades</h3><div class="chips"><span><b>D</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing &amp; Programming</span></div></div>
+      <div data-reveal><h3>Selected grades</h3><div class="chips"><span><b>A+</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing &amp; Programming</span></div></div>
       <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span></div></div>
       <div data-reveal><h3>Skills</h3><div class="chips soft"><span>Python</span><span>HTML/CSS/JS</span><span>Flask</span><span>C++</span><span>Power Automate</span><span>Apps Script</span><span>Excel</span><span>PLC</span><span>Microcontrollers</span><span>IoT</span><span>Inventor CAD</span><span>Technical writing</span><span>Pricing</span><span>Negotiation</span></div></div>
     </div>
