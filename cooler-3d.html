@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban Cooler, 3D view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0F3; --panel:#FFFFFF; --ink:#1F2933; --muted:#5B6470; --line:#DDE1E6; --red:#C8202B; --note:#FFF4D6; --noteink:#5E4600;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1A1D21; --panel:#23272C; --ink:#E8EBEE; --muted:#A3ABB4; --line:#353A41; --red:#E0464F; --note:#3A3220; --noteink:#F0D89A; } }
+:root[data-theme="dark"]{ --bg:#1A1D21; --panel:#23272C; --ink:#E8EBEE; --muted:#A3ABB4; --line:#353A41; --red:#E0464F; --note:#3A3220; --noteink:#F0D89A; }
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Source Sans 3",Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45}
+.wrap{display:grid;grid-template-columns:1fr 340px;height:100%}
+.stage{position:relative;min-height:360px}
+#c{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#c:active{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;color:var(--muted);pointer-events:none}
+.tools{position:absolute;left:14px;top:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:1px solid var(--line)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:22px 20px;overflow-y:auto}
+h1{font-size:22px;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px}
+.dims div{border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.dims b{display:block;font-size:17px}
+.dims span{font-size:12.5px;color:var(--muted)}
+ul{list-style:none;padding:0;margin:0 0 16px;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:9px 2px}
+li input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--ink)}
+li button{all:unset;cursor:pointer;display:block}
+li button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+li b{display:block;font-weight:700}
+li.on b{color:var(--red)}
+li span{display:block;color:var(--muted);font-size:14px}
+.note{background:var(--note);color:var(--noteink);border-radius:8px;padding:10px 12px;font-size:14px;margin:0}
+.note+.note{margin-top:8px}
+@media (max-width:820px){
+  .wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
+  .stage{height:62vh}
+  aside{border-left:0;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the Urban Cooler. Drag to rotate, scroll or pinch to zoom."></canvas>
+    <div class="tools">
+      <span class="seg" role="group" aria-label="Supports">
+        <button type="button" id="castors" aria-pressed="true">Castors</button>
+        <button type="button" id="pads" aria-pressed="false">Rubber pads</button>
+      </span>
+      <button type="button" id="rigBtn" aria-pressed="false">Show lifting rig</button>
+      <button type="button" id="explode" aria-pressed="false">Separate parts</button>
+      <button type="button" id="reset">Reset view</button>
+    </div>
+    <p class="hint">Drag to rotate. Scroll or pinch to zoom. Tap a part to name it.</p>
+  </div>
+  <aside>
+    <h1>Urban Cooler</h1>
+    <p class="sub">Full unit with every main part. Tick a box to hide or show it. Tap a name to highlight it.</p>
+    <div class="dims">
+      <div><b>2460</b><span>mm high, on castors</span></div>
+      <div><b>1320</b><span>× 1320 mm footprint</span></div>
+      <div><b>380 kg</b><span>dry weight</span></div>
+    </div>
+    <ul id="parts"></ul>
+    <p class="note"><b>Checked against the drawings.</b> Overall size, section heights (castors, base rail, fan housing, blower, base band, casing, top cap), leg positions and louver panel sizes follow the side view on the hoisting sheet. Shapes of the top cap, corner door, pads and rubber mounts follow the 3D CAD views. Louver slat count, screws and hardware are approximate.</p>
+    <p class="note"><b>Verify:</b> the stand has braces on two opposite sides, so the fan is shown sliding out of one of the open faces, with the electrical panel on that face. Which open face, and which corner has the plumbing door, should be confirmed with the service team.</p>
+  </aside>
+</div>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('c');
+  if (!window.THREE){ canvas.parentNode.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:40% 20px auto;text-align:center">The 3D viewer could not load. Check your connection and refresh.</p>'); return; }
+
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 1, 10, 40000);
+  var controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, canvas) : null;
+  if (controls){ controls.enableDamping = true; controls.minDistance = 900; controls.maxDistance = 14000; controls.maxPolarAngle = Math.PI*0.64; }
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7d858e, 0.7));
+  var key = new THREE.DirectionalLight(0xffffff, 0.85); key.position.set(3000, 5200, 2600); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  var sc = key.shadow.camera; sc.left = -2600; sc.right = 2600; sc.top = 3600; sc.bottom = -2000; sc.near = 100; sc.far = 14000;
+  key.shadow.bias = -0.0004; scene.add(key);
+  var fill = new THREE.DirectionalLight(0xdfe6ff, 0.35); fill.position.set(-3500, 2200, -1800); scene.add(fill);
+
+  var floor = new THREE.Mesh(new THREE.CircleGeometry(4200, 64), new THREE.ShadowMaterial({opacity:0.16}));
+  floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  var grid = new THREE.GridHelper(6000, 30, 0x9aa1a9, 0xc9ced4); grid.material.transparent = true; grid.material.opacity = 0.3; grid.position.y = 1; scene.add(grid);
+
+  // ---------- materials
+  function mat(hex, metal, rough, extra){ var m = new THREE.MeshStandardMaterial(Object.assign({color:hex, metalness:metal, roughness:rough}, extra||{})); m.color.convertSRGBToLinear(); return m; }
+  var M = {
+    casing: mat(0xA8AEC0, 0.25, 0.45), band: mat(0x9AA0B3, 0.25, 0.5), cap: mat(0xB0B6C7, 0.25, 0.42),
+    louver: mat(0xBEC3D0, 0.3, 0.45), pad: mat(0x1B1D21, 0.1, 0.8), steel: mat(0xB9C0C7, 0.75, 0.32),
+    frame: mat(0xD3D8DD, 0.45, 0.3), black: mat(0x24272B, 0.2, 0.7), blue: mat(0x3E4FB8, 0.35, 0.4),
+    fan: mat(0xC6CBEA, 0.4, 0.4), rubber: mat(0x222529, 0, 0.88), wheel: mat(0x9E2A2F, 0.1, 0.6),
+    copper: mat(0xB8713D, 0.7, 0.35), hose: mat(0x8CC7BE, 0.1, 0.5), brass: mat(0xC9A23B, 0.8, 0.3), panelDoor: mat(0x9FA5B8, 0.25, 0.48)
+  };
+
+  // ---------- helpers
+  function rr(w, d, r){ var s = new THREE.Shape(), x = -w/2, y = -d/2;
+    s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r); s.lineTo(x+w, y+d-r); s.quadraticCurveTo(x+w, y+d, x+w-r, y+d);
+    s.lineTo(x+r, y+d); s.quadraticCurveTo(x, y+d, x, y+d-r); s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y); return s; }
+  function prism(shape, y0, h, m, bevel, taperTo){  // extrude a footprint upward from y0
+    var g = new THREE.ExtrudeGeometry(shape, {depth:h, bevelEnabled:!!bevel, bevelThickness:bevel||0, bevelSize:bevel||0, bevelSegments:4, curveSegments:28, steps: taperTo ? 6 : 1});
+    g.rotateX(-Math.PI/2);
+    if (taperTo){ var p = g.attributes.position; for (var i = 0; i < p.count; i++){ var t = Math.max(0, Math.min(1, p.getY(i)/h)); var k = 1 + (taperTo-1)*t; p.setX(i, p.getX(i)*k); p.setZ(i, p.getZ(i)*k); } g.computeVertexNormals(); }
+    var o = new THREE.Mesh(g, m); o.position.y = y0; o.castShadow = o.receiveShadow = true; return o; }
+  function box(w, h, d, m, x, y, z){ var o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x||0, y||0, z||0); o.castShadow = o.receiveShadow = true; return o; }
+  function cyl(rt, rb, h, m, x, y, z, seg){ var o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg||40), m); o.position.set(x||0, y||0, z||0); o.castShadow = o.receiveShadow = true; return o; }
+  function tube(points, r, m){ var c = new THREE.CatmullRomCurve3(points.map(function(p){ return new THREE.Vector3(p[0], p[1], p[2]); }), false, 'catmullrom', 0.05);
+    var o = new THREE.Mesh(new THREE.TubeGeometry(c, 60, r, 10, false), m); o.castShadow = true; return o; }
+
+  // faces: unit normal + rotation so local +Z points outward
+  var FACES = { px:{n:[1,0,0], ry:Math.PI/2}, nx:{n:[-1,0,0], ry:-Math.PI/2}, pz:{n:[0,0,1], ry:0}, nz:{n:[0,0,-1], ry:Math.PI} };
+  function onFace(obj, f, dist){ var F = FACES[f]; var g = new THREE.Group(); g.rotation.y = F.ry; obj.position.z += dist; g.add(obj); return g; }
+
+  // ---------- model. Heights (mm, on castors): castors 0-225, stand 225-890, base band 890-1150, casing 1150-2280, top cap 2280-2460.
+  var unit = new THREE.Group(); scene.add(unit);
+  var PARTS = [];
+  function part(id, name, desc, obj, ex, parent){ obj.userData.part = id; var p = {id:id, name:name, desc:desc, obj:obj, ex:ex, home:obj.position.clone()}; (parent||unit).add(obj); PARTS.push(p); return p; }
+
+  // casing (main body)
+  var casing = new THREE.Group();
+  casing.add(prism(rr(1300, 1300, 190), 1150, 1130, M.casing));
+  [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function(d){ for (var i = 0; i < 6; i++){  // screw rows either side of each opening
+    [-520, -440, 440, 520].forEach(function(o){ var x = d[0] ? d[0]*651 : o, z = d[1] ? d[1]*651 : o; if (d[0]) z = o; var s = cyl(6, 6, 3, M.black, x, 1300 + i*190, z, 10); s.rotation[d[0] ? 'z' : 'x'] = Math.PI/2; casing.add(s); }); } });
+  part('casing', 'Casing', 'Main body shell with rounded corners. Holds the cooling pads behind the air-intake louvers.', casing, {y:650});
+
+  // cooling pads (behind louvers) on the 3 intake faces
+  var pads = new THREE.Group();
+  ['px', 'nx', 'pz'].forEach(function(f){ [1435, 1995].forEach(function(y){
+    var p = new THREE.Group(); var core = box(736, 526, 12, M.pad, 0, y, 0); p.add(core);
+    for (var i = -360; i <= 360; i += 15){ p.add(box(5, 526, 14, M.black, i, y, 0)); }
+    pads.add(onFace(p, f, 646)); }); });
+  part('pads', 'Cooling pads', 'Black finned pads behind each louver panel. Two per intake face.', pads, {y:650, out:220});
+
+  // louver panels (air intake), 3 faces x 2
+  var louvers = new THREE.Group();
+  ['px', 'nx', 'pz'].forEach(function(f){ [1435, 1995].forEach(function(y){
+    var p = new THREE.Group();
+    p.add(box(740, 530, 14, M.louver, 0, y, 0));
+    var fr = [box(740, 22, 26, M.casing, 0, y+254, 6), box(740, 22, 26, M.casing, 0, y-254, 6), box(22, 530, 26, M.casing, -359, y, 6), box(22, 530, 26, M.casing, 359, y, 6), box(16, 500, 22, M.casing, -120, y, 6), box(16, 500, 22, M.casing, 120, y, 6)];
+    fr.forEach(function(o){ p.add(o); });
+    for (var j = -232; j <= 232; j += 29){ var s = box(700, 6, 26, M.louver, 0, y + j, 12); s.rotation.x = -0.6; p.add(s); }
+    louvers.add(onFace(p, f, 660)); }); });
+  part('louvers', 'Air intake louvers', 'Louvered grilles on three faces. Air is drawn in through them and through the pads.', louvers, {y:650, out:520});
+
+  // electrical panel door on the -Z face (fan removal side; the braced sides cannot be the removal side)
+  var elec = new THREE.Group();
+  (function(){ var d = new THREE.Group(); d.add(box(560, 760, 18, M.panelDoor, 0, 1715, 0));
+    d.add(box(530, 730, 6, M.casing, 0, 1715, 10)); d.add(box(26, 110, 24, M.black, 220, 1715, 20));
+    d.add(box(140, 60, 4, mat(0xF2F2F2, 0, 0.6), -150, 1990, 14));
+    elec.add(onFace(d, 'nz', 659)); })();
+  part('elec', 'Electrical panel door', 'Access to the electrical panel. Keep clear for servicing.', elec, {y:650, out:380});
+
+  // plumbing corner door with water pipes (corner +X +Z, near the drain valve)
+  var plumb = new THREE.Group();
+  (function(){ var c = 655 - 190, r = 190;
+    var arc = new THREE.Mesh(new THREE.CylinderGeometry(r+10, r+10, 1090, 24, 1, true, 0, Math.PI/2), M.panelDoor);
+    arc.material = M.panelDoor.clone(); arc.material.side = THREE.DoubleSide; arc.position.set(c, 1715, c); arc.castShadow = true; plumb.add(arc);
+    plumb.add(tube([[c+40,1180,c+40],[c+60,1500,c+30],[c+50,1900,c+50],[c+40,2240,c+40]], 14, M.copper));
+    plumb.add(tube([[c+90,1180,c-10],[c+100,1600,c],[c+80,2200,c-20],[c+20,2250,c-60]], 11, M.hose));
+    plumb.add(cyl(26, 26, 60, M.brass, c+50, 1560, c+30, 16)); })();
+  part('plumbing', 'Plumbing corner door', 'Hinged corner cover over the water supply pipes.', plumb, {y:650, out:300, dir:[0.7, 0, 0.7]});
+
+  // base band
+  var band = new THREE.Group();
+  band.add(prism(rr(1320, 1320, 200), 890, 260, M.band, 6));
+  band.add(box(700, 180, 12, M.panelDoor, 0, 1010, 664));
+  band.add(cyl(18, 18, 60, M.brass, 600, 920, 600, 16)); // drain valve
+  part('band', 'Base band', 'Lower body section with the water tank access panel and the drain valve at one corner.', band, {y:430});
+
+  // top cap with exhaust fan grille
+  var cap = new THREE.Group();
+  cap.add(prism(rr(1320, 1320, 200), 2280, 90, M.cap, 5));
+  cap.add(prism(rr(1316, 1316, 200), 2370, 72, M.cap, 0, 0.72));
+  cap.add(cyl(400, 425, 18, M.cap, 0, 2451, 0, 64));
+  part('cap', 'Top cap', 'Rounded roof of the unit with the exhaust air outlet.', cap, {y:900});
+
+  var grille = new THREE.Group();
+  grille.add(cyl(360, 360, 6, M.black, 0, 2458, 0, 64));
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(360, 14, 10, 64), M.blue); ring.rotation.x = Math.PI/2; ring.position.y = 2461; grille.add(ring);
+  for (var rI = 1; rI <= 4; rI++){ var t = new THREE.Mesh(new THREE.TorusGeometry(rI*75, 4, 6, 48), M.blue); t.rotation.x = Math.PI/2; t.position.y = 2461; grille.add(t); }
+  for (var a = 0; a < 6; a++){ var sp = box(720, 8, 14, M.blue, 0, 2462, 0); sp.rotation.y = a*Math.PI/6; grille.add(sp); }
+  grille.add(cyl(55, 55, 16, M.blue, 0, 2464, 0, 24));
+  part('grille', 'Exhaust fan grille', 'Blue guard over the air outlet on top. Keep 500 mm clear above.', grille, {y:1150});
+
+  // stand frame (side view: legs 50 mm at the corners, 185-890; bottom frame rail 228-287; top rail 850-890)
+  var stand = new THREE.Group();
+  var L = 550;
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(c){ stand.add(box(50, 705, 50, M.frame, c[0]*L, 537.5, c[1]*L)); });
+  [[257.5, 60, 50], [870, 40, 40]].forEach(function(r){ var y = r[0], h = r[1], d = r[2];
+    stand.add(box(2*L+50, h, d, M.frame, 0, y, L)); stand.add(box(2*L+50, h, d, M.frame, 0, y, -L));
+    stand.add(box(d, h, 2*L+50, M.frame, L, y, 0)); stand.add(box(d, h, 2*L+50, M.frame, -L, y, 0)); });
+
+  // side braces on the +X face (as on the real stand)
+  (function(){ var bm = M.frame, X = L;
+    function member(a, b, t){ var A = new THREE.Vector3(a[0],a[1],a[2]), B = new THREE.Vector3(b[0],b[1],b[2]); var d = B.clone().sub(A);
+      var o = new THREE.Mesh(new THREE.BoxGeometry(t, d.length(), t), bm); o.position.copy(A).add(B).multiplyScalar(0.5);
+      o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize()); o.castShadow = o.receiveShadow = true; return o; }
+    // two triangles with the bottom side rail, as on the real stand
+    [L, -L].forEach(function(X){                                   // same on both braced sides (confirmed)
+      stand.add(member([X, 860, -L + 20], [X, 287, -300], 40));   // back triangle: back leg top to the rail
+      stand.add(member([X, 470, L - 20], [X, 287, 220], 40));     // front triangle: front leg mid-height to the rail
+    });
+  })();
+  part('stand', 'Stand frame', 'Stainless legs at the four corners, a bottom frame rail all round (where slings pass when hoisting), a top rail under the body and two triangular braces on each of the two opposite sides.', stand, {y:200});
+
+  // fan module (side view: housing 970 wide x 310-740, blower drum 670 dia x 470-650, motor 290 dia x 410-470).
+  // Slides out towards -Z, the side without braces.
+  var fanM = new THREE.Group();
+  (function(){ var W = 970, y0 = 310, y1 = 740, h = y1 - y0, ym = (y0 + y1)/2, e = 30;
+    [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(function(c){ fanM.add(box(e, h, e, M.frame, c[0]*(W/2 - e/2), ym, c[1]*(W/2 - e/2))); });
+    [y0 + e/2, y1 - e/2].forEach(function(y){ fanM.add(box(W, e, e, M.frame, 0, y, W/2 - e/2)); fanM.add(box(W, e, e, M.frame, 0, y, -W/2 + e/2));
+      fanM.add(box(e, e, W, M.frame, W/2 - e/2, y, 0)); fanM.add(box(e, e, W, M.frame, -W/2 + e/2, y, 0)); });
+    var pl = new THREE.Shape(); var r = rr(W, W, 30); pl = r; var hole = new THREE.Path(); hole.absarc(0, 0, 330, 0, Math.PI*2, true); pl.holes.push(hole);
+    fanM.add(prism(pl, y1 - 12, 12, M.black));                       // mounting plate with fan inlet
+    var drum = new THREE.Group();
+    drum.add(cyl(335, 335, 14, M.fan, 0, 643, 0, 48)); drum.add(cyl(335, 335, 14, M.fan, 0, 477, 0, 48));
+    for (var b = 0; b < 30; b++){ var ang = b/30*Math.PI*2; var bl = box(80, 152, 6, M.fan, Math.cos(ang)*290, 560, Math.sin(ang)*290); bl.rotation.y = -ang + 0.5; drum.add(bl); }
+    drum.add(cyl(145, 145, 60, M.steel, 0, 440, 0, 32));
+    fanM.add(drum);
+  })();
+  part('fan', 'Fan module', 'Blower and motor under the casing. Slides out sideways for removal (keep 1000 mm clear on that side).', fanM, {y:0, sidez:-1100});
+
+  // supports: castors or rubber pads
+  var castorG = new THREE.Group(), padG = new THREE.Group();
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(c){
+    var x = c[0]*L, z = c[1]*L;
+    castorG.add(box(100, 14, 100, M.steel, x, 178, z));
+    castorG.add(cyl(22, 22, 20, M.steel, x, 161, z, 16));
+    castorG.add(box(12, 100, 60, M.steel, x - 32, 110, z)); castorG.add(box(12, 100, 60, M.steel, x + 32, 110, z));
+    var w = cyl(52, 52, 40, M.wheel, x, 52, z, 32); w.rotation.z = Math.PI/2; castorG.add(w);
+    var hub = cyl(16, 16, 76, M.steel, x, 52, z, 16); hub.rotation.z = Math.PI/2; castorG.add(hub);
+    // rubber pad mount, floor at y=0 when pads are fitted (unit lowered 105 mm so the leg sits on the pad plate)
+    var f = prism(rr(200, 100, 44), 0, 10, M.rubber, 2); f.position.set(x, 0, z); f.rotation.y = Math.PI/4 * c[0]*c[1]; padG.add(f);
+    padG.add(cyl(38, 44, 54, M.rubber, x, 39, z, 40));
+    var pl = prism(rr(140, 140, 16), 66, 12, M.steel, 1.5); pl.position.set(x, 66, z); padG.add(pl);
+    padG.add(box(64, 32, 64, M.steel, x, 96, z));
+  });
+  var pCast = part('castors', 'Castor wheels', 'Fitted as standard. Can be removed and replaced with rubber pads by the Customer.', castorG, {y:0});
+  var pPad = part('rubberpads', 'Rubber pads', 'Optional anti-vibration mounts with a steel plate, rubber body and base flange with 2 anchor holes.', padG, {y:0}, scene);
+
+
+  // ---------- lifting rig: crane hook, 2 top slings, yellow spreader beam, shackles, 4 straight webbing legs under the base frame
+  var rigG = new THREE.Group();
+  (function(){
+    var YEL = mat(0xF2B705, 0.35, 0.45), STRAP = mat(0xF7C82A, 0.05, 0.75), EDGE = mat(0xA87C00, 0.05, 0.8), SHK = mat(0x7A8088, 0.8, 0.3);
+    function strap(a, b, w){ var A = new THREE.Vector3(a[0],a[1],a[2]), B = new THREE.Vector3(b[0],b[1],b[2]); var d = B.clone().sub(A), len = d.length();
+      var o = new THREE.Mesh(new THREE.BoxGeometry(w||48, len, 7), STRAP); o.position.copy(A).add(B).multiplyScalar(0.5);
+      o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize()); o.castShadow = true;
+      var e = new THREE.Mesh(new THREE.BoxGeometry((w||48)+8, len, 4), EDGE); o.add(e); return o; }
+    function shackle(x, y, z){ var g = new THREE.Group(); var bow = new THREE.Mesh(new THREE.TorusGeometry(26, 7, 8, 20, Math.PI), SHK); bow.rotation.z = Math.PI; bow.position.y = 0; g.add(bow);
+      g.add(cyl(6, 6, 70, SHK, 0, 0, 0, 10)); g.children[1].rotation.z = Math.PI/2; g.position.set(x, y, z); return g; }
+    var RAILB = 228;                     // underside of the bottom rail of the stand
+    var PX = 470, PZ = 550;              // pick points under the base frame, inboard of the legs
+    var BH = 1400, BY = 2460 + 450;      // beam half-length (long enough for the legs to clear the casing) and centre height
+    var beam = box(2*BH + 160, 110, 120, YEL, 0, BY, 0); rigG.add(beam);
+    rigG.add(box(2*BH + 140, 8, 124, mat(0xC99400, 0.35, 0.5), 0, BY, 0));
+    [-BH, BH].forEach(function(x){ rigG.add(box(70, 50, 30, YEL, x, BY - 80, 0)); rigG.add(shackle(x, BY - 120, 0)); });
+    [-500, 500].forEach(function(x){ rigG.add(box(80, 70, 26, YEL, x, BY + 90, 0)); });
+    var HY = BY + 125 + 1400;
+    [-500, 500].forEach(function(x){ rigG.add(strap([x, BY + 120, 0], [0, HY, 0], 44)); });
+    // hook and block
+    rigG.add(box(240, 280, 160, mat(0xE2A40C, 0.3, 0.5), 0, HY + 230, 0));
+    rigG.add(cyl(9, 9, 1600, mat(0x30343A, 0.6, 0.4), -55, HY + 1170, 0, 8)); rigG.add(cyl(9, 9, 1600, mat(0x30343A, 0.6, 0.4), 55, HY + 1170, 0, 8));
+    var hk = new THREE.Mesh(new THREE.TorusGeometry(55, 16, 10, 24, Math.PI*1.4), mat(0x30343A, 0.6, 0.4)); hk.position.set(0, HY + 30, 0); hk.rotation.z = -Math.PI*0.2; rigG.add(hk);
+    rigG.add(cyl(14, 14, 70, mat(0x30343A, 0.6, 0.4), 0, HY + 110, 0, 10));
+    // 4 sling legs: from each beam end, two legs to the front and back pick points (as in the reference photos)
+    [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sz){
+      rigG.add(strap([sx*BH, BY - 150, 0], [sx*PX, RAILB, sz*PZ]));
+      var under = box(56, 10, 90, STRAP, sx*PX, RAILB - 6, sz*PZ); rigG.add(under);   // webbing passing under the rail
+    }); });
+  })();
+  var pRig = part('rig', 'Lifting rig', 'Crane hook, two top slings, yellow spreader beam and 4 straight sling legs passing under the base frame. Beam length to be set in the lifting plan.', rigG, {y:0});
+
+  // ---------- part list
+  var list = document.getElementById('parts'), selected = null;
+  var order = ['rig','grille','cap','louvers','pads','casing','elec','plumbing','band','fan','stand','castors','rubberpads'];
+  order.forEach(function(id){ var p = PARTS.filter(function(q){ return q.id === id; })[0];
+    var li = document.createElement('li'); var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; cb.setAttribute('aria-label', 'Show ' + p.name);
+    var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<b>' + p.name + '</b><span>' + p.desc + '</span>';
+    cb.addEventListener('change', function(){ p.visible = cb.checked; applyVis(); });
+    b.addEventListener('click', function(){ select(selected === p ? null : p); });
+    p.li = li; p.cb = cb; p.visible = true; li.appendChild(cb); li.appendChild(b); list.appendChild(li); });
+
+  var usePads = false;
+  function applyVis(){ PARTS.forEach(function(p){ var ok = p.visible; if (p.id === 'castors') ok = ok && !usePads; if (p.id === 'rubberpads') ok = ok && usePads; p.obj.visible = ok; });
+    pCast.li.style.display = usePads ? 'none' : ''; pPad.li.style.display = usePads ? '' : 'none'; }
+
+  function tint(p, mode){ p.obj.traverse(function(o){ if (!o.isMesh) return; if (!o.userData.base) o.userData.base = o.material;
+    if (mode === null){ o.material = o.userData.base; return; }
+    var m = o.userData.base.clone(); if (mode){ m.emissive = new THREE.Color(0xC8202B); m.emissiveIntensity = 0.35; } else { m.transparent = true; m.opacity = 0.14; m.depthWrite = false; } o.material = m; }); }
+  function select(p){ selected = p; PARTS.forEach(function(q){ tint(q, p ? q === p : null); q.li.classList.toggle('on', q === p); }); }
+
+  var ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), down = null;
+  canvas.addEventListener('pointerdown', function(e){ down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', function(e){
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    var r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+    ray.setFromCamera(ptr, camera);
+    var vis = PARTS.filter(function(p){ return p.obj.visible; }).map(function(p){ return p.obj; });
+    var hits = ray.intersectObjects(vis, true).filter(function(h){ return !h.object.material.transparent || selected === null; });
+    if (!hits.length){ select(null); return; }
+    var o = hits[0].object; while (o && !o.userData.part) o = o.parent;
+    var p = PARTS.filter(function(q){ return q.obj === o; })[0];
+    select(p === selected ? null : p);
+    if (p && p.li.scrollIntoView) p.li.scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
+
+  // ---------- controls
+  var rigOn = false, rigT = 0, rigBtn = document.getElementById('rigBtn');
+  function setRig(on){ rigOn = on; pRig.visible = on; pRig.cb.checked = on; rigBtn.setAttribute('aria-pressed', String(on)); rigBtn.textContent = on ? 'Hide lifting rig' : 'Show lifting rig';
+    if (on && exploded) exBtn.click(); applyVis(); }
+  rigBtn.addEventListener('click', function(){ setRig(!rigOn); });
+  pRig.cb.addEventListener('change', function(){ setRig(pRig.cb.checked); });
+  var bC = document.getElementById('castors'), bP = document.getElementById('pads');
+  function setSupport(pads){ usePads = pads; bC.setAttribute('aria-pressed', String(!pads)); bP.setAttribute('aria-pressed', String(pads)); applyVis(); }
+  bC.addEventListener('click', function(){ setSupport(false); }); bP.addEventListener('click', function(){ setSupport(true); });
+
+  var exploded = false, t = 0, drop = 0, prevK = 0, prevR = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var exBtn = document.getElementById('explode');
+  exBtn.addEventListener('click', function(){ exploded = !exploded; if (exploded && rigOn) setRig(false); exBtn.setAttribute('aria-pressed', String(exploded)); exBtn.textContent = exploded ? 'Assemble parts' : 'Separate parts'; });
+
+  var HOME = new THREE.Vector3(3700, 2500, 4400), TARGET = new THREE.Vector3(0, 1200, 0);
+  function resetView(){ var k = prevK, r = prevR; camera.position.copy(HOME); camera.position.y += k*700 + r*1500; if (r) camera.position.add(HOME.clone().sub(TARGET).multiplyScalar(r*0.8)); if (controls){ controls.target.copy(TARGET); controls.target.y += k*700 + r*1500; controls.update(); } else camera.lookAt(TARGET); }
+  document.getElementById('reset').addEventListener('click', resetView);
+  pRig.visible = false; pRig.cb.checked = false; resetView(); applyVis();
+
+  function resize(){ var w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio();
+    if (canvas.width !== Math.floor(w*pr) || canvas.height !== Math.floor(h*pr)){ renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); } }
+  function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; }
+  function step(v, goal, sp){ return reduce ? goal : v + Math.sign(goal - v)*Math.min(Math.abs(goal - v), sp); }
+  var last = performance.now();
+
+  function frame(){
+    resize();
+    var now = performance.now(), dt = Math.min((now - last)/1000, 0.25); last = now;
+    t = step(t, exploded ? 1 : 0, dt/1.1); drop = step(drop, usePads ? 1 : 0, dt/0.5);
+    var k = ease(t);
+    rigT = step(rigT, rigOn ? 1 : 0, dt/0.9); var rk = ease(rigT);
+    if (rk !== prevR){ var dr = rk - prevR; prevR = rk; camera.position.y += dr*1500; if (controls) controls.target.y += dr*1500;
+      var dir2 = camera.position.clone().sub(controls ? controls.target : TARGET); camera.position.add(dir2.multiplyScalar(dr*0.8)); }
+    if (k !== prevK){ var dk = k - prevK; prevK = k; camera.position.y += dk*700; camera.position.multiplyScalar(1); if (controls) controls.target.y += dk*700;
+      var dir = camera.position.clone().sub(controls ? controls.target : TARGET); camera.position.add(dir.multiplyScalar(dk*0.35)); }
+    unit.position.y = -105*ease(drop) + 150*rk;
+    PARTS.forEach(function(p){ var e = p.ex || {}; var o = p.obj;
+      o.position.y = p.home.y + (e.y||0)*k;
+      o.position.x = p.home.x + (e.side||0)*k;
+      if (e.sidez) o.position.z = p.home.z + e.sidez*k;
+      if (e.out){ var d = e.dir || null;
+        if (d){ o.position.x = p.home.x + d[0]*e.out*k; o.position.z = p.home.z + d[2]*e.out*k; }
+        else o.children.forEach(function(g){ if (g.isGroup && g.children[0]){ var c = g.children[0]; if (c.userData.z0 === undefined) c.userData.z0 = c.position.z; c.position.z = c.userData.z0 + e.out*k; } }); } });
+    if (controls) controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

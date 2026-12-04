@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales email templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F6F7;
+  --surface: #FFFFFF;
+  --ink: #18262F;
+  --steel: #56656F;
+  --line: #D3DCE0;
+  --accent: #0B7A84;
+  --accent-soft: #DDF0F1;
+  --accent-ink: #FFFFFF;
+  --gap-bg: #FFF4D6;
+  --gap-ink: #7A5A00;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F181D;
+    --surface: #17232A;
+    --ink: #E3EBEE;
+    --steel: #93A3AC;
+    --line: #2A3A43;
+    --accent: #3FB8C2;
+    --accent-soft: #163A3F;
+    --accent-ink: #0F181D;
+    --gap-bg: #3A3014;
+    --gap-ink: #F2D27A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F181D;
+  --surface: #17232A;
+  --ink: #E3EBEE;
+  --steel: #93A3AC;
+  --line: #2A3A43;
+  --accent: #3FB8C2;
+  --accent-soft: #163A3F;
+  --accent-ink: #0F181D;
+  --gap-bg: #3A3014;
+  --gap-ink: #F2D27A;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 48px; }
+header h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+header p { margin: 0 0 24px; color: var(--steel); max-width: 64ch; }
+
+.layout { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .layout { grid-template-columns: 250px 1fr; } }
+@media (min-width: 1180px) { .layout { grid-template-columns: 250px 340px 1fr; } }
+
+nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+nav button {
+  width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink);
+  font: inherit; padding: 9px 12px; border-radius: 6px; cursor: pointer;
+  display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: baseline;
+}
+nav button .n { color: var(--steel); font-variant-numeric: tabular-nums; font-size: 13px; }
+nav button .who { display: block; font-size: 12.5px; color: var(--steel); }
+nav button:hover { background: var(--accent-soft); }
+nav button[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+nav button[aria-current="true"] .n, nav button[aria-current="true"] .who { color: var(--accent-ink); opacity: 0.85; }
+@media (max-width: 899px) {
+  nav ol { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+  nav li { flex: 0 0 auto; }
+  nav button { width: auto; white-space: nowrap; }
+  nav button .who { display: none; }
+}
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.fields h2, .preview h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.fields .hint { color: var(--steel); font-size: 13.5px; margin: 0 0 14px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+}
+.field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.field .eg { font-size: 12px; color: var(--steel); margin-top: 3px; }
+.row-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+.link-btn { background: none; border: 0; color: var(--steel); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 4px 0; }
+.link-btn:hover { color: var(--ink); }
+
+@media (min-width: 900px) and (max-width: 1179px) {
+  .preview { grid-column: 2; }
+}
+.preview { display: flex; flex-direction: column; gap: 12px; }
+.mail { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.mail .to { padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--steel); }
+.mail .subject { padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.mail .body { padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 180px; }
+.gap {
+  background: var(--gap-bg); color: var(--gap-ink); border-radius: 4px;
+  padding: 0 4px; border: 1px dashed currentColor; font-weight: 500;
+}
+.note { font-size: 13.5px; color: var(--steel); background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 0; }
+.note:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  font: inherit; font-weight: 500; border-radius: 6px; padding: 9px 16px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+}
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn:focus-visible, nav button:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { font-size: 13.5px; color: var(--accent); align-self: center; min-height: 1.5em; }
+.missing { font-size: 13px; color: var(--gap-ink); margin: 0; }
+.missing:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mail { transition: border-color .2s; }
+  .mail.flash { border-color: var(--accent); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sales email templates</h1>
+    <p>Pick the step you’re on, fill in the details once, and copy the subject and body into Outlook. Details carry over between steps, and your signature adds the sign-off.</p>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Templates"><ol id="nav"></ol></nav>
+
+    <section class="panel fields" aria-labelledby="fields-title">
+      <h2 id="fields-title">Details</h2>
+      <p class="hint" id="fields-hint"></p>
+      <div id="form"></div>
+      <div class="row-actions"><button class="link-btn" id="clear" type="button">Clear all details</button></div>
+    </section>
+
+    <section class="preview" aria-label="Email preview">
+      <div class="mail" id="mail">
+        <div class="to" id="to"></div>
+        <div class="subject" id="subject"></div>
+        <div class="body" id="body"></div>
+      </div>
+      <p class="missing" id="missing"></p>
+      <p class="note" id="note"></p>
+      <div class="actions">
+        <button class="btn" id="copy-subject" type="button">Copy subject</button>
+        <button class="btn" id="copy-body" type="button">Copy body</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const FIELDS = {
+  customer: { label: "Customer", eg: "e.g. ABC Pte Ltd" },
+  name: { label: "Contact name", eg: "e.g. Mr Tan" },
+  qt: { label: "QT no.", eg: "e.g. QT26XXXXXXXX" },
+  so: { label: "SO no.", eg: "e.g. 26XXXXXXXX" },
+  po: { label: "PO no." },
+  doNo: { label: "DO no." },
+  product: { label: "Product", eg: "e.g. CTC01" },
+  scope: { label: "Scope", eg: "e.g. 1 x CTC01 servicing" },
+  qty: { label: "Qty x model", eg: "e.g. 2 x CTC01" },
+  units: { label: "Unit nos.", eg: "e.g. #245 & #256" },
+  sentDate: { label: "Date quotation was sent" },
+  date: { label: "Date", eg: "e.g. 4 Nov 2026" },
+  time: { label: "Time", eg: "e.g. 2:00 PM – 4:00 PM" },
+  site: { label: "Site / address" },
+  tech: { label: "Technician and contact no." },
+  month: { label: "Month", eg: "e.g. Nov’26" },
+  reason: { label: "What needs fixing", eg: "e.g. the company stamp is missing" },
+  issue: { label: "Issue reported", eg: "e.g. water leakage" },
+  nextAction: { label: "What you’ll do", eg: "e.g. arrange an inspection on 5 Nov" },
+  replyBy: { label: "Reply by" },
+  confirm: { label: "Customer confirms by", options: ["Signed quotation", "Customer PO"] },
+  docType: { label: "Order document", options: ["Signed Quotation", "Customer Purchase Order", "Signed Site Activation & Part Replacement"] },
+  soMode: { label: "Request", options: ["SO only", "SO & DO for collection"] },
+  mtAsk: { label: "Ask Ops Manager to", options: ["Update the job planner", "Arrange the collection"] },
+  activity: { label: "Job type", options: ["Site Activation", "Servicing", "Part Replacement"] },
+  nextStep: { label: "Next update about", options: ["delivery", "collection", "site activation", "servicing"] }
+};
+
+const TEMPLATES = [
+  {
+    id: "approval", title: "Quotation for approval", who: "To Manager",
+    to: "Manager", fields: ["customer", "qt", "scope"],
+    subject: "Quotation for Approval -- {customer}_{qt}",
+    body: () => "Dear Manager,\n\nPlease find attached quotation {qt} for {customer} ({scope}) for your approval.",
+    note: "Send after creating the quotation, updating the SIVI file and making the folder."
+  },
+  {
+    id: "send", title: "Send quotation", who: "To customer",
+    to: "Customer", fields: ["customer", "name", "qt", "product", "scope", "confirm"],
+    subject: "{qt} Airbitat {product} Quotation | {customer}",
+    body: v => "Dear {name},\n\nPlease find attached our quotation {qt} for {scope}.\n\n" +
+      (v.confirm === "Customer PO" ? "To proceed, kindly issue a Purchase Order referencing {qt}." : "To proceed, kindly sign and return the quotation.") +
+      "\n\nDo let me know if you have any questions.",
+    note: v => /taikisha/i.test(v.customer || "") ? "Taikisha requires a Customer PO." : "Check the customer’s SIVI folder for whether they confirm by Customer PO or signed quotation."
+  },
+  {
+    id: "followup", title: "Quotation follow-up", who: "To customer",
+    to: "Customer", fields: ["customer", "name", "qt", "product", "scope", "sentDate"],
+    subject: "{qt} Airbitat {product} Follow-up | {customer}",
+    body: () => "Dear {name},\n\nFollowing up on our quotation {qt} for {scope}, sent on {sentDate}.\n\nMay I check if you have had a chance to review it? Kindly let me know if you need any clarification or revisions."
+  },
+  {
+    id: "resign", title: "Request for re-signature", who: "To customer",
+    to: "Customer", fields: ["customer", "name", "qt", "qty", "reason"],
+    subject: "Request for Re-signature | {qt} | {customer} | {qty}",
+    body: () => "Dear {name},\n\nThank you for returning the signed quotation {qt}. However, {reason}.\n\nKindly re-sign the attached quotation and send it back so we can proceed with your order."
+  },
+  {
+    id: "ack", title: "Acknowledge signed QT or PO", who: "Reply to customer",
+    to: "Customer (reply in their thread)", fields: ["name", "qt", "confirm", "po", "nextStep"],
+    subject: "RE: keep the customer’s subject",
+    body: v => "Dear {name},\n\nWell received your " +
+      (v.confirm === "Customer PO" ? "Purchase Order {po}" : "signed quotation") +
+      " for {qt}, thank you.\n\nWe will proceed with your order and update you on the {nextStep} schedule shortly.",
+    note: "Save the signed QT or PO in the folder and update SIVI before replying. Use Reply so the subject stays the same.",
+    noCopySubject: true
+  },
+  {
+    id: "so", title: "SO request", who: "To Admin and Ops Manager",
+    to: "Admin; Ops Manager", fields: ["customer", "qt", "docType", "po", "soMode", "date", "mtAsk"],
+    subject: "SO Request | {qt} | {customer}",
+    body: v => "Dear Admin,\n\nKindly assist to create SO" +
+      (v.soMode === "SO & DO for collection" ? " & DO for collection on {date}" : "") +
+      "\n\na) Customer Name: {customer}\nb) Quotation: {qt}\nc) " + (v.docType || "Signed Quotation") + ": " +
+      (v.docType === "Customer Purchase Order" ? "PO {po}" : "{qt}_SIGNED") +
+      "\n\nDear Ops Manager,\n\n" +
+      (v.mtAsk === "Arrange the collection" ? "Kindly arrange the collection on {date}." : "Kindly update the job planner."),
+    note: v => v.docType === "Customer Purchase Order"
+      ? "The PO no. must be captured in the SO so it carries to the invoice. Attach the quotation and the PO."
+      : "Attach the quotation and the signed document."
+  },
+  {
+    id: "collection", title: "Collection arrangement", who: "To customer",
+    to: "Customer", fields: ["customer", "name", "so", "qt", "product", "doNo", "qty", "date", "time", "site"],
+    subject: "Collection | SO {so} | {qt} | Airbitat {product} - {customer}",
+    body: () => "Dear {name},\n\nYour order under SO {so} is ready for collection.\n\nDate: {date}\nTime: {time}\nAddress: {site}\nItems: {qty}\n\nKindly share the name and contact number of the person collecting. The DO {doNo} will be signed upon collection."
+  },
+  {
+    id: "schedule", title: "Site activation or servicing", who: "To customer",
+    to: "Customer", fields: ["customer", "name", "month", "qt", "so", "activity", "qty", "units", "site", "date", "time", "tech"],
+    subject: "{month} | {qt} | SO {so} | {customer} | {activity}",
+    body: v => "Dear {name},\n\nWe would like to schedule the " + (v.activity || "Site Activation").toLowerCase() +
+      " for {qty} (Unit {units}) at {site}.\n\nProposed date: {date}\nTime: {time}\nTechnician: {tech}\n\nKindly confirm the date and let us know of any site access requirements, such as permits or security registration."
+  },
+  {
+    id: "rfq", title: "Acknowledge RFQ or fault", who: "Reply to customer",
+    to: "Customer (reply in their thread)", fields: ["name", "issue", "units", "nextAction", "replyBy"],
+    subject: "RE: keep the customer’s subject",
+    body: () => "Dear {name},\n\nThank you for your email regarding {issue} on Unit {units}.\n\nWe have noted it and will {nextAction}. We will revert by {replyBy}.\n\nTo help us check, kindly share photos of the unit and the serial numbers.",
+    noCopySubject: true
+  }
+];
+
+const STORE_KEY = "sales-templates-v1";
+let values = {};
+try { values = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { values = {}; }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(values)); } catch (e) {} }
+
+let current = TEMPLATES[0];
+try {
+  const h = location.hash.replace("#", "");
+  const found = TEMPLATES.find(t => t.id === h);
+  if (found) current = found;
+} catch (e) {}
+
+const $ = id => document.getElementById(id);
+
+function defaultFor(key) {
+  const f = FIELDS[key];
+  return f.options ? f.options[0] : "";
+}
+function val(key) {
+  const v = values[key];
+  return v === undefined || v === null || v === "" ? (FIELDS[key].options ? defaultFor(key) : "") : v;
+}
+
+function renderNav() {
+  const ol = $("nav");
+  ol.innerHTML = "";
+  TEMPLATES.forEach((t, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-current", t === current ? "true" : "false");
+    b.innerHTML = `<span class="n">${i + 1}</span><span>${t.title}<span class="who">${t.who}</span></span>`;
+    b.addEventListener("click", () => { current = t; try { history.replaceState(null, "", "#" + t.id); } catch (e) {} renderAll(); });
+    li.appendChild(b);
+    ol.appendChild(li);
+  });
+}
+
+function renderForm() {
+  const form = $("form");
+  form.innerHTML = "";
+  $("fields-hint").textContent = "Only the details this email needs.";
+  current.fields.forEach(key => {
+    const f = FIELDS[key];
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    const id = "f-" + key;
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = f.label;
+    wrap.appendChild(label);
+    let input;
+    if (f.options) {
+      input = document.createElement("select");
+      f.options.forEach(o => { const op = document.createElement("option"); op.value = o; op.textContent = o; input.appendChild(op); });
+      input.value = val(key);
+    } else {
+      input = document.createElement("input");
+      input.type = "text";
+      input.value = values[key] || "";
+      input.autocomplete = "off";
+    }
+    input.id = id;
+    input.addEventListener("input", () => { values[key] = input.value; save(); renderPreview(); });
+    input.addEventListener("change", () => { values[key] = input.value; save(); renderPreview(); });
+    wrap.appendChild(input);
+    if (f.eg) { const eg = document.createElement("div"); eg.className = "eg"; eg.textContent = f.eg; wrap.appendChild(eg); }
+    form.appendChild(wrap);
+  });
+}
+
+function currentValues() {
+  const v = {};
+  Object.keys(FIELDS).forEach(k => v[k] = val(k));
+  return v;
+}
+
+function fill(text, v, html) {
+  const missing = [];
+  const out = text.replace(/\{(\w+)\}/g, (m, key) => {
+    const x = (v[key] || "").trim();
+    if (x) return html ? escapeHtml(x) : x;
+    const lab = FIELDS[key] ? FIELDS[key].label : key;
+    if (!missing.includes(lab)) missing.push(lab);
+    return html ? `<span class="gap">${escapeHtml(lab)}</span>` : `[${lab}]`;
+  });
+  return { out: html ? out : out, missing };
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+}
+function htmlTemplate(t) { return escapeHtml(t).replace(/\{(\w+)\}/g, "{$1}"); }
+
+function texts() {
+  const v = currentValues();
+  const subjT = current.subject;
+  const bodyT = current.body(v);
+  return { v, subjT, bodyT };
+}
+
+function renderPreview() {
+  const { v, subjT, bodyT } = texts();
+  $("to").textContent = "To: " + current.to;
+  const s = fill(htmlTemplate(subjT), v, true);
+  const b = fill(htmlTemplate(bodyT), v, true);
+  $("subject").innerHTML = current.noCopySubject ? `<span style="color:var(--steel);font-weight:500">${escapeHtml(subjT)}</span>` : s.out;
+  $("body").innerHTML = b.out;
+  const miss = [...new Set([...(current.noCopySubject ? [] : s.missing), ...b.missing])];
+  $("missing").textContent = miss.length ? "Still to fill: " + miss.join(", ") : "";
+  const note = typeof current.note === "function" ? current.note(v) : (current.note || "");
+  $("note").textContent = note;
+  $("copy-subject").hidden = !!current.noCopySubject;
+}
+
+function renderAll() { renderNav(); renderForm(); renderPreview(); $("status").textContent = ""; }
+
+function copyText(text, label) {
+  const done = () => {
+    $("status").textContent = label + " copied";
+    const m = $("mail"); m.classList.add("flash"); setTimeout(() => m.classList.remove("flash"), 500);
+  };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) done(); else $("status").textContent = "Couldn’t copy. Select the text and press Ctrl+C.";
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+$("copy-subject").addEventListener("click", () => {
+  const { v, subjT } = texts();
+  copyText(fill(subjT, v, false).out, "Subject");
+});
+$("copy-body").addEventListener("click", () => {
+  const { v, bodyT } = texts();
+  copyText(fill(bodyT, v, false).out, "Body");
+});
+$("clear").addEventListener("click", () => { values = {}; save(); renderAll(); });
+
+renderAll();
+</script>
+</body>
+</html>

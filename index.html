@@ -183,6 +183,10 @@ document.querySelectorAll('[data-shots]').forEach(box=>{
   if(fine&&cur!==null){view.addEventListener('pointerenter',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.add('is-view'));view.addEventListener('pointerleave',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.remove('is-view'));}
 });
 
+
+/* 3D model: click to interact so page scrolling isn't captured */
+document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').addEventListener('click',()=>{f.classList.add('live');f.querySelector('iframe').focus();});});
+
 /* SO demo */
 .demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,2.5rem);padding:clamp(1.4rem,4vw,3.5rem);align-items:center}
 .letter{background:#fff;box-shadow:0 30px 60px -30px rgba(17,20,24,.35);padding:1.6rem 1.5rem;font-size:.86rem;display:flex;flex-direction:column;gap:.6rem;transform:rotate(-1.5deg)}
@@ -262,7 +266,7 @@ document.querySelectorAll('[data-shots]').forEach(box=>{
 .bento figure:hover figcaption,.bento figure:focus-visible figcaption{transform:none}
 .bento.eco .b-b img{object-position:center top}
 
-.bento.pd .b-d img{object-position:left top}
+.bento.pd .b-c,.bento.pd .b-d{background:#111}.bento.pd .b-c img,.bento.pd .b-d img{object-fit:contain}
 
 
 
@@ -356,6 +360,45 @@ document.querySelectorAll('[data-shots]').forEach(box=>{
 .man-covers figcaption{font-size:.8rem;margin-top:.5rem;color:var(--mute)}
 @media(max-width:880px){.man-txt,.man-covers,.man-3d{grid-column:1/-1}.man-covers{grid-template-columns:repeat(2,1fr)}}
 
+
+/* ST work header */
+.st-logo{height:34px;width:auto;margin-bottom:1.6rem}
+.st-logo-w{height:26px;width:auto;margin-bottom:.8rem}
+.school{border-top:1px solid var(--rule)}
+.pts{list-style:none;margin-top:1rem;border-top:1px solid var(--rule)}
+.pts li{padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.93rem;color:#2b3038}
+.pts b{font-weight:600;color:var(--ink)}
+/* 3D frame */
+.frame3d{position:relative;aspect-ratio:16/10;background:#EEF0F3}
+.frame3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shield{position:absolute;inset:auto auto 1rem 1rem;z-index:2;background:var(--ink);color:#fff;border:none;border-radius:99px;padding:.6rem 1.1rem;font-weight:600;font-size:.85rem;cursor:pointer}
+.frame3d:not(.live) iframe{pointer-events:none}
+.frame3d.live .shield{display:none}
+.strip6{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin-top:.8rem}
+.strip6 figure{margin:0;cursor:zoom-in}
+.strip6 img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#EEF0F3;border:1px solid var(--rule);transition:transform .5s var(--ease)}
+.strip6 figure.doc img{object-position:top;background:#fff}
+.strip6 figure:hover img{transform:translateY(-4px)}
+.strip6 figcaption{font-size:.78rem;color:var(--mute);margin-top:.3rem}
+@media(max-width:700px){.strip6{grid-template-columns:repeat(3,1fr)}}
+.thumbs.t3{grid-template-columns:repeat(3,1fr)}
+/* account diagram */
+.acc-stage{padding:clamp(1.2rem,3.5vw,3rem)}
+.acc-flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem;font-size:.85rem}
+.acc-flow span{background:#fff;border:1px solid var(--rule);padding:.4rem .8rem}
+.acc-flow b{font-weight:700}
+.acc-flow i{font-style:normal;color:var(--cobalt)}
+.xl{background:#fff;box-shadow:0 30px 60px -34px rgba(17,20,24,.4);overflow-x:auto}
+.xl-bar{display:flex;justify-content:space-between;padding:.55rem .9rem;background:#1D6F42;color:#fff;font-size:.85rem;font-weight:600}
+.xl-bar em{font-style:normal;font-weight:500;opacity:.8}
+.xl table{border-collapse:collapse;width:100%;min-width:480px;font-size:.84rem}
+.xl th,.xl td{border:1px solid #E3E6EA;padding:.4rem .6rem;text-align:left;white-space:nowrap}
+.xl th{background:#F3F4F6;font-weight:600}
+.xl td:first-child,.xl th:first-child{background:#F3F4F6;color:var(--mute);width:2.2rem;text-align:center}
+.xl tr.l1 td{font-weight:700;background:#EAF2FF}
+.xl tr.l1 td:first-child{background:#F3F4F6}
+.xl tr.l2 td:nth-child(3){font-weight:600}
+
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;z-index:180;background:rgba(17,20,24,.96);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;color:#E9ECEF}
 .lb.open{opacity:1;visibility:visible}
@@ -386,7 +429,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#airbitat">Internship</a>
-    <a href="#work">Work</a>
+    <a href="#work">ST Engineering</a>
+    <a href="#projects">Projects</a>
     <a href="#business">Business</a>
     <a href="#profile">Profile</a>
     <a href="#contact">Contact</a>
@@ -454,7 +498,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="air-pin">
     <div class="air-track">
       <div class="air-intro">
-        <span class="k">AI Intern, ST Engineering Innosparks<br>Sep 2026 – Apr 2027</span>
+        <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"><br>AI Intern, Innosparks · Sep 2026 – Apr 2027</span>
         <h2 class="dp">Six months on the <span>Airbitat</span> team.</h2>
         <p>Airbitat makes the Urban Cooler. I built software tools and technical guides for the team, then moved into customer service and sales in week 13.</p>
       </div>
@@ -465,7 +509,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
         <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
         <a href="#p-man"><i>→</i><b>Guides and 3D model</b><span>Docs</span></a>
-        <a href="#p-cs"><i>→</i><b>Customer service tools</b><span>Sales</span></a>
+        <a href="#p-cs"><i>→</i><b>Quotation tools</b><span>Sales</span></a>
       </div>
       <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"><figcaption>Week 1: factory walkthrough</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"><figcaption>Inside the frame</figcaption></figure>
@@ -485,13 +529,15 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <p class="air-src">My photos from the factory walkthrough in week 1 and the Mandai Wildlife Reserve site visit in week 9, where I joined the installation, wrapping and commissioning of new coolers. Click a photo to enlarge it.</p>
 </section>
 
-<!-- WORK -->
+<!-- WORK AT ST ENGINEERING -->
 <section class="sec" id="work">
-  <div class="sec-head">
-    <h2 class="sec-title"><span class="line-mask"><span>Things</span></span><span class="line-mask"><span>I've built.</span></span></h2>
-    <p class="sec-note">Automation, websites, dashboards and robotics. Real screenshots where I can share them, and labelled diagrams where the data is confidential.</p>
+  <div class="sec-head st-head">
+    <div>
+      <img src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
+      <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span><span class="line-mask"><span>ST Engineering.</span></span></h2>
+    </div>
+    <p class="sec-note">AI Intern at ST Engineering Innosparks, on the Airbitat team, from September 2026 to April 2027. Real screenshots where I can share them, and labelled diagrams where the data is confidential.</p>
   </div>
-
   <!-- SO -->
   <article class="show" id="p-so">
     <div class="show-vis" data-clip>
@@ -530,14 +576,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">The real dashboard. Customer details are blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · 2026</span>
+      <span class="yr">Internship · Weeks 1–4</span>
       <h3>Sales Order Automation</h3>
       <p>Sales order PDFs came in two different layouts and were typed into Excel by hand. I built a Python pipeline that reads them automatically.</p>
       <div class="out"><b>Outcome</b>Passed all 15 test cases, including both layouts, revisions and cancellations. It runs on the team's work laptop, reads orders directly from SharePoint and flags overdue servicing.</div>
       <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
     </div>
   </article>
-
   <!-- FAQ -->
   <article class="show flip" id="p-faq">
     <div class="show-vis" data-clip>
@@ -565,7 +610,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Screenshots of the live site. The admin page shows sample entries, not real customers.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · 2026</span>
+      <span class="yr">Internship · Weeks 5–12</span>
       <h3>Airbitat Support Form</h3>
       <p>A troubleshooting website that replaced Airbitat's Excel-based pre-check process. Customers try the common fixes first, and anything unresolved goes to the service team with photos and a record of the steps already tried.</p>
       <div class="out"><b>Outcome</b>Deployed and handed over to the service team for testing before release to customers. It includes an admin page, a staff Service Steps page in English, Chinese and Tamil, and links to the guides.</div>
@@ -573,7 +618,74 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
     </div>
   </article>
-
+  <!-- GUIDES + 3D -->
+  <article class="show" id="p-man">
+    <div class="show-vis" data-clip>
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>Urban Cooler 3D model</span></div>
+        <div class="frame3d">
+          <iframe src="cooler-3d.html" title="Interactive 3D model of the Urban Cooler" loading="lazy"></iframe>
+          <button type="button" class="shield">Click to explore the 3D model</button>
+        </div>
+      </div>
+      <div class="strip6">
+        <figure data-lb="man"><img src="m3d-rig.webp" alt="3D model with the lifting rig shown" loading="lazy"><figcaption>Lifting rig</figcaption></figure>
+        <figure data-lb="man"><img src="m3d-parts.webp" alt="3D model with the parts separated" loading="lazy"><figcaption>Parts separated</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"><figcaption>Installation guide</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"><figcaption>Major servicing</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"><figcaption>Part replacement</figcaption></figure>
+      </div>
+      <p class="cap">The 3D model is live: drag to rotate, and use the buttons to show the lifting rig or separate the parts.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship · Weeks 11–12</span>
+      <h3>Guides and 3D model</h3>
+      <p>Installation and servicing know-how was spread across training slides and manufacturer sheets. I turned it into four illustrated guides the field team can follow.</p>
+      <ul class="pts">
+        <li><b>Hoisting guide:</b> the manufacturer's lifting guidance turned into steps A to G, with key data (2460 mm tall, 380 kg dry) and lifting points marked as indicative</li>
+        <li><b>Installation guide:</b> clearances, placement and setup</li>
+        <li><b>Major servicing:</b> the 12-month service in 9 steps, with tool checklists</li>
+        <li><b>Part replacement:</b> pump, level sensor, inlet valve and drain valve</li>
+        <li><b>3D model:</b> built for the illustrations and checked against CAD drawings and site photos</li>
+      </ul>
+      <div class="stack"><span>Technical writing</span><span>3D modelling</span><span>three.js</span></div>
+    </div>
+  </article>
+  <!-- QUOTATION TOOLS -->
+  <article class="show flip" id="p-cs">
+    <div class="show-vis" data-clip>
+      <div class="shots" data-shots>
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>Customer service tools</span></div>
+          <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
+            <img class="on" src="tool-templates.webp" alt="Sales email templates tool: nine steps from quotation to fault reply, with fill-in details and a live preview" loading="lazy">
+            <img src="tool-email-helper.webp" alt="Email Helper: pick an email type, fill in the quotation details and copy a formatted subject and body" loading="lazy">
+            <img src="tool-sop.webp" alt="Quotation process mind map: six steps from quotation to job planner, with who owns each step" loading="lazy">
+          </div>
+        </div>
+        <div class="thumbs t3">
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Email templates"><img src="tool-templates.webp" alt="" loading="lazy"><span>Email templates</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Email Helper"><img src="tool-email-helper.webp" alt="" loading="lazy"><span>Email Helper</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img src="tool-sop.webp" alt="" loading="lazy"><span>Quotation process map</span></button>
+        </div>
+      </div>
+      <p class="cap">Screenshots of the tools I built. Names, amounts and quotation numbers are replaced with placeholders.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship · Customer service · Weeks 13–16</span>
+      <h3>Quotation tools</h3>
+      <p>From week 13 I handled quotations, purchase orders and enquiries. I learned the quotation process from handwritten SOP notes, then built tools so every email goes out complete and in the same format.</p>
+      <ul class="pts">
+        <li><b>Process map:</b> the six steps from quotation to job planner, and who owns each one</li>
+        <li><b>Email templates:</b> one for each step, from approval to fault replies, with a fixed subject format</li>
+        <li><b>Email Helper:</b> fills in the QT number, customer, cooler model and job type</li>
+        <li><b>Trackers:</b> a quotation follow-up tracker, and a task tracker in the team's handover format</li>
+      </ul>
+      <div class="stack"><span>HTML/CSS/JS</span><span>Excel</span><span>SOP design</span></div>
+      <a href="email-templates.html" class="btn btn-line" target="_blank" rel="noopener">Try the email template tool ↗</a>
+    </div>
+  </article>
   <!-- DASH -->
   <article class="show" id="p-dash">
     <div class="show-vis" data-clip>
@@ -598,7 +710,48 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
     </div>
   </article>
+  <!-- ACCOUNT -->
+  <article class="show flip" id="p-acc">
+    <div class="show-vis" data-clip>
+      <div class="stage acc-stage">
+        <div class="acc-flow"><span><b>160+</b> Excel exports, one per account</span><i>→</i><span><b>build_hierarchy.py</b> reads and links them</span><i>→</i><span><b>1</b> workbook</span></div>
+        <div class="xl">
+          <div class="xl-bar"><span>Hierarchy.xlsx</span><em>Sample data</em></div>
+          <table>
+            <thead><tr><th></th><th>Account</th><th>Group</th><th>User / Device</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr class="l1"><td>1</td><td>Sample Account A</td><td></td><td></td><td>Account</td></tr>
+              <tr class="l2"><td>2</td><td></td><td>Pavilion B</td><td></td><td>Group</td></tr>
+              <tr class="l3"><td>3</td><td></td><td></td><td>user01@example.com</td><td>User</td></tr>
+              <tr class="l3"><td>4</td><td></td><td></td><td>UC-00042</td><td>Device</td></tr>
+              <tr class="l3"><td>5</td><td></td><td></td><td>UC-00043</td><td>Device</td></tr>
+              <tr class="l2"><td>6</td><td></td><td>Main Hall</td><td></td><td>Group</td></tr>
+              <tr class="l3"><td>7</td><td></td><td></td><td>UC-00051</td><td>Device</td></tr>
+              <tr class="l1"><td>8</td><td>Sample Account B</td><td></td><td></td><td>Account</td></tr>
+              <tr class="l2"><td>9</td><td></td><td>Level 1</td><td></td><td>Group</td></tr>
+              <tr class="l3"><td>10</td><td></td><td></td><td>user02@example.com</td><td>User</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="cap">Diagram with sample data. The real account data is confidential.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship · Week 2</span>
+      <h3>Account Hierarchy Builder</h3>
+      <p>The team had more than 160 separate Excel exports, one per customer account. Seeing who and what sat under each account meant opening the files one by one.</p>
+      <div class="out"><b>What it does</b>A Python script reads every export in the folder, links each user and device to its group and account, and writes the whole Account → Group → User/Device hierarchy into one Excel workbook.</div>
+      <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
+    </div>
+  </article>
+</section>
 
+<!-- SCHOOL PROJECTS -->
+<section class="sec school" id="projects">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="line-mask"><span>School</span></span><span class="line-mask"><span>projects.</span></span></h2>
+    <p class="sec-note">Robotics and IoT work from my diploma at Nanyang Polytechnic.</p>
+  </div>
   <!-- ECOPAW -->
   <article class="show flip" id="p-eco">
     <div class="show-vis" data-clip>
@@ -617,7 +770,6 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
     </div>
   </article>
-
   <!-- PILL -->
   <article class="show" id="p-pill">
     <div class="show-vis" data-clip>
@@ -635,71 +787,6 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
     </div>
   </article>
-
-  <!-- ACCOUNT -->
-  <div class="mini" id="p-acc" data-reveal>
-    <div class="tree" aria-label="Diagram: many files merged into one account, group and user hierarchy">
-      <span class="src">160+ files</span><span class="n">Account</span>
-      <span></span><span class="n l2">Group</span>
-      <span></span><span class="n l3">User / Device</span>
-      <span></span><span class="n l3">User / Device</span>
-      <span></span><span class="n l2">Group</span>
-      <span></span><span class="n l3">User / Device</span>
-    </div>
-    <div class="mini-txt">
-      <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · 2026</span>
-      <h3>Account Hierarchy Builder</h3>
-      <p>A Python script that merges more than 160 separate Excel exports into one account hierarchy.</p>
-    </div>
-  </div>
-
-  <!-- CUSTOMER SERVICE -->
-  <div class="mini" id="p-cs" data-reveal>
-    <figure class="cs-shot" data-lb="cs"><img src="email-helper.webp" alt="My Email Helper tool: pick an email type, fill in the quotation details, and copy a correctly formatted subject" loading="lazy"></figure>
-    <div class="mini-txt">
-      <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · Customer service · 2026</span>
-      <h3>Quotation Email Helper</h3>
-      <p>After moving into customer service, I turned the quotation process into email templates and built a small web tool that fills in the quotation number, customer and cooler model, so every email uses the same subject format.</p>
-    </div>
-  </div>
-
-  <!-- MANUALS -->
-  <div class="manuals" id="p-man">
-    <div class="man-txt" data-reveal>
-      <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · 2026</span>
-      <h3>Technical manuals</h3>
-      <p>Four illustrated Urban Cooler guides: installation, hoisting, major servicing and part replacement. I built a 3D model of the cooler for the illustrations and checked it against the CAD drawings and site photos.</p>
-    </div>
-    <figure class="man-3d" data-lb="man3d" data-clip><img src="cooler-3d.webp" alt="My 3D model of the Urban Cooler: full unit, with the lifting rig, and with parts separated" loading="lazy"><figcaption>3D model I built for the guides</figcaption></figure>
-    <div class="man-covers" data-clip>
-      <figure data-lb="man"><img src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"><figcaption>Installation</figcaption></figure>
-      <figure data-lb="man"><img src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"><figcaption>Hoisting</figcaption></figure>
-      <figure data-lb="man"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"><figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="man"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"><figcaption>Part replacement</figcaption></figure>
-    </div>
-</div>
-</section>
-
-<!-- BUSINESS -->
-<section class="sec biz" id="business">
-  <div class="biz-wrap">
-    <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 figures</div>
-    <div class="biz-photos">
-      <figure data-lb="watch"><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
-      <figure data-lb="watch"><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
-      <figure data-lb="watch"><img src="watch2.webp" alt="Dive watch" loading="lazy"></figure>
-    </div>
-  </div>
-  <div class="biz-row">
-    <div data-reveal><b>2024</b><span>Started with S$300 of my own money</span></div>
-    <div data-reveal><b>Sourcing</b><span>I source, authenticate and grade every watch myself</span></div>
-    <div data-reveal><b>Pricing</b><span>Prices come from market research, and I negotiate every deal directly</span></div>
-    <div data-reveal><b>First year</b><span>Five-figure annual revenue and a base of repeat customers</span></div>
-  </div>
-  <div class="biz-cta">
-    <p>A luxury watch resale business, self-funded and still running.</p>
-    <a href="https://carousell.app.link/qBIrn3XiW3b" class="btn magnetic" target="_blank" rel="noopener">See the shop on Carousell ↗</a>
-  </div>
 </section>
 
 <!-- PROFILE -->
