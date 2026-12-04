@@ -171,6 +171,18 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 
 .stage{position:relative;background:var(--tint);overflow:hidden}
 
+
+/* screenshot viewer */
+document.querySelectorAll('[data-shots]').forEach(box=>{
+  const imgs=[...box.querySelectorAll('.view img')],th=[...box.querySelectorAll('.thumb')],view=box.querySelector('.view');let cur=0;
+  const show=i=>{cur=i;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));th.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-pressed',k===i)});};
+  th.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+  const list=()=>imgs.map(im=>({src:im.src,alt:im.alt}));
+  view.addEventListener('click',()=>lbOpen(list(),cur));
+  view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lbOpen(list(),cur);}if(e.key==='ArrowRight')show((cur+1)%imgs.length);if(e.key==='ArrowLeft')show((cur-1+imgs.length)%imgs.length);});
+  if(fine&&cur!==null){view.addEventListener('pointerenter',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.add('is-view'));view.addEventListener('pointerleave',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.remove('is-view'));}
+});
+
 /* SO demo */
 .demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,2.5rem);padding:clamp(1.4rem,4vw,3.5rem);align-items:center}
 .letter{background:#fff;box-shadow:0 30px 60px -30px rgba(17,20,24,.35);padding:1.6rem 1.5rem;font-size:.86rem;display:flex;flex-direction:column;gap:.6rem;transform:rotate(-1.5deg)}
@@ -262,9 +274,11 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .tree .n.l2{margin-left:1.4rem;border-left-color:var(--ink)}
 .tree .n.l3{margin-left:2.8rem;border-left-color:#D4B13A}
 .mini-txt{grid-column:7/13}
+.cs-shot{grid-column:1/6;margin:0;border:1px solid var(--rule);background:#fff;cursor:zoom-in;box-shadow:0 30px 60px -36px rgba(17,20,24,.45)}
+.cs-shot img{width:100%}
 .mini-txt h3{font-family:var(--dp);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1}
 .mini-txt p{margin-top:.6rem;max-width:44ch}
-@media(max-width:880px){.mini .tree,.mini-txt{grid-column:1/-1}}
+@media(max-width:880px){.mini .tree,.mini-txt,.cs-shot{grid-column:1/-1}}
 
 /* BUSINESS */
 .biz{background:var(--night);color:#E9ECEF;overflow:hidden}
@@ -307,6 +321,40 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .contact-links dd a:hover{text-decoration:underline;text-underline-offset:3px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin-top:4rem}
 .foot button{background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Screenshot viewer */
+.so-real{margin-top:1.4rem}
+.so-real figure{cursor:zoom-in}
+.browser{background:#fff;box-shadow:0 40px 80px -40px rgba(17,20,24,.45);border:1px solid var(--rule);overflow:hidden}
+.bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;background:#F6F7F9;border-bottom:1px solid var(--rule)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D5D9DF}
+.bar span{margin-left:.8rem;font-size:.78rem;color:var(--mute);background:#fff;border:1px solid var(--rule);border-radius:99px;padding:.15rem .8rem}
+.view{position:relative;aspect-ratio:16/10;cursor:zoom-in;overflow:hidden}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s var(--ease)}
+.view img.on{opacity:1}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin-top:.8rem}
+.thumb{background:none;border:none;padding:0;cursor:pointer;text-align:left}
+.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--rule);opacity:.6;transition:opacity .3s,border-color .3s}
+.thumb span{display:block;font-size:.78rem;color:var(--mute);margin-top:.3rem;transition:color .3s}
+.thumb:hover img,.thumb.on img{opacity:1}
+.thumb.on img{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:-1px}
+.thumb.on span{color:var(--ink);font-weight:600}
+@media(max-width:700px){.thumbs{grid-template-columns:repeat(3,1fr)}}
+/* Manuals */
+.manuals{margin-top:clamp(4rem,8vw,7rem);padding-top:2rem;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:center}
+.man-txt{grid-column:1/5}
+.man-3d{grid-column:5/13;background:#EEF0F3;cursor:zoom-in;overflow:hidden;margin:0}
+.man-3d img{width:100%;transition:transform 1.2s var(--ease)}.man-3d:hover img{transform:scale(1.03)}
+.man-3d figcaption{font-size:.8rem;color:var(--mute);padding:.5rem .8rem}
+.man-txt h3{font-family:var(--dp);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.man-txt p{margin-top:.6rem;max-width:36ch}
+.man-covers{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;background:var(--tint);padding:clamp(1rem,2.5vw,2rem)}
+.man-covers figure{cursor:zoom-in;transition:transform .5s var(--ease)}
+.man-covers figure:hover{transform:translateY(-6px)}
+.man-covers img{width:100%;aspect-ratio:1/1.414;object-fit:cover;object-position:top;background:#fff;box-shadow:0 20px 40px -20px rgba(17,20,24,.45)}
+.man-covers figcaption{font-size:.8rem;margin-top:.5rem;color:var(--mute)}
+@media(max-width:880px){.man-txt,.man-covers,.man-3d{grid-column:1/-1}.man-covers{grid-template-columns:repeat(2,1fr)}}
 
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;z-index:180;background:rgba(17,20,24,.96);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;color:#E9ECEF}
@@ -408,7 +456,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="air-intro">
         <span class="k">AI Intern, ST Engineering Innosparks<br>Sep 2026 – Apr 2027</span>
         <h2 class="dp">Six months on the <span>Airbitat</span> team.</h2>
-        <p>Airbitat makes the Urban Cooler. I built software tools for the team's day-to-day operations, then moved into customer service and sales.</p>
+        <p>Airbitat makes the Urban Cooler. I built software tools and technical guides for the team, then moved into customer service and sales in week 13.</p>
       </div>
       <div class="air-did">
         <h3>What I worked on</h3>
@@ -416,12 +464,16 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <a href="#p-faq"><i>→</i><b>Customer support site</b><span>Web</span></a>
         <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
         <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
-        <a href="#profile"><i>→</i><b>Technical manuals</b><span>3 languages</span></a>
-        <a href="#profile"><i>→</i><b>Quotations and orders</b><span>Sales</span></a>
+        <a href="#p-man"><i>→</i><b>Guides and 3D model</b><span>Docs</span></a>
+        <a href="#p-cs"><i>→</i><b>Customer service tools</b><span>Sales</span></a>
       </div>
-      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>Deployed outdoors</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"><figcaption>Week 1: factory walkthrough</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"><figcaption>Inside the frame</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-pad.webp" alt="A cooler with its cooling pad exposed" loading="lazy"><figcaption>Cooling pad</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-controls.webp" alt="The cooler's control box and water valve" loading="lazy"><figcaption>Control box and valve</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>Week 9: site visit, Mandai</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>Several units at one venue</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting a printed wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting the new wrap</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Installing the side panels</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Deployed indoors</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>Two units side by side</figcaption></figure>
@@ -430,14 +482,14 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
     </div>
   </div>
-  <p class="air-src">Photos of Urban Cooler deployments, shared by the Airbitat team. Click a photo to enlarge it.</p>
+  <p class="air-src">My photos from the factory walkthrough in week 1 and the Mandai Wildlife Reserve site visit in week 9, where I joined the installation, wrapping and commissioning of new coolers. Click a photo to enlarge it.</p>
 </section>
 
 <!-- WORK -->
 <section class="sec" id="work">
   <div class="sec-head">
     <h2 class="sec-title"><span class="line-mask"><span>Things</span></span><span class="line-mask"><span>I've built.</span></span></h2>
-    <p class="sec-note">Automation, websites, dashboards and robotics. Where a project uses confidential company data, I show a labelled diagram instead of a screenshot.</p>
+    <p class="sec-note">Automation, websites, dashboards and robotics. Real screenshots where I can share them, and labelled diagrams where the data is confidential.</p>
   </div>
 
   <!-- SO -->
@@ -470,13 +522,18 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         </div>
         <div class="flowline"><span>Order PDFs</span><i>→</i><span>SharePoint folder</span><i>→</i><span>Python parser</span><i>→</i><span>Excel</span><i>→</i><span>Web dashboard</span></div>
       </div>
-      <p class="cap">Interactive demo with sample data. Real orders are confidential.</p>
+      <p class="cap">Interactive demo with sample data.</p>
+      <div class="browser so-real" data-lb-one>
+        <div class="bar"><i></i><i></i><i></i><span>SO List dashboard</span></div>
+        <figure data-lb="so" style="margin:0"><img src="so-list.webp" alt="The real SO List dashboard, with customer details blurred" loading="lazy"></figure>
+      </div>
+      <p class="cap">The real dashboard. Customer details are blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · 2026</span>
       <h3>Sales Order Automation</h3>
       <p>Sales order PDFs came in two different layouts and were typed into Excel by hand. I built a Python pipeline that reads them automatically.</p>
-      <div class="out"><b>Outcome</b>It runs on the team's work laptop and reads orders directly from SharePoint. It also handles revised and cancelled orders, and flags overdue servicing.</div>
+      <div class="out"><b>Outcome</b>Passed all 15 test cases, including both layouts, revisions and cancellations. It runs on the team's work laptop, reads orders directly from SharePoint and flags overdue servicing.</div>
       <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
     </div>
   </article>
@@ -484,23 +541,36 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <!-- FAQ -->
   <article class="show flip" id="p-faq">
     <div class="show-vis" data-clip>
-      <div class="faq-comp">
-        <figure class="faq-photo" data-lb="faq"><img src="cooler-garden-wrap.webp" alt="The Urban Cooler the support site is for" loading="lazy"></figure>
-        <div class="screens" aria-label="Diagram of the support site's four steps">
-          <div class="scr"><div class="st">Sign in <em>1</em></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="bt"></div></div>
-          <div class="scr"><div class="st">Pre-check <em>2</em></div><div class="lang"><span>EN</span><span>中文</span><span>தமிழ்</span></div><div class="step ck"><span class="bx"></span><span class="ln"></span></div><div class="step ck"><span class="bx"></span><span class="ln"></span></div><div class="step"><span class="bx"></span><span class="ln"></span></div><div class="bt"></div></div>
-          <div class="scr"><div class="st">Enquiry <em>3</em></div><div class="lbl"></div><div class="fld"></div><div class="fld" style="height:44px"></div><div class="drop">Photos and videos</div><div class="bt"></div></div>
-          <div class="scr"><div class="st">Admin <em>4</em></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div></div>
+      <div class="shots" data-shots>
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>airbitat-faq.onrender.com</span></div>
+          <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
+            <img class="on" src="faq-signin.webp" alt="Sign-in page" loading="lazy">
+            <img src="faq-home.webp" alt="Troubleshooting home with the three-step guide" loading="lazy">
+            <img src="faq-checks.webp" alt="An issue opened, with checks ticked" loading="lazy">
+            <img src="faq-enquiry.webp" alt="Contact service form with the checks already done" loading="lazy">
+            <img src="faq-admin.webp" alt="Admin page listing enquiries (sample entries)" loading="lazy">
+            <img src="svc-steps.webp" alt="Staff Service Steps page: water pump replacement, with language switch" loading="lazy">
+          </div>
+        </div>
+        <div class="thumbs">
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Sign in"><img src="faq-signin.webp" alt="" loading="lazy"><span>Sign in</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Troubleshooting"><img src="faq-home.webp" alt="" loading="lazy"><span>Troubleshooting</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show Checklist"><img src="faq-checks.webp" alt="" loading="lazy"><span>Checklist</span></button>
+          <button type="button" class="thumb" data-i="3" aria-label="Show Contact service"><img src="faq-enquiry.webp" alt="" loading="lazy"><span>Contact service</span></button>
+          <button type="button" class="thumb" data-i="4" aria-label="Show Admin"><img src="faq-admin.webp" alt="" loading="lazy"><span>Admin</span></button>
+          <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img src="svc-steps.webp" alt="" loading="lazy"><span>Service Steps</span></button>
         </div>
       </div>
-      <p class="cap">Left: the Urban Cooler. Right: a diagram of the site's four steps, not a screenshot.</p>
+      <p class="cap">Screenshots of the live site. The admin page shows sample entries, not real customers.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · 2026</span>
       <h3>Airbitat Support Form</h3>
       <p>A troubleshooting website that replaced Airbitat's Excel-based pre-check process. Customers try the common fixes first, and anything unresolved goes to the service team with photos and a record of the steps already tried.</p>
-      <div class="out"><b>Outcome</b>Live and handed over to the team. It includes an admin dashboard, service steps in English, Chinese and Tamil, and the installation guides.</div>
+      <div class="out"><b>Outcome</b>Deployed and handed over to the service team for testing before release to customers. It includes an admin page, a staff Service Steps page in English, Chinese and Tamil, and links to the guides.</div>
       <div class="stack"><span>HTML/CSS/JS</span><span>Render</span><span>Cloudinary</span><span>Apps Script</span></div>
+      <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
     </div>
   </article>
 
@@ -582,6 +652,32 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p>A Python script that merges more than 160 separate Excel exports into one account hierarchy.</p>
     </div>
   </div>
+
+  <!-- CUSTOMER SERVICE -->
+  <div class="mini" id="p-cs" data-reveal>
+    <figure class="cs-shot" data-lb="cs"><img src="email-helper.webp" alt="My Email Helper tool: pick an email type, fill in the quotation details, and copy a correctly formatted subject" loading="lazy"></figure>
+    <div class="mini-txt">
+      <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · Customer service · 2026</span>
+      <h3>Quotation Email Helper</h3>
+      <p>After moving into customer service, I turned the quotation process into email templates and built a small web tool that fills in the quotation number, customer and cooler model, so every email uses the same subject format.</p>
+    </div>
+  </div>
+
+  <!-- MANUALS -->
+  <div class="manuals" id="p-man">
+    <div class="man-txt" data-reveal>
+      <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · 2026</span>
+      <h3>Technical manuals</h3>
+      <p>Four illustrated Urban Cooler guides: installation, hoisting, major servicing and part replacement. I built a 3D model of the cooler for the illustrations and checked it against the CAD drawings and site photos.</p>
+    </div>
+    <figure class="man-3d" data-lb="man3d" data-clip><img src="cooler-3d.webp" alt="My 3D model of the Urban Cooler: full unit, with the lifting rig, and with parts separated" loading="lazy"><figcaption>3D model I built for the guides</figcaption></figure>
+    <div class="man-covers" data-clip>
+      <figure data-lb="man"><img src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"><figcaption>Installation</figcaption></figure>
+      <figure data-lb="man"><img src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"><figcaption>Hoisting</figcaption></figure>
+      <figure data-lb="man"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"><figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="man"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"><figcaption>Part replacement</figcaption></figure>
+    </div>
+</div>
 </section>
 
 <!-- BUSINESS -->
@@ -734,6 +830,18 @@ Object.values(groups).forEach(figs=>{
   });
 });
 document.querySelectorAll('[data-deck]').forEach(b=>b.addEventListener('click',()=>lbOpen(window.DECKS[b.dataset.deck],0)));
+
+
+/* screenshot viewer */
+document.querySelectorAll('[data-shots]').forEach(box=>{
+  const imgs=[...box.querySelectorAll('.view img')],th=[...box.querySelectorAll('.thumb')],view=box.querySelector('.view');let cur=0;
+  const show=i=>{cur=i;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));th.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-pressed',k===i)});};
+  th.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+  const list=()=>imgs.map(im=>({src:im.src,alt:im.alt}));
+  view.addEventListener('click',()=>lbOpen(list(),cur));
+  view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lbOpen(list(),cur);}if(e.key==='ArrowRight')show((cur+1)%imgs.length);if(e.key==='ArrowLeft')show((cur-1+imgs.length)%imgs.length);});
+  if(fine&&cur!==null){view.addEventListener('pointerenter',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.add('is-view'));view.addEventListener('pointerleave',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.remove('is-view'));}
+});
 
 /* SO demo */
 const demo=document.getElementById('diag-so');
