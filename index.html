@@ -521,6 +521,24 @@ body{font-size:1rem;line-height:1.6}
 .rail figure:hover img{transform:translateY(-6px)}
 .rail figcaption{font-size:.8125rem;color:var(--mute);margin-top:.5rem}
 @media(max-width:880px){.show-txt p{font-size:1.0625rem}.pts li,.show-txt .out{font-size:1rem}.thumbs{grid-template-columns:repeat(4,1fr)}}
+
+/* school projects: full-width, uncropped galleries */
+.proj{padding-top:clamp(3.5rem,7vw,6rem)}
+.proj-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:end;margin-bottom:clamp(1.5rem,3vw,2.25rem)}
+.proj-head .yr{font-size:.875rem;font-weight:500;color:var(--mute)}
+.proj-head h3{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 88;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-.04em;line-height:1;margin-top:.5rem}
+.proj-head p{font-size:1.1875rem;line-height:1.62;max-width:46ch;color:#23272e}
+.proj-head .btn{margin-top:1.25rem;font-size:.875rem;padding:.7rem 1.15rem}
+.jg{display:flex;flex-direction:column;gap:.9rem}
+.jg-row{display:flex;gap:.9rem;align-items:flex-start}
+.jg figure{flex:var(--r) 1 0;margin:0;cursor:zoom-in;min-width:0}
+.jg img{width:100%;aspect-ratio:var(--r);height:auto;object-fit:contain;background:var(--tint);display:block;transition:transform .6s var(--ease);box-shadow:0 20px 40px -30px rgba(17,20,24,.45)}
+.jg figure{overflow:hidden}
+.jg-row.solo{max-width:68%}
+.jg figure:hover img{transform:translateY(-4px)}
+.jg figcaption{font-size:.8125rem;color:var(--mute);margin-top:.45rem}
+@media(max-width:880px){.proj-head{grid-template-columns:1fr}.proj-head p{font-size:1.0625rem}}
+@media(max-width:600px){.jg-row{flex-wrap:wrap}.jg figure{flex:1 1 100%}.jg-row.solo{max-width:none}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -883,39 +901,27 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <p class="sec-note">Robotics, IoT and product work from my diploma at Nanyang Polytechnic.</p>
   </div>
   <!-- ECOPAW -->
-  <article class="show flip" id="p-eco">
-    <div class="show-vis" data-clip>
-      <div class="bento eco">
-        <figure class="b-a" data-lb="eco" tabindex="0"><img src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"><figcaption>Rewards app</figcaption></figure>
-        <figure class="b-b" data-lb="eco" tabindex="0"><img src="eco-points.webp" alt="EcoPaw app screen: points earned" loading="lazy"><figcaption>App UI I designed</figcaption></figure>
-        <figure class="b-c" data-lb="eco" tabindex="0"><img src="eco-binphoto.webp" alt="EcoPaw smart bin render" loading="lazy"><figcaption>Smart bin</figcaption></figure>
-        <figure class="b-d" data-lb="eco" tabindex="0"><img src="eco-scoop.webp" alt="EcoPaw scoop 3D model" loading="lazy"><figcaption>Scoop CAD</figcaption></figure>
+  <article class="proj" id="p-eco">
+    <div class="proj-head" data-reveal>
+      <div><span class="yr">NYP · 2026 · Group project</span><h3>EcoPaw</h3></div>
+      <div>
+        <p>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app. I developed the business model and competitor analysis, designed the app's UI/UX and pitched the concept.</p>
+        <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
+        <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
       </div>
     </div>
-    <div class="show-txt" data-reveal>
-      <span class="yr">NYP · 2026 · Group project</span>
-      <h3>EcoPaw</h3>
-      <p>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app. I developed the business model and competitor analysis, designed the app's UI/UX and pitched the concept.</p>
-      <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
-      <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
-    </div>
+    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="eco" style="--r:0.716"><img src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"><figcaption>Rewards app</figcaption></figure><figure data-lb="eco" style="--r:1.488"><img src="eco-screens.webp" alt="EcoPaw app screens: scan the bin, earn points, redeem rewards" loading="lazy"><figcaption>App screens I designed</figcaption></figure><figure data-lb="eco" style="--r:1.202"><img src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"><figcaption>Smart bin</figcaption></figure></div><div class="jg-row"><figure data-lb="eco" style="--r:1.636"><img src="eco-bin-views.webp" alt="EcoPaw bin from the back, front, side, bottom and top" loading="lazy"><figcaption>Bin views</figcaption></figure><figure data-lb="eco" style="--r:1.942"><img src="eco-scoop-parts.webp" alt="EcoPawScoop CAD model with its parts list" loading="lazy"><figcaption>Scoop and parts list</figcaption></figure></div><div class="jg-row solo"><figure data-lb="eco" style="--r:2.02"><img src="eco-storyboard.webp" alt="Storyboard of how a dog owner uses the EcoPaw system" loading="lazy"><figcaption>How the system is used</figcaption></figure></div></div>
   </article>
   <!-- PILL -->
-  <article class="show" id="p-pill">
-    <div class="show-vis" data-clip>
-      <div class="bento pd">
-        <figure class="b-a" data-lb="pill" tabindex="0"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure>
-        <figure class="b-b" data-lb="pill" tabindex="0"><img src="pill-inside.webp" alt="Inside the dispenser: wiring and pill tube" loading="lazy"><figcaption>Inside</figcaption></figure>
-        <figure class="b-c" data-lb="pill" tabindex="0"><img src="pill-dash.webp" alt="My Python dashboard showing pills remaining" loading="lazy"><figcaption>My Python dashboard</figcaption></figure>
-        <figure class="b-d" data-lb="pill" tabindex="0"><img src="pill-code.webp" alt="Python code for the SenseHat passcode" loading="lazy"><figcaption>Passcode logic in Python</figcaption></figure>
+  <article class="proj" id="p-pill">
+    <div class="proj-head" data-reveal>
+      <div><span class="yr">NYP · 2025 · IoT project</span><h3>Smart Pill Dispenser</h3></div>
+      <div>
+        <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-connected Python dashboard, then traced and fixed the sync faults between the hardware and the cloud.</p>
+        <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
       </div>
     </div>
-    <div class="show-txt" data-reveal>
-      <span class="yr">NYP · 2025 · IoT project</span>
-      <h3>Smart Pill Dispenser</h3>
-      <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-connected Python dashboard, then traced and fixed the sync faults between the hardware and the cloud.</p>
-      <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
-    </div>
+    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="pill" style="--r:0.722"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure><figure data-lb="pill" style="--r:0.751"><img src="pill-mechanism.webp" alt="Inside the dispenser: wiring, sensors and the servo locking mechanism" loading="lazy"><figcaption>Wiring and locking mechanism</figcaption></figure><figure data-lb="pill" style="--r:1.263"><img src="pill-dashboard.webp" alt="My Python dashboard showing status, pills remaining and alerts" loading="lazy"><figcaption>My Python dashboard</figcaption></figure></div><div class="jg-row"><figure data-lb="pill" style="--r:1.012"><img src="pill-code-sensehat.webp" alt="Python code for the SenseHat passcode check and LED feedback" loading="lazy"><figcaption>Passcode check (Python)</figcaption></figure><figure data-lb="pill" style="--r:1.322"><img src="pill-code-servo.webp" alt="Python code configuring the servo motors for the panel lock and dispenser" loading="lazy"><figcaption>Servo control (Python)</figcaption></figure></div></div>
   </article>
 </section>
 
