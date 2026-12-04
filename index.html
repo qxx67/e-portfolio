@@ -482,6 +482,45 @@ body{font-size:1rem;line-height:1.6}
   .air-intro h2{font-size:clamp(2.1rem,9vw,3rem)}
   .biz-row{gap:1.25rem}
 }
+
+/* round 2 polish */
+.mark{font-size:1.15rem}
+.st-logo{height:clamp(38px,4vw,54px);margin-bottom:1.5rem}
+.st-logo-w{height:clamp(34px,3.4vw,46px);margin-bottom:1rem}
+.thumbs{grid-template-columns:repeat(4,1fr);row-gap:.9rem}
+.thumbs.t3{grid-template-columns:repeat(3,1fr)}
+.hero-intro{font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.55;max-width:34ch}
+.sec-note{font-size:1.125rem;line-height:1.6;max-width:38ch}
+.air-intro p{font-size:1.1875rem;line-height:1.6}
+.air-intro .k{font-size:.9375rem}
+.air-did a span{font-size:.875rem}
+.air-ph figcaption,.air-src{font-size:.875rem}
+.show-txt .yr{font-size:.875rem}
+.show-txt p{font-size:1.1875rem;line-height:1.62;max-width:38ch}
+.show-txt .out{font-size:1.0625rem}
+.show-txt .out b{font-size:.8125rem}
+.pts li{font-size:1.0625rem;line-height:1.55;padding:.65rem 0}
+.stack span{font-size:.8125rem}
+.cap{font-size:.875rem}
+.thumb span,.strip6 figcaption{font-size:.8125rem}
+.biz-k,.prof-k,.contact .k{font-size:.9375rem}
+.biz-row b{font-size:1.25rem}
+.biz-row span,.biz-cta p{font-size:1.0625rem}
+.prof-side h3{font-size:.8125rem}
+.chips span{font-size:.875rem}
+.contact-links dt{font-size:.875rem}
+.contact-links dd a{font-size:1.0625rem}
+/* pages rail */
+.rail-wrap{margin-top:clamp(2.5rem,5vw,4rem)}
+.rail-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.rail-head h4{font-family:var(--dp);font-size:1.5rem;font-weight:650;letter-spacing:-.02em}
+.rail-head span{font-size:.9375rem;color:var(--mute)}
+.rail{display:flex;gap:1rem;overflow-x:auto;padding:1.2rem;background:var(--tint);scroll-snap-type:x proximity;scrollbar-width:thin}
+.rail figure{flex:none;width:clamp(200px,19vw,270px);margin:0;scroll-snap-align:start;cursor:zoom-in}
+.rail img{width:100%;aspect-ratio:1/1.414;object-fit:cover;object-position:top;background:#fff;box-shadow:0 18px 36px -20px rgba(17,20,24,.45);transition:transform .5s var(--ease)}
+.rail figure:hover img{transform:translateY(-6px)}
+.rail figcaption{font-size:.8125rem;color:var(--mute);margin-top:.5rem}
+@media(max-width:880px){.show-txt p{font-size:1.0625rem}.pts li,.show-txt .out{font-size:1rem}.thumbs{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -494,7 +533,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <div class="cursor" aria-hidden="true"></div>
 
 <header class="site-head">
-  <a href="#top" class="mark">ng<i>qx</i></a>
+  <a href="#top" class="mark">qin<i>xuan</i></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#airbitat">Internship</a>
@@ -582,6 +621,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       </div>
       <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"><figcaption>Week 1: factory walkthrough</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"><figcaption>Inside the frame</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-fan.webp" alt="The cooler's fan housing, seen from inside the frame" loading="lazy"><figcaption>Fan housing</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="factory-pad.webp" alt="A cooler with its cooling pad exposed" loading="lazy"><figcaption>Cooling pad</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="factory-controls.webp" alt="The cooler's control box and water valve" loading="lazy"><figcaption>Control box and valve</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>Week 9: site visit, Mandai</figcaption></figure>
@@ -665,6 +705,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
             <img src="faq-enquiry.webp" alt="Contact service form with the checks already done" loading="lazy">
             <img src="faq-admin.webp" alt="Admin page listing enquiries (sample entries)" loading="lazy">
             <img src="svc-steps.webp" alt="Staff Service Steps page: water pump replacement, with language switch" loading="lazy">
+            <img src="svc-steps-zh.webp" alt="Service Steps page in Chinese" loading="lazy">
+            <img src="svc-step-detail.webp" alt="Service Steps: each step with an instruction, a manual reference and a Done tick" loading="lazy">
           </div>
         </div>
         <div class="thumbs">
@@ -674,6 +716,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <button type="button" class="thumb" data-i="3" aria-label="Show Contact service"><img src="faq-enquiry.webp" alt="" loading="lazy"><span>Contact service</span></button>
           <button type="button" class="thumb" data-i="4" aria-label="Show Admin"><img src="faq-admin.webp" alt="" loading="lazy"><span>Admin</span></button>
           <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img src="svc-steps.webp" alt="" loading="lazy"><span>Service Steps</span></button>
+          <button type="button" class="thumb" data-i="6" aria-label="Show Service Steps in Chinese"><img src="svc-steps-zh.webp" alt="" loading="lazy"><span>中文 version</span></button>
+          <button type="button" class="thumb" data-i="7" aria-label="Show step detail"><img src="svc-step-detail.webp" alt="" loading="lazy"><span>Step detail</span></button>
         </div>
       </div>
       <p class="cap">Screenshots of the live site. The admin page shows sample entries.</p>
@@ -721,6 +765,23 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="stack"><span>Technical writing</span><span>3D modelling</span><span>three.js</span></div>
     </div>
   </article>
+  <div class="rail-wrap" data-reveal>
+    <div class="rail-head"><h4>Inside the guides</h4><span>12 of the 19 pages I wrote and illustrated. Scroll sideways, or click a page to read it.</span></div>
+    <div class="rail" data-lenis-prevent tabindex="0" aria-label="Pages from the guides">
+      <figure data-lb="pages"><img src="pg-hoist-2.webp" alt="Hoisting guide: lifting with a spreader beam" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-hoist-3.webp" alt="Hoisting guide: sling angles and trial lift" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-hoist-5.webp" alt="Hoisting guide: what not to do" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-inst-2.webp" alt="Installation guide: maintenance clearances" loading="lazy"><figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-inst-3.webp" alt="Installation guide: clearances for servicing" loading="lazy"><figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-inst-5.webp" alt="Installation guide: placement mistakes to avoid" loading="lazy"><figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-2.webp" alt="Major servicing: louvers, filters and covers" loading="lazy"><figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-4.webp" alt="Major servicing: media and heat exchangers" loading="lazy"><figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-5.webp" alt="Major servicing: accessories and water tank" loading="lazy"><figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-6.webp" alt="Major servicing: reinstating the unit" loading="lazy"><figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-part-2.webp" alt="Part replacement: water pump and level sensor" loading="lazy"><figcaption>Part replacement</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-part-3.webp" alt="Part replacement: inlet and drain valves" loading="lazy"><figcaption>Part replacement</figcaption></figure>
+    </div>
+  </div>
   <!-- QUOTATION TOOLS -->
   <article class="show flip" id="p-cs">
     <div class="show-vis" data-clip>
