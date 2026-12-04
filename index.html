@@ -304,7 +304,7 @@ document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').add
 
 /* PROFILE */
 .prof{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem}
-.prof-say{grid-column:1/7;font-family:var(--dp);font-weight:500;font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.12;letter-spacing:-.025em}
+.prof-say{font-family:var(--dp);font-weight:500;font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.12;letter-spacing:-.025em}
 .prof-say mark{background:none;color:inherit;box-shadow:inset 0 -.28em 0 var(--marker)}
 .prof-side{grid-column:8/13;display:flex;flex-direction:column;gap:2rem}
 .prof-side h3{font-size:.95rem;font-weight:600;margin-bottom:.7rem}
@@ -315,7 +315,7 @@ document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').add
 @media(max-width:880px){.prof-say,.prof-side{grid-column:1/-1}}
 
 /* CONTACT */
-.contact{min-height:90svh;display:flex;flex-direction:column;justify-content:space-between;background:var(--marker)}
+.contact{min-height:0;display:flex;flex-direction:column;justify-content:space-between;background:var(--marker)}
 .contact .k{font-size:1rem;color:#5a4f1a;margin-bottom:1rem}
 .mail{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 82;font-size:clamp(2.2rem,9.5vw,9rem);letter-spacing:-.055em;line-height:.95;text-decoration:none;display:inline-block;overflow-wrap:anywhere;transition:color .3s}
 .mail:hover{color:var(--cobalt)}
@@ -323,7 +323,7 @@ document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').add
 .contact-links dt{font-size:.88rem;color:#5a4f1a}
 .contact-links dd a{font-weight:600;text-decoration:none;font-size:1.05rem}
 .contact-links dd a:hover{text-decoration:underline;text-underline-offset:3px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin-top:4rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin-top:clamp(3rem,6vw,5rem)}
 .foot button{background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 
@@ -413,6 +413,75 @@ document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').add
 html.anim [data-reveal]{opacity:0;transform:translateY(40px)}
 html.anim [data-clip]{clip-path:inset(100% 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+/* ===== Typography & spacing refinement ===== */
+body{font-size:1rem;line-height:1.6}
+.nav{font-size:.9375rem;gap:1.75rem}
+.pill{font-size:.875rem;padding:.45rem 1rem}
+.btn{font-size:.9375rem;padding:.85rem 1.4rem}
+.show-txt .btn{font-size:.875rem;padding:.7rem 1.15rem;margin-top:1.4rem}
+/* hero */
+.hl-word{font-size:clamp(3.4rem,10.2vw,10.5rem);letter-spacing:-.045em;line-height:.88}
+.hero-intro{font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.55;max-width:36ch}
+.reel-cap{font-size:.8125rem}
+/* section headings */
+.sec-title{font-size:clamp(2.5rem,5.6vw,5.25rem);letter-spacing:-.04em;line-height:.96}
+.sec-head{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.sec-note{font-size:1rem;line-height:1.6;max-width:40ch;color:var(--mute)}
+.st-logo{height:30px;margin-bottom:1.25rem}
+/* internship intro */
+.air-intro .k{font-size:.875rem;line-height:1.5}
+.air-intro h2{font-size:clamp(2.4rem,4.4vw,4.25rem);letter-spacing:-.04em;line-height:.98}
+.air-intro p{font-size:1.0625rem;line-height:1.6;max-width:34ch}
+.air-did h3{font-size:1rem;font-weight:600;letter-spacing:0;color:#9BA3AD;margin-bottom:.25rem;font-family:var(--bd)}
+.air-did a{padding:.85rem 0}
+.air-did a b{font-size:clamp(1.15rem,1.6vw,1.45rem);letter-spacing:-.02em}
+.air-did a span{font-size:.8125rem}
+.air-ph figcaption{font-size:.8125rem}
+.air-src{font-size:.8125rem;line-height:1.5;max-width:90ch}
+/* project text column */
+.show{gap:clamp(1.5rem,3.5vw,3.5rem)}
+.show-txt .yr{font-size:.8125rem;font-weight:500;letter-spacing:.01em;color:var(--mute)}
+.show-txt h3{font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.035em;line-height:1;margin:.5rem 0 1.1rem}
+.show-txt p{font-size:1.0625rem;line-height:1.65;max-width:40ch;color:#23272e}
+.show-txt .out{font-size:.9375rem;line-height:1.6;margin-top:1.25rem;padding-top:1.1rem}
+.show-txt .out b{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
+.pts{margin-top:1.25rem}
+.pts li{font-size:.9375rem;line-height:1.55;padding:.6rem 0}
+.stack{margin-top:1.25rem;gap:.35rem}
+.stack span{font-size:.75rem;padding:.25rem .65rem}
+.cap{font-size:.8125rem;line-height:1.5;padding-top:.65rem}
+.thumb span,.strip6 figcaption{font-size:.75rem}
+.mini-txt h3{font-size:clamp(1.8rem,2.8vw,2.4rem)}
+/* business */
+.biz-k{font-size:.875rem;color:#9BA3AD;margin-bottom:1.5rem}
+.biz-big{font-size:clamp(3.5rem,10vw,9.5rem);letter-spacing:-.05em}
+.biz-row{gap:2rem}
+.biz-row b{font-size:1.125rem;margin-bottom:.25rem}
+.biz-row span{font-size:.9375rem;line-height:1.55}
+.biz-cta p{font-size:.9375rem}
+/* about */
+.prof-k{font-size:.875rem;color:var(--mute);margin-bottom:1rem}
+.prof-main{grid-column:1/7}
+.prof-say{font-size:clamp(1.55rem,2.6vw,2.35rem);line-height:1.22;letter-spacing:-.02em;max-width:24ch}
+.prof-side{gap:1.75rem}
+.prof-side h3{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:.6rem}
+.chips span{font-size:.8125rem;padding:.35rem .75rem}
+/* contact */
+.contact .k{font-size:.875rem}
+.mail{font-size:clamp(2rem,8vw,7.25rem);letter-spacing:-.045em}
+.contact-links dt{font-size:.8125rem}
+.contact-links dd a{font-size:1rem}
+.foot{font-size:.8125rem}
+@media(max-width:880px){
+  .prof-main{grid-column:1/-1}
+  .show-txt h3{font-size:clamp(1.9rem,8vw,2.6rem)}
+  .show-txt p{max-width:none}
+  .hl-word{font-size:clamp(3.2rem,17vw,8rem)}
+  .sec-title{font-size:clamp(2.3rem,11vw,3.6rem)}
+  .air-intro h2{font-size:clamp(2.1rem,9vw,3rem)}
+  .biz-row{gap:1.25rem}
+}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -500,16 +569,16 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="air-intro">
         <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"><br>AI Intern, Innosparks · Sep 2026 – Apr 2027</span>
         <h2 class="dp">Six months on the <span>Airbitat</span> team.</h2>
-        <p>Airbitat makes the Urban Cooler. I built software tools and technical guides for the team, then moved into customer service and sales in week 13.</p>
+        <p>Airbitat builds the Urban Cooler, an evaporative cooler. I spent twelve weeks building software and technical guides for the team, then moved into customer service and sales.</p>
       </div>
       <div class="air-did">
-        <h3>What I worked on</h3>
+        <h3>What I built</h3>
         <a href="#p-so"><i>→</i><b>Sales order automation</b><span>Python</span></a>
-        <a href="#p-faq"><i>→</i><b>Customer support site</b><span>Web</span></a>
-        <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
-        <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
+        <a href="#p-faq"><i>→</i><b>Customer support website</b><span>Web</span></a>
         <a href="#p-man"><i>→</i><b>Guides and 3D model</b><span>Docs</span></a>
         <a href="#p-cs"><i>→</i><b>Quotation tools</b><span>Sales</span></a>
+        <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
+        <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
       </div>
       <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"><figcaption>Week 1: factory walkthrough</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"><figcaption>Inside the frame</figcaption></figure>
@@ -526,7 +595,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
     </div>
   </div>
-  <p class="air-src">My photos from the factory walkthrough in week 1 and the Mandai Wildlife Reserve site visit in week 9, where I joined the installation, wrapping and commissioning of new coolers. Click a photo to enlarge it.</p>
+  <p class="air-src">Photos I took during the week 1 factory walkthrough and the week 9 site visit to Mandai Wildlife Reserve, where I supervised the installation, wrapping and commissioning of new coolers. Click any photo to enlarge it.</p>
 </section>
 
 <!-- WORK AT ST ENGINEERING -->
@@ -536,7 +605,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <img src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
       <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span><span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
-    <p class="sec-note">AI Intern at ST Engineering Innosparks, on the Airbitat team, from September 2026 to April 2027. Real screenshots where I can share them, and labelled diagrams where the data is confidential.</p>
+    <p class="sec-note">Six projects from my internship on the Airbitat team. Where the data is confidential, I use sample data or blur it.</p>
   </div>
   <!-- SO -->
   <article class="show" id="p-so">
@@ -573,13 +642,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <div class="bar"><i></i><i></i><i></i><span>SO List dashboard</span></div>
         <figure data-lb="so" style="margin:0"><img src="so-list.webp" alt="The real SO List dashboard, with customer details blurred" loading="lazy"></figure>
       </div>
-      <p class="cap">The real dashboard. Customer details are blurred.</p>
+      <p class="cap">The real dashboard, with customer details blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · Weeks 1–4</span>
       <h3>Sales Order Automation</h3>
-      <p>Sales order PDFs came in two different layouts and were typed into Excel by hand. I built a Python pipeline that reads them automatically.</p>
-      <div class="out"><b>Outcome</b>Passed all 15 test cases, including both layouts, revisions and cancellations. It runs on the team's work laptop, reads orders directly from SharePoint and flags overdue servicing.</div>
+      <p>Sales and delivery orders arrived as PDFs in two different layouts, and each one was typed into the SO list by hand. I built a Python pipeline that reads them, matches every delivery order to its sales order and keeps one master list.</p>
+      <div class="out"><b>Outcome</b>Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop, reads straight from SharePoint, flags overdue servicing and refreshes on a schedule.</div>
       <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
     </div>
   </article>
@@ -607,13 +676,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img src="svc-steps.webp" alt="" loading="lazy"><span>Service Steps</span></button>
         </div>
       </div>
-      <p class="cap">Screenshots of the live site. The admin page shows sample entries, not real customers.</p>
+      <p class="cap">Screenshots of the live site. The admin page shows sample entries.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · Weeks 5–12</span>
       <h3>Airbitat Support Form</h3>
-      <p>A troubleshooting website that replaced Airbitat's Excel-based pre-check process. Customers try the common fixes first, and anything unresolved goes to the service team with photos and a record of the steps already tried.</p>
-      <div class="out"><b>Outcome</b>Deployed and handed over to the service team for testing before release to customers. It includes an admin page, a staff Service Steps page in English, Chinese and Tamil, and links to the guides.</div>
+      <p>Customers troubleshot from an Excel sheet that was hard to follow, and the service team couldn't see what they had already tried. I designed and built a website that guides customers through the checks and sends anything unresolved to the team, with photos and a record of every step.</p>
+      <div class="out"><b>Outcome</b>Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
       <div class="stack"><span>HTML/CSS/JS</span><span>Render</span><span>Cloudinary</span><span>Apps Script</span></div>
       <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
     </div>
@@ -636,18 +705,18 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <figure data-lb="man" class="doc"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"><figcaption>Major servicing</figcaption></figure>
         <figure data-lb="man" class="doc"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"><figcaption>Part replacement</figcaption></figure>
       </div>
-      <p class="cap">The 3D model is live: drag to rotate, and use the buttons to show the lifting rig or separate the parts.</p>
+      <p class="cap">Live 3D model. Drag to rotate, or use its buttons to show the lifting rig and separate the parts.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · Weeks 11–12</span>
       <h3>Guides and 3D model</h3>
-      <p>Installation and servicing know-how was spread across training slides and manufacturer sheets. I turned it into four illustrated guides the field team can follow.</p>
+      <p>Installation and servicing guidance was scattered across training slides and manufacturer sheets. I turned it into four illustrated guides, and built a 3D model of the cooler to draw them from.</p>
       <ul class="pts">
-        <li><b>Hoisting guide:</b> the manufacturer's lifting guidance turned into steps A to G, with key data (2460 mm tall, 380 kg dry) and lifting points marked as indicative</li>
-        <li><b>Installation guide:</b> clearances, placement and setup</li>
+        <li><b>Hoisting:</b> manufacturer guidance rewritten as lifting steps A–G, with key data (2,460 mm tall, 380 kg dry) and indicative lifting points</li>
+        <li><b>Installation:</b> clearances, placement and setup</li>
         <li><b>Major servicing:</b> the 12-month service in 9 steps, with tool checklists</li>
         <li><b>Part replacement:</b> pump, level sensor, inlet valve and drain valve</li>
-        <li><b>3D model:</b> built for the illustrations and checked against CAD drawings and site photos</li>
+        <li><b>3D model:</b> checked against CAD drawings and site photos</li>
       </ul>
       <div class="stack"><span>Technical writing</span><span>3D modelling</span><span>three.js</span></div>
     </div>
@@ -670,20 +739,20 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img src="tool-sop.webp" alt="" loading="lazy"><span>Quotation process map</span></button>
         </div>
       </div>
-      <p class="cap">Screenshots of the tools I built. Names, amounts and quotation numbers are replaced with placeholders.</p>
+      <p class="cap">Screenshots of my tools. Names, amounts and quotation numbers are placeholders.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · Customer service · Weeks 13–16</span>
       <h3>Quotation tools</h3>
-      <p>From week 13 I handled quotations, purchase orders and enquiries. I learned the quotation process from handwritten SOP notes, then built tools so every email goes out complete and in the same format.</p>
+      <p>In week 13 I took over quotations, purchase orders and customer enquiries. I learned the process from handwritten SOP notes, then built tools so every quotation email goes out complete and consistent.</p>
       <ul class="pts">
-        <li><b>Process map:</b> the six steps from quotation to job planner, and who owns each one</li>
-        <li><b>Email templates:</b> one for each step, from approval to fault replies, with a fixed subject format</li>
+        <li><b>Process map:</b> six steps from quotation to job planner, with an owner for each</li>
+        <li><b>Email templates:</b> one per step, from approval requests to fault replies, with a fixed subject format</li>
         <li><b>Email Helper:</b> fills in the QT number, customer, cooler model and job type</li>
-        <li><b>Trackers:</b> a quotation follow-up tracker, and a task tracker in the team's handover format</li>
+        <li><b>Trackers:</b> quotation follow-ups, and open tasks in the team's handover format</li>
       </ul>
       <div class="stack"><span>HTML/CSS/JS</span><span>Excel</span><span>SOP design</span></div>
-      <a href="email-templates.html" class="btn btn-line" target="_blank" rel="noopener">Try the email template tool ↗</a>
+      <a href="email-templates.html" class="btn btn-line" target="_blank" rel="noopener">Try the email templates ↗</a>
     </div>
   </article>
   <!-- DASH -->
@@ -700,13 +769,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <div class="pnl donut-p"><h5>Units by product</h5><div class="donut"><div></div></div></div>
         </div>
       </div>
-      <p class="cap">Layout diagram. The bars are placeholders, not real figures.</p>
+      <p class="cap">Layout diagram. Bar heights are placeholders.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · 2026</span>
+      <span class="yr">Internship · Sales</span>
       <h3>Sales Dashboard</h3>
-      <p>The team's sales summary showed #REF! errors whenever a filter changed. I rebuilt it so a single slicer controls every chart and figure.</p>
-      <div class="out"><b>Outcome</b>The team can filter by year and country in one place, and the summary no longer breaks.</div>
+      <p>The team's sales summary broke with #REF! errors whenever a filter changed. I rebuilt it around two pivot tables and one shared slicer.</p>
+      <div class="out"><b>Outcome</b>Revenue and units now filter by year and country from one place, without errors.</div>
       <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
     </div>
   </article>
@@ -734,13 +803,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           </table>
         </div>
       </div>
-      <p class="cap">Diagram with sample data. The real account data is confidential.</p>
+      <p class="cap">Sample data. The real account data is confidential.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · Week 2</span>
       <h3>Account Hierarchy Builder</h3>
-      <p>The team had more than 160 separate Excel exports, one per customer account. Seeing who and what sat under each account meant opening the files one by one.</p>
-      <div class="out"><b>What it does</b>A Python script reads every export in the folder, links each user and device to its group and account, and writes the whole Account → Group → User/Device hierarchy into one Excel workbook.</div>
+      <p>The team had over 160 Excel exports, one per customer account, so seeing what sat under each account meant opening them one by one.</p>
+      <div class="out"><b>What I built</b>A Python script that reads every export in a folder, links each user and device to its group and account, and writes the full hierarchy to a single workbook.</div>
       <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
     </div>
   </article>
@@ -750,7 +819,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <section class="sec school" id="projects">
   <div class="sec-head">
     <h2 class="sec-title"><span class="line-mask"><span>School</span></span><span class="line-mask"><span>projects.</span></span></h2>
-    <p class="sec-note">Robotics and IoT work from my diploma at Nanyang Polytechnic.</p>
+    <p class="sec-note">Robotics, IoT and product work from my diploma at Nanyang Polytechnic.</p>
   </div>
   <!-- ECOPAW -->
   <article class="show flip" id="p-eco">
@@ -765,7 +834,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">NYP · 2026 · Group project</span>
       <h3>EcoPaw</h3>
-      <p>A smart dog waste system: a hands-free scoop, an IoT bin and a rewards app. I worked on the business model, the competitor analysis and the app's UI/UX, and pitched the concept.</p>
+      <p>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app. I developed the business model and competitor analysis, designed the app's UI/UX and pitched the concept.</p>
       <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
       <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
     </div>
@@ -783,20 +852,43 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">NYP · 2025 · IoT project</span>
       <h3>Smart Pill Dispenser</h3>
-      <p>A Raspberry Pi pill dispenser with a passcode lock, pill counting and tamper alerts. I built the Python dashboard that syncs with the cloud, and fixed the data faults between the hardware and the cloud.</p>
+      <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-connected Python dashboard, then traced and fixed the sync faults between the hardware and the cloud.</p>
       <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
     </div>
   </article>
 </section>
 
+<!-- BUSINESS -->
+<section class="sec biz" id="business">
+  <p class="biz-k" data-reveal>Entrepreneurship · Founder, since 2024</p>
+  <div class="biz-wrap">
+    <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 figures</div>
+    <div class="biz-photos">
+      <figure data-lb="watch"><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
+      <figure data-lb="watch"><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
+      <figure data-lb="watch"><img src="watch2.webp" alt="Dive watch" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="biz-row">
+    <div data-reveal><b>2024</b><span>Started with S$300 of my own money</span></div>
+    <div data-reveal><b>Sourcing</b><span>I source, authenticate and grade every watch myself</span></div>
+    <div data-reveal><b>Pricing</b><span>I price from market research and negotiate every deal myself</span></div>
+    <div data-reveal><b>First year</b><span>Five-figure revenue and a base of repeat customers</span></div>
+  </div>
+  <div class="biz-cta">
+    <p>A luxury watch resale business. Self-funded and still running.</p>
+    <a href="https://carousell.app.link/qBIrn3XiW3b" class="btn magnetic" target="_blank" rel="noopener">See the shop on Carousell ↗</a>
+  </div>
+</section>
+
 <!-- PROFILE -->
 <section class="sec" id="profile">
   <div class="prof">
-    <p class="prof-say" data-reveal>Robotics &amp; Mechatronics student at Nanyang Polytechnic, graduating in 2027. I look for work people still do by hand, and <mark>build tools that do it for them.</mark></p>
+    <div class="prof-main"><p class="prof-k">About</p><p class="prof-say" data-reveal>I study Robotics &amp; Mechatronics at Nanyang Polytechnic and graduate in 2027. I like finding work people still do by hand, and <mark>building tools that do it for them.</mark></p></div>
     <div class="prof-side">
-      <div data-reveal><h3>Grades</h3><div class="chips"><span><b>D</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing &amp; Programming</span></div></div>
-      <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span><span>4 technical manuals in English, Chinese and Tamil</span></div></div>
-      <div data-reveal><h3>Skills</h3><div class="chips soft"><span>Python</span><span>HTML/CSS/JS</span><span>Flask</span><span>C++</span><span>Power Automate</span><span>Excel</span><span>Apps Script</span><span>PLC</span><span>Microcontrollers</span><span>IoT</span><span>Inventor CAD</span><span>Pricing</span><span>Negotiation</span><span>Quotations</span></div></div>
+      <div data-reveal><h3>Selected grades</h3><div class="chips"><span><b>D</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing &amp; Programming</span></div></div>
+      <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span></div></div>
+      <div data-reveal><h3>Skills</h3><div class="chips soft"><span>Python</span><span>HTML/CSS/JS</span><span>Flask</span><span>C++</span><span>Power Automate</span><span>Apps Script</span><span>Excel</span><span>PLC</span><span>Microcontrollers</span><span>IoT</span><span>Inventor CAD</span><span>Technical writing</span><span>Pricing</span><span>Negotiation</span></div></div>
     </div>
   </div>
 </section>
@@ -804,7 +896,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- CONTACT -->
 <section class="sec contact" id="contact">
   <div>
-    <p class="k">Contact</p>
+    <p class="k">Get in touch</p>
     <a class="mail" href="mailto:qx703@proton.me">qx703@proton.me</a>
     <dl class="contact-links">
       <div><dt>Phone</dt><dd><a href="tel:+6592308839">+65 9230 8839</a></dd></div>
@@ -1041,7 +1133,7 @@ mm.add('(min-width:881px)',()=>{
 
 /* business photos float */
 gsap.from('.biz-photos figure',{y:50,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.biz-photos',start:'top 85%'}});
-gsap.from('.biz-big',{xPercent:-10,ease:'none',scrollTrigger:{trigger:'.biz',start:'top bottom',end:'center center',scrub:true}});
+
 
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
