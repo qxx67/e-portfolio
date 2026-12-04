@@ -687,6 +687,45 @@ a.wk-row:hover .wk-track i{background:var(--cobalt)}
 }
 .wk-mtext{display:none}
 @media(max-width:880px){.wk-miles .wk-track{display:none}.wk-mtext{display:block;grid-area:t;font-size:.875rem;color:var(--mute);line-height:1.5}}
+
+/* v19 profile */
+.prow{display:grid;grid-template-columns:minmax(10rem,3fr) 9fr;gap:1.5rem clamp(2rem,4vw,4rem);border-top:1px solid var(--ink);padding-top:clamp(1.5rem,2.5vw,2rem)}
+.prow-k{font-family:var(--dp);font-size:clamp(1.35rem,1.8vw,1.6rem);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+.prow-sub{font-family:var(--bd);font-size:var(--fs-meta);font-weight:600;color:var(--mute);margin:0 0 .9rem}
+.prow-body.edu{display:grid;grid-template-columns:1fr 1.25fr;gap:2rem clamp(2rem,4vw,3.5rem)}
+.prow .pb-title{font-size:var(--fs-lead);font-weight:600;margin:0 0 .3rem}
+.prow .pb-sub{font-size:var(--fs-body);color:var(--mute);margin:0 0 1rem}
+.prow .pb-note{font-size:var(--fs-body);line-height:1.6;margin:0}
+.gtiles{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0;padding:0}
+.gtiles li{display:flex;flex-direction:column;gap:.35rem;background:#fff;border:1px solid var(--rule);border-radius:var(--rad-sm);padding:.85rem 1rem}
+.gtiles b{font-family:var(--dp);font-size:1.75rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.gtiles li:first-child b{box-shadow:inset 0 -.3em 0 var(--marker);align-self:flex-start}
+.gtiles span{font-size:var(--fs-meta);line-height:1.35}
+.alist2{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,4vw,3.5rem);margin:0;padding:0}
+.alist2 li{display:flex;flex-direction:column;gap:.2rem;padding:0 0 1rem;margin-bottom:1rem;border-bottom:1px solid var(--rule)}
+.alist2 b{font-size:var(--fs-body);font-weight:600}
+.alist2 span{font-size:var(--fs-meta);color:var(--mute)}
+.sk4{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem clamp(1.25rem,2.5vw,2.25rem)}
+.sk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.sk li{font-size:var(--fs-body);line-height:1.4;padding-left:.85rem;position:relative}
+.sk li::before{content:"";position:absolute;left:0;top:.6em;width:.3rem;height:.3rem;border-radius:50%;background:var(--ink)}
+@media(max-width:1024px){.prow{grid-template-columns:1fr}.sk4{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.prow-body.edu,.alist2{grid-template-columns:1fr}.gtiles{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.sk4{grid-template-columns:1fr 1fr;gap:1.5rem 1rem}}
+
+/* v19 hero */
+.hero-greet{margin:auto 0 0}
+.hero-greet+.hero-lines{margin-top:-1rem}
+.hero-intro p{font-size:var(--fs-lead);line-height:1.55;max-width:34ch}
+
+/* v19 timeline dates */
+.wk-scale .wk-ticks{height:2.6rem}
+.wk-ticks i{text-align:center;line-height:1.25;color:var(--ink);font-weight:500}
+.wk-ticks i small{display:block;font-size:.75rem;color:var(--mute);font-weight:400}
+@media(max-width:700px){.wk-ticks i:nth-child(even){display:none}}
+
+/* v19 SO demo fit */
+@media(min-width:900px){.sheet{font-size:.8125rem}.sheet table{min-width:0}.sheet th,.sheet td{padding:.5rem .45rem}.sheet td:nth-child(2){white-space:normal;min-width:7.5rem}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -697,12 +736,12 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
 <div class="loader" aria-hidden="true">
   <div class="ld-grid"></div>
-  <div class="ld-top"><span>Portfolio · 2026</span><span class="ld-count">000</span></div>
+  <div class="ld-top"><span>Portfolio · 2026</span> <span class="ld-count">000</span></div>
   <div class="ld-mid">
     <div class="ld-name"><span>Q</span><span>i</span><span>n</span><span>x</span><span>u</span><span>a</span><span>n</span></div>
-    <div class="ld-roles"><span class="ld-role">Robotics.</span><span class="ld-role">Software.</span><span class="ld-role">Business.</span><i class="ld-mark"></i></div>
+    <div class="ld-roles"><span class="ld-role">Robotics.</span> <span class="ld-role">Software.</span> <span class="ld-role">Business.</span> <i class="ld-mark"></i></div>
   </div>
-  <div class="ld-bottom"><span>Singapore</span><span>Engineer · Builder · Founder</span></div>
+  <div class="ld-bottom"><span>Singapore</span> <span>Nanyang Polytechnic</span></div>
   <div class="ld-line"><i></i></div>
 </div>
 <div class="cursor" aria-hidden="true"></div>
@@ -727,6 +766,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <section class="hero" aria-label="Introduction">
   <div class="grid-bg"></div>
   <div class="hero-left">
+    <p class="hero-hi hero-greet" data-hero-fade>Hi, I'm Qinxuan<span>.</span></p>
     <h1 class="hero-lines">
       <span class="vh">Ng Qin Xuan: engineer, builder and founder.</span>
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Engineer.</span></span></span>
@@ -734,7 +774,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span></span>
     </h1>
     <div class="hero-foot" data-hero-fade>
-      <div class="hero-intro"><p class="hero-hi">Hi, I'm Qinxuan<span>.</span></p><p>I study robotics at NYP, build software at ST Engineering Innosparks, and run a watch business I started with S$300.</p></div>
+      <div class="hero-intro"><p>I study robotics at NYP, develop software at ST Engineering Innosparks, and run a watch business I started with S$300.</p></div>
       <div class="hero-actions">
         <a href="#work" class="btn btn-solid magnetic">See my work</a>
         <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé</a>
@@ -743,14 +783,14 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   </div>
   <div class="reel" data-hero-fade>
     <div class="reel-frame">
-      <div class="reel-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="reel-bars"><i><b></b></i> <i><b></b></i> <i><b></b></i> <i><b></b></i> <i><b></b></i></div>
       <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, outdoors">
       <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Two units at an indoor venue">
       <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="In a garden area">
       <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="With a custom printed wrap">
       <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="In a covered walkway">
     </div>
-    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, outdoors</span><span class="ct">1 / 5</span></div>
+    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, outdoors</span> <span class="ct">1 / 5</span></div>
   </div>
 </section>
 
@@ -781,32 +821,32 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="air-pin">
     <div class="air-track">
       <div class="air-intro">
-        <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"><br>AI Intern, Innosparks<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Sep 2026 – Apr 2027</span>
+        <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"> <br>AI Intern, Innosparks<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Sep 2026 – Apr 2027</span>
         <h2 class="dp">Interning on the <span>Airbitat</span> team.</h2>
         <p>Airbitat builds the Urban Cooler, an evaporative cooler. I spent twelve weeks building software and technical guides for the team, then moved into customer service and sales.</p>
       </div>
       <div class="air-did">
         <h3>What I built</h3>
-        <a href="#p-so"><i>→</i><b>Sales order automation</b><span>Python</span></a>
-        <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
-        <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
-        <a href="#p-faq"><i>→</i><b>Customer support website</b><span>Web</span></a>
-        <a href="#p-man"><i>→</i><b>Guides and 3D model</b><span>Docs</span></a>
-        <a href="#p-cs"><i>→</i><b>Quotation tools</b><span>Sales</span></a>
+        <a href="#p-so"><i>→</i> <b>Sales order automation</b> <span>Python</span></a>
+        <a href="#p-dash"><i>→</i> <b>Sales dashboard</b> <span>Excel</span></a>
+        <a href="#p-acc"><i>→</i> <b>Account hierarchy tool</b> <span>Python</span></a>
+        <a href="#p-faq"><i>→</i> <b>Customer support website</b> <span>Web</span></a>
+        <a href="#p-man"><i>→</i> <b>Guides and 3D model</b> <span>Docs</span></a>
+        <a href="#p-cs"><i>→</i> <b>Quotation tools</b> <span>Sales</span></a>
       </div>
-      <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"><figcaption>Week 1: factory walkthrough</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"><figcaption>Inside the frame</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-fan.webp" alt="The cooler's fan housing, seen from inside the frame" loading="lazy"><figcaption>Fan housing</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-pad.webp" alt="A cooler with its cooling pad exposed" loading="lazy"><figcaption>Cooling pad</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-controls.webp" alt="The cooler's control box and water valve" loading="lazy"><figcaption>Control box and valve</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>Week 9: site visit, Mandai</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>Several units at one venue</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting the new wrap</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Installing the side panels</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Deployed indoors</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>Two units side by side</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"><figcaption>Custom printed wrap</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"><figcaption>Grille and wrap detail</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"> <figcaption>Week 1: factory walkthrough</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"> <figcaption>Inside the frame</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-fan.webp" alt="The cooler's fan housing, seen from inside the frame" loading="lazy"> <figcaption>Fan housing</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-pad.webp" alt="A cooler with its cooling pad exposed" loading="lazy"> <figcaption>Cooling pad</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="factory-controls.webp" alt="The cooler's control box and water valve" loading="lazy"> <figcaption>Control box and valve</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"> <figcaption>Week 9: site visit, Mandai</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"> <figcaption>Several units at one venue</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"> <figcaption>Fitting the new wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"> <figcaption>Installing the side panels</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"> <figcaption>Deployed indoors</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"> <figcaption>Two units side by side</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"> <figcaption>Custom printed wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"> <figcaption>Grille and wrap detail</figcaption></figure>
 
     </div>
   </div>
@@ -818,19 +858,19 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="sec-head st-head">
     <div>
       <img src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
-      <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span><span class="line-mask"><span>ST Engineering.</span></span></h2>
+      <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span> <span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
-    <p class="sec-note">Six projects, in the order I built them. Confidential data is replaced with samples or blurred.</p>
+    <p class="sec-note">Six projects, in the order I built them, starting 7 Sep 2026 (week 1). Confidential data is replaced with samples or blurred.</p>
   </div>
   <div class="wk" data-reveal>
-    <div class="wk-row wk-scale" aria-hidden="true"><span class="wk-name">Internship week</span><span class="wk-ticks"><i style="--s:1">Wk 1</i><i style="--s:5">5</i><i style="--s:9">9</i><i style="--s:13">13</i><i style="--s:17">17</i><i style="--s:20">20</i></span><span class="wk-when"></span></div>
-    <a class="wk-row" href="#p-so"><span class="wk-name">Sales order automation</span><span class="wk-track"><i style="--s:1;--e:4"></i></span><span class="wk-when">Wk 1–4</span></a>
-    <a class="wk-row" href="#p-dash"><span class="wk-name">Sales dashboard</span><span class="wk-track"><i style="--s:2;--e:2"></i></span><span class="wk-when">Wk 2</span></a>
-    <a class="wk-row" href="#p-acc"><span class="wk-name">Account hierarchy</span><span class="wk-track"><i style="--s:2;--e:2"></i></span><span class="wk-when">Wk 2</span></a>
-    <a class="wk-row" href="#p-faq"><span class="wk-name">Support website</span><span class="wk-track"><i style="--s:5;--e:12"></i></span><span class="wk-when">Wk 5–12</span></a>
-    <a class="wk-row" href="#p-man"><span class="wk-name">Guides and 3D model</span><span class="wk-track"><i style="--s:11;--e:12"></i></span><span class="wk-when">Wk 11–12</span></a>
-    <a class="wk-row" href="#p-cs"><span class="wk-name">Customer service and quotation tools</span><span class="wk-track"><i style="--s:13;--e:20" class="open"></i></span><span class="wk-when">Wk 13 on</span></a>
-    <div class="wk-row wk-miles"><span class="wk-name">On site</span><span class="wk-track"><b style="--s:1" title="Factory walkthrough"></b><b style="--s:9" title="Mandai site visit"></b><em style="--s:1">Factory walkthrough</em><em style="--s:9">Mandai site visit</em></span><span class="wk-when"></span><span class="wk-mtext">Wk 1: factory walkthrough<br>Wk 9: Mandai site visit</span></div>
+    <div class="wk-row wk-scale" aria-hidden="true"><span class="wk-name">Week starting</span> <span class="wk-ticks"><i style="--s:1">Wk 1<small>7 Sep</small></i> <i style="--s:5">Wk 5<small>5 Oct</small></i> <i style="--s:9">Wk 9<small>2 Nov</small></i> <i style="--s:13">Wk 13<small>30 Nov</small></i> <i style="--s:17">Wk 17<small>28 Dec</small></i> <i style="--s:20">Wk 20<small>18 Jan</small></i></span> <span class="wk-when"></span></div>
+    <a class="wk-row" href="#p-so"><span class="wk-name">Sales order automation</span> <span class="wk-track"><i style="--s:1;--e:4"></i></span> <span class="wk-when">Wk 1–4</span></a>
+    <a class="wk-row" href="#p-dash"><span class="wk-name">Sales dashboard</span> <span class="wk-track"><i style="--s:2;--e:2"></i></span> <span class="wk-when">Wk 2</span></a>
+    <a class="wk-row" href="#p-acc"><span class="wk-name">Account hierarchy</span> <span class="wk-track"><i style="--s:2;--e:2"></i></span> <span class="wk-when">Wk 2</span></a>
+    <a class="wk-row" href="#p-faq"><span class="wk-name">Support website</span> <span class="wk-track"><i style="--s:5;--e:12"></i></span> <span class="wk-when">Wk 5–12</span></a>
+    <a class="wk-row" href="#p-man"><span class="wk-name">Guides and 3D model</span> <span class="wk-track"><i style="--s:11;--e:12"></i></span> <span class="wk-when">Wk 11–12</span></a>
+    <a class="wk-row" href="#p-cs"><span class="wk-name">Customer service and quotation tools</span> <span class="wk-track"><i style="--s:13;--e:20" class="open"></i></span> <span class="wk-when">Wk 13+</span></a>
+    <div class="wk-row wk-miles"><span class="wk-name">On site</span> <span class="wk-track"><b style="--s:1" title="Factory walkthrough"></b> <b style="--s:9" title="Mandai site visit"></b> <em style="--s:1">Factory walkthrough</em> <em style="--s:9">Mandai site visit</em></span> <span class="wk-when"></span> <span class="wk-mtext">Wk 1: factory walkthrough<br> Wk 9: Mandai site visit</span></div>
   </div>
   <!-- SO -->
   <article class="show" id="p-so">
@@ -839,42 +879,42 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <div class="demo">
           <div class="letter">
             <div class="lh">Sales Order Confirmation</div>
-            <div class="ln" style="width:70%"></div><div class="ln" style="width:55%"></div>
-            <div class="f"><b>SO No.</b><span data-f>SO-24017</span></div>
-            <div class="f"><b>Customer</b><span data-f>Sample Company Pte Ltd</span></div>
+            <div class="ln" style="width:70%"></div> <div class="ln" style="width:55%"></div>
+            <div class="f"><b>SO No.</b> <span data-f>SO-24017</span></div>
+            <div class="f"><b>Customer</b> <span data-f>Sample Company Pte Ltd</span></div>
             <div class="ln" style="width:85%"></div>
-            <div class="f"><b>Equipment No.</b><span data-f>UC-00042</span></div>
-            <div class="f"><b>Servicing</b><span data-f>Yes</span></div>
-            <div class="f"><b>Type</b><span data-f>Annual</span></div>
-            <div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
+            <div class="f"><b>Equipment No.</b> <span data-f>UC-00042</span></div>
+            <div class="f"><b>Servicing</b> <span data-f>Yes</span></div>
+            <div class="f"><b>Type</b> <span data-f>Annual</span></div>
+            <div class="ln" style="width:90%"></div> <div class="ln" style="width:60%"></div>
           </div>
           <div class="sheet">
-            <div class="sheet-bar"><span>SO list</span><button class="replay" type="button">Replay</button></div>
+            <div class="sheet-bar"><span>SO list</span> <button class="replay" type="button">Replay</button></div>
             <table>
-              <thead><tr><th>SO No</th><th>Customer</th><th>Equipment</th><th>Servicing</th><th>Type</th></tr></thead>
+              <thead><tr><th>SO No</th> <th>Customer</th> <th>Equipment</th> <th>Servicing</th> <th>Type</th></tr></thead>
               <tbody>
-                <tr><td>SO-24015</td><td>Sample Co A</td><td>UC-00031</td><td>No</td><td>–</td></tr>
-                <tr><td>SO-24016</td><td>Sample Co B</td><td>UC-00038</td><td>Yes</td><td>Annual</td></tr>
-                <tr class="new"><td>SO-24017</td><td>Sample Company Pte Ltd</td><td>UC-00042</td><td>Yes</td><td>Annual</td></tr>
+                <tr><td>SO-24015</td> <td>Sample Co A</td> <td>UC-00031</td> <td>No</td> <td>–</td></tr>
+                <tr><td>SO-24016</td> <td>Sample Co B</td> <td>UC-00038</td> <td>Yes</td> <td>Annual</td></tr>
+                <tr class="new"><td>SO-24017</td> <td>Sample Company Pte Ltd</td> <td>UC-00042</td> <td>Yes</td> <td>Annual</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <div class="flowline"><span>Order PDFs</span><i>→</i><span>SharePoint folder</span><i>→</i><span>Python parser</span><i>→</i><span>Excel</span><i>→</i><span>Web dashboard</span></div>
+        <div class="flowline"><span>Order PDFs</span> <i>→</i> <span>SharePoint folder</span> <i>→</i> <span>Python parser</span> <i>→</i> <span>Excel</span> <i>→</i> <span>Web dashboard</span></div>
       </div>
       <p class="cap">Interactive demo with sample data.</p>
       <div class="browser so-real" data-lb-one>
-        <div class="bar"><i></i><i></i><i></i><span>SO List dashboard</span></div>
+        <div class="bar"><i></i> <i></i> <i></i> <span>SO List dashboard</span></div>
         <figure data-lb="so" style="margin:0"><img src="so-list.webp" alt="The real SO List dashboard, with customer details blurred" loading="lazy"></figure>
       </div>
       <p class="cap">The real dashboard, with customer details blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 1–4</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 1–4</span>
       <h3>Sales Order Automation</h3>
       <p>Sales and delivery orders arrived as PDFs in two different layouts, and each one was typed into the SO list by hand. I built a Python pipeline that reads them, matches every delivery order to its sales order and keeps one master list.</p>
-      <div class="out"><b>Outcome</b>Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop, reads straight from SharePoint, flags overdue servicing and refreshes on a schedule.</div>
-      <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
+      <div class="out"><b>Outcome</b> Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop, reads straight from SharePoint, flags overdue servicing and refreshes on a schedule.</div>
+      <div class="stack"><span>Python</span> <span>pdfplumber</span> <span>openpyxl</span> <span>Power Automate</span> <span>Flask</span></div>
     </div>
   </article>
   <!-- DASH -->
@@ -884,11 +924,11 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <div class="d-before">
           <span class="d-tag bad">Before</span>
           <div class="mini-sheet">
-            <div class="ms-row ms-h"><span>Country</span><span>Revenue</span><span>Units</span></div>
-            <div class="ms-row"><span>Country A</span><span class="ref">#REF!</span><span class="ref">#REF!</span></div>
-            <div class="ms-row"><span>Country B</span><span class="ref">#REF!</span><span>···</span></div>
-            <div class="ms-row"><span>Country C</span><span>···</span><span class="ref">#REF!</span></div>
-            <div class="ms-row"><span>Total</span><span class="ref">#REF!</span><span class="ref">#REF!</span></div>
+            <div class="ms-row ms-h"><span>Country</span> <span>Revenue</span> <span>Units</span></div>
+            <div class="ms-row"><span>Country A</span> <span class="ref">#REF!</span> <span class="ref">#REF!</span></div>
+            <div class="ms-row"><span>Country B</span> <span class="ref">#REF!</span> <span>···</span></div>
+            <div class="ms-row"><span>Country C</span> <span>···</span> <span class="ref">#REF!</span></div>
+            <div class="ms-row"><span>Total</span> <span class="ref">#REF!</span> <span class="ref">#REF!</span></div>
           </div>
           <p>Summary formulas pointed at pivot rows. Filter a country out, and they broke.</p>
         </div>
@@ -896,10 +936,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <div class="d-after">
           <span class="d-tag good">After</span>
           <div class="wf">
-            <div class="wf-slicer"><b>Slicer</b><i class="on">Year</i><i>Country</i></div>
-            <div class="wf-kpis"><i></i><i></i><i></i></div>
-            <div class="wf-charts"><div class="wf-bars"><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:55%"></i></div><div class="wf-donut"></div></div>
-            <div class="wf-legend"><span>Revenue pivot</span><span>Units pivot</span></div>
+            <div class="wf-slicer"><b>Slicer</b> <i class="on">Year</i> <i>Country</i></div>
+            <div class="wf-kpis"><i></i> <i></i> <i></i></div>
+            <div class="wf-charts"><div class="wf-bars"><i style="--h:70%"></i> <i style="--h:45%"></i> <i style="--h:85%"></i> <i style="--h:30%"></i> <i style="--h:55%"></i></div> <div class="wf-donut"></div></div>
+            <div class="wf-legend"><span>Revenue pivot</span> <span>Units pivot</span></div>
           </div>
           <p>Two pivot tables, one shared slicer, summary cards and charts on one page.</p>
         </div>
@@ -907,33 +947,33 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Illustration of the rebuild. No real figures are shown.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Week 2</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <h3>Sales Dashboard</h3>
       <p>The team's sales summary broke with #REF! errors whenever a filter changed. I rebuilt it around two pivot tables and one shared slicer.</p>
-      <div class="out"><b>Outcome</b>Revenue and units now filter by year and country from one place, without errors. The real figures are confidential, so the visual is an illustration.</div>
-      <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
+      <div class="out"><b>Outcome</b> Revenue and units now filter by year and country from one place, without errors. The real figures are confidential, so the visual is an illustration.</div>
+      <div class="stack"><span>Excel</span> <span>PivotTables</span> <span>Slicers</span></div>
     </div>
   </article>
   <!-- ACCOUNT -->
   <article class="show" id="p-acc">
     <div class="show-vis" data-clip>
       <div class="stage acc-stage">
-        <div class="acc-flow"><span><b>160+</b> Excel exports, one per account</span><i>→</i><span><b>build_hierarchy.py</b> reads and links them</span><i>→</i><span><b>1</b> workbook</span></div>
+        <div class="acc-flow"><span><b>160+</b> Excel exports, one per account</span> <i>→</i> <span><b>build_hierarchy.py</b> reads and links them</span> <i>→</i> <span><b>1</b> workbook</span></div>
         <div class="xl">
-          <div class="xl-bar"><span>Hierarchy.xlsx</span><em>Sample data</em></div>
+          <div class="xl-bar"><span>Hierarchy.xlsx</span> <em>Sample data</em></div>
           <table>
-            <thead><tr><th></th><th>Account</th><th>Group</th><th>User / Device</th><th>Type</th></tr></thead>
+            <thead><tr><th></th> <th>Account</th> <th>Group</th> <th>User / Device</th> <th>Type</th></tr></thead>
             <tbody>
-              <tr class="l1"><td>1</td><td>Sample Account A</td><td></td><td></td><td>Account</td></tr>
-              <tr class="l2"><td>2</td><td></td><td>Pavilion B</td><td></td><td>Group</td></tr>
-              <tr class="l3"><td>3</td><td></td><td></td><td>user01@example.com</td><td>User</td></tr>
-              <tr class="l3"><td>4</td><td></td><td></td><td>UC-00042</td><td>Device</td></tr>
-              <tr class="l3"><td>5</td><td></td><td></td><td>UC-00043</td><td>Device</td></tr>
-              <tr class="l2"><td>6</td><td></td><td>Main Hall</td><td></td><td>Group</td></tr>
-              <tr class="l3"><td>7</td><td></td><td></td><td>UC-00051</td><td>Device</td></tr>
-              <tr class="l1"><td>8</td><td>Sample Account B</td><td></td><td></td><td>Account</td></tr>
-              <tr class="l2"><td>9</td><td></td><td>Level 1</td><td></td><td>Group</td></tr>
-              <tr class="l3"><td>10</td><td></td><td></td><td>user02@example.com</td><td>User</td></tr>
+              <tr class="l1"><td>1</td> <td>Sample Account A</td> <td></td> <td></td> <td>Account</td></tr>
+              <tr class="l2"><td>2</td> <td></td> <td>Pavilion B</td> <td></td> <td>Group</td></tr>
+              <tr class="l3"><td>3</td> <td></td> <td></td> <td>user01@example.com</td> <td>User</td></tr>
+              <tr class="l3"><td>4</td> <td></td> <td></td> <td>UC-00042</td> <td>Device</td></tr>
+              <tr class="l3"><td>5</td> <td></td> <td></td> <td>UC-00043</td> <td>Device</td></tr>
+              <tr class="l2"><td>6</td> <td></td> <td>Main Hall</td> <td></td> <td>Group</td></tr>
+              <tr class="l3"><td>7</td> <td></td> <td></td> <td>UC-00051</td> <td>Device</td></tr>
+              <tr class="l1"><td>8</td> <td>Sample Account B</td> <td></td> <td></td> <td>Account</td></tr>
+              <tr class="l2"><td>9</td> <td></td> <td>Level 1</td> <td></td> <td>Group</td></tr>
+              <tr class="l3"><td>10</td> <td></td> <td></td> <td>user02@example.com</td> <td>User</td></tr>
             </tbody>
           </table>
         </div>
@@ -941,11 +981,11 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Sample data. The real account data is confidential.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Week 2</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <h3>Account Hierarchy Builder</h3>
       <p>The team had over 160 Excel exports, one per customer account. Seeing what sat under each account meant opening them one by one.</p>
-      <div class="out"><b>Outcome</b>A Python script that links every user and device to its group and account, so the whole hierarchy sits in one workbook instead of 160+ files.</div>
-      <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
+      <div class="out"><b>Outcome</b> A Python script that links every user and device to its group and account, so the whole hierarchy sits in one workbook instead of 160+ files.</div>
+      <div class="stack"><span>Python</span> <span>openpyxl</span> <span>Excel</span></div>
     </div>
   </article>
   <!-- FAQ -->
@@ -953,7 +993,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-vis" data-clip>
       <div class="shots" data-shots>
         <div class="browser">
-          <div class="bar"><i></i><i></i><i></i><span>airbitat-faq.onrender.com</span></div>
+          <div class="bar"><i></i> <i></i> <i></i> <span>airbitat-faq.onrender.com</span></div>
           <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
             <img class="on" src="faq-signin.webp" alt="Sign-in page" loading="lazy">
             <img src="faq-home.webp" alt="Troubleshooting home with the three-step guide" loading="lazy">
@@ -966,24 +1006,24 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           </div>
         </div>
         <div class="thumbs">
-          <button type="button" class="thumb on" data-i="0" aria-label="Show Sign in"><img src="faq-signin.webp" alt="" loading="lazy"><span>Sign in</span></button>
-          <button type="button" class="thumb" data-i="1" aria-label="Show Troubleshooting"><img src="faq-home.webp" alt="" loading="lazy"><span>Troubleshooting</span></button>
-          <button type="button" class="thumb" data-i="2" aria-label="Show Checklist"><img src="faq-checks.webp" alt="" loading="lazy"><span>Checklist</span></button>
-          <button type="button" class="thumb" data-i="3" aria-label="Show Contact service"><img src="faq-enquiry.webp" alt="" loading="lazy"><span>Contact service</span></button>
-          <button type="button" class="thumb" data-i="4" aria-label="Show Admin"><img src="faq-admin.webp" alt="" loading="lazy"><span>Admin</span></button>
-          <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img src="svc-steps.webp" alt="" loading="lazy"><span>Service Steps</span></button>
-          <button type="button" class="thumb" data-i="6" aria-label="Show Service Steps in Chinese"><img src="svc-steps-zh.webp" alt="" loading="lazy"><span>中文 version</span></button>
-          <button type="button" class="thumb" data-i="7" aria-label="Show step detail"><img src="svc-step-detail.webp" alt="" loading="lazy"><span>Step detail</span></button>
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Sign in"><img src="faq-signin.webp" alt="" loading="lazy"> <span>Sign in</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Troubleshooting"><img src="faq-home.webp" alt="" loading="lazy"> <span>Troubleshooting</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show Checklist"><img src="faq-checks.webp" alt="" loading="lazy"> <span>Checklist</span></button>
+          <button type="button" class="thumb" data-i="3" aria-label="Show Contact service"><img src="faq-enquiry.webp" alt="" loading="lazy"> <span>Contact service</span></button>
+          <button type="button" class="thumb" data-i="4" aria-label="Show Admin"><img src="faq-admin.webp" alt="" loading="lazy"> <span>Admin</span></button>
+          <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img src="svc-steps.webp" alt="" loading="lazy"> <span>Service Steps</span></button>
+          <button type="button" class="thumb" data-i="6" aria-label="Show Service Steps in Chinese"><img src="svc-steps-zh.webp" alt="" loading="lazy"> <span>中文 version</span></button>
+          <button type="button" class="thumb" data-i="7" aria-label="Show step detail"><img src="svc-step-detail.webp" alt="" loading="lazy"> <span>Step detail</span></button>
         </div>
       </div>
       <p class="cap">Screenshots of the live site. The admin page shows sample entries.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 5–12</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 5–12</span>
       <h3>Airbitat Support Form</h3>
       <p>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried. I designed and built a website that guides them through the checks and sends anything unresolved to the team, with photos and a record of each step.</p>
-      <div class="out"><b>Outcome</b>Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
-      <div class="stack"><span>HTML/CSS/JS</span><span>Render</span><span>Cloudinary</span><span>Apps Script</span></div>
+      <div class="out"><b>Outcome</b> Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
+      <div class="stack"><span>HTML/CSS/JS</span> <span>Render</span> <span>Cloudinary</span> <span>Apps Script</span></div>
       <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
     </div>
   </article>
@@ -991,24 +1031,24 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <article class="show" id="p-man">
     <div class="show-vis" data-clip>
       <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>Urban Cooler 3D model</span></div>
+        <div class="bar"><i></i> <i></i> <i></i> <span>Urban Cooler 3D model</span></div>
         <div class="frame3d">
           <iframe src="cooler-3d.html" title="Interactive 3D model of the Urban Cooler" loading="lazy"></iframe>
           <button type="button" class="shield">Click to explore the 3D model</button>
         </div>
       </div>
       <div class="strip6">
-        <figure data-lb="man"><img src="m3d-rig.webp" alt="3D model with the lifting rig shown" loading="lazy"><figcaption>Lifting rig</figcaption></figure>
-        <figure data-lb="man"><img src="m3d-parts.webp" alt="3D model with the parts separated" loading="lazy"><figcaption>Parts separated</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"><figcaption>Installation guide</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"><figcaption>Major servicing</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"><figcaption>Part replacement</figcaption></figure>
+        <figure data-lb="man"><img src="m3d-rig.webp" alt="3D model with the lifting rig shown" loading="lazy"> <figcaption>Lifting rig</figcaption></figure>
+        <figure data-lb="man"><img src="m3d-parts.webp" alt="3D model with the parts separated" loading="lazy"> <figcaption>Parts separated</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+        <figure data-lb="man" class="doc"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
       </div>
       <p class="cap">Live 3D model. Drag to rotate, or use its buttons to show the lifting rig and separate the parts.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 11–12</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 11–12</span>
       <h3>Guides and 3D model</h3>
       <p>Installation and servicing guidance was scattered across training slides and manufacturer sheets. I turned it into four illustrated guides.</p>
       <ul class="pts">
@@ -1017,25 +1057,25 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <li><b>Major servicing</b> The 12-month service in 9 steps</li>
         <li><b>Part replacement</b> Pump, level sensor and valves</li>
       </ul>
-      <div class="out"><b>Outcome</b>Four guides handed over to the team, illustrated from a 3D model I checked against CAD drawings and site photos.</div>
-      <div class="stack"><span>Technical writing</span><span>3D modelling</span><span>three.js</span></div>
+      <div class="out"><b>Outcome</b> Four guides handed over to the team, illustrated from a 3D model I checked against CAD drawings and site photos.</div>
+      <div class="stack"><span>Technical writing</span> <span>3D modelling</span> <span>three.js</span></div>
     </div>
   </article>
   <div class="rail-wrap" data-reveal>
-    <div class="rail-head"><h4>Inside the guides</h4><span>12 of the 19 pages I wrote and illustrated. Scroll sideways, or click a page to read it.</span></div>
+    <div class="rail-head"><h4>Inside the guides</h4> <span>12 of the 19 pages I wrote and illustrated. Scroll sideways, or click a page to read it.</span></div>
     <div class="rail" data-lenis-prevent tabindex="0" aria-label="Pages from the guides">
-      <figure data-lb="pages"><img src="pg-hoist-2.webp" alt="Hoisting guide: lifting with a spreader beam" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-hoist-3.webp" alt="Hoisting guide: sling angles and trial lift" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-hoist-5.webp" alt="Hoisting guide: what not to do" loading="lazy"><figcaption>Hoisting guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-inst-2.webp" alt="Installation guide: maintenance clearances" loading="lazy"><figcaption>Installation guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-inst-3.webp" alt="Installation guide: clearances for servicing" loading="lazy"><figcaption>Installation guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-inst-5.webp" alt="Installation guide: placement mistakes to avoid" loading="lazy"><figcaption>Installation guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-2.webp" alt="Major servicing: louvers, filters and covers" loading="lazy"><figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-4.webp" alt="Major servicing: media and heat exchangers" loading="lazy"><figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-5.webp" alt="Major servicing: accessories and water tank" loading="lazy"><figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-6.webp" alt="Major servicing: reinstating the unit" loading="lazy"><figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-part-2.webp" alt="Part replacement: water pump and level sensor" loading="lazy"><figcaption>Part replacement</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-part-3.webp" alt="Part replacement: inlet and drain valves" loading="lazy"><figcaption>Part replacement</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-hoist-2.webp" alt="Hoisting guide: lifting with a spreader beam" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-hoist-3.webp" alt="Hoisting guide: sling angles and trial lift" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-hoist-5.webp" alt="Hoisting guide: what not to do" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-inst-2.webp" alt="Installation guide: maintenance clearances" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-inst-3.webp" alt="Installation guide: clearances for servicing" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-inst-5.webp" alt="Installation guide: placement mistakes to avoid" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-2.webp" alt="Major servicing: louvers, filters and covers" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-4.webp" alt="Major servicing: media and heat exchangers" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-5.webp" alt="Major servicing: accessories and water tank" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-serv-6.webp" alt="Major servicing: reinstating the unit" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-part-2.webp" alt="Part replacement: water pump and level sensor" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
+      <figure data-lb="pages"><img src="pg-part-3.webp" alt="Part replacement: inlet and drain valves" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
     </div>
   </div>
   <!-- QUOTATION TOOLS -->
@@ -1043,7 +1083,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-vis" data-clip>
       <div class="shots" data-shots>
         <div class="browser">
-          <div class="bar"><i></i><i></i><i></i><span>Customer service tools</span></div>
+          <div class="bar"><i></i> <i></i> <i></i> <span>Customer service tools</span></div>
           <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
             <img class="on" src="tool-templates.webp" alt="Sales email templates tool: nine steps from quotation to fault reply, with fill-in details and a live preview" loading="lazy">
             <img src="tool-email-helper.webp" alt="Email Helper: pick an email type, fill in the quotation details and copy a formatted subject and body" loading="lazy">
@@ -1051,15 +1091,15 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           </div>
         </div>
         <div class="thumbs t3">
-          <button type="button" class="thumb on" data-i="0" aria-label="Show Email templates"><img src="tool-templates.webp" alt="" loading="lazy"><span>Email templates</span></button>
-          <button type="button" class="thumb" data-i="1" aria-label="Show Email Helper"><img src="tool-email-helper.webp" alt="" loading="lazy"><span>Email Helper</span></button>
-          <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img src="tool-sop.webp" alt="" loading="lazy"><span>Quotation process map</span></button>
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Email templates"><img src="tool-templates.webp" alt="" loading="lazy"> <span>Email templates</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Email Helper"><img src="tool-email-helper.webp" alt="" loading="lazy"> <span>Email Helper</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img src="tool-sop.webp" alt="" loading="lazy"> <span>Quotation process map</span></button>
         </div>
       </div>
       <p class="cap">Screenshots of my tools. Names, amounts and quotation numbers are placeholders.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 13–16</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 13–16</span>
       <h3>Quotation tools</h3>
       <p>In week 13 I took over quotations, purchase orders and enquiries. I learned the process from handwritten SOP notes, then built tools around it.</p>
       <ul class="pts">
@@ -1068,8 +1108,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <li><b>Email Helper</b> Fills in the QT number, customer, model and job type</li>
         <li><b>Trackers</b> Quotation follow-ups and open tasks</li>
       </ul>
-      <div class="out"><b>Outcome</b>One consistent format for every quotation email, from approval request to fault reply.</div>
-      <div class="stack"><span>HTML/CSS/JS</span><span>Excel</span><span>SOP design</span></div>
+      <div class="out"><b>Outcome</b> One consistent format for every quotation email, from approval request to fault reply.</div>
+      <div class="stack"><span>HTML/CSS/JS</span> <span>Excel</span> <span>SOP design</span></div>
       <a href="email-templates.html" class="btn btn-line" target="_blank" rel="noopener">Try the email templates ↗</a>
     </div>
   </article>
@@ -1078,39 +1118,39 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- SCHOOL PROJECTS -->
 <section class="sec school" id="projects">
   <div class="sec-head">
-    <h2 class="sec-title"><span class="line-mask"><span>School</span></span><span class="line-mask"><span>projects.</span></span></h2>
+    <h2 class="sec-title"><span class="line-mask"><span>School</span></span> <span class="line-mask"><span>projects.</span></span></h2>
     <p class="sec-note">Robotics, IoT and product work from my diploma at Nanyang Polytechnic.</p>
   </div>
   <!-- ECOPAW -->
   <article class="proj" id="p-eco">
     <div class="proj-head" data-reveal>
-      <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>2026<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Group project</span><h3>EcoPaw</h3></div>
+      <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>2026<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Group project</span> <h3>EcoPaw</h3></div>
       <div>
         <p>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app. I developed the business model and competitor analysis, designed the app's UI/UX and pitched the concept.</p>
-        <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
+        <div class="stack"><span>Business model</span> <span>UI/UX</span> <span>Pitching</span></div>
         <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
       </div>
     </div>
-    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="eco" style="--r:0.716"><img src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"><figcaption>Rewards app</figcaption></figure><figure data-lb="eco" style="--r:1.421"><img src="eco-screens.webp" alt="EcoPaw app screens: scan the bin, earn points, redeem rewards" loading="lazy"><figcaption>App screens I designed</figcaption></figure><figure data-lb="eco" style="--r:1.202"><img src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"><figcaption>Smart bin</figcaption></figure></div><div class="jg-row"><figure data-lb="eco" style="--r:1.636"><img src="eco-bin-views.webp" alt="EcoPaw bin from the back, front, side, bottom and top" loading="lazy"><figcaption>Bin views</figcaption></figure><figure data-lb="eco" style="--r:1.942"><img src="eco-scoop-parts.webp" alt="EcoPawScoop CAD model with its parts list" loading="lazy"><figcaption>Scoop and parts list</figcaption></figure></div><div class="jg-row solo"><figure data-lb="eco" style="--r:2.02"><img src="eco-storyboard.webp" alt="Storyboard of how a dog owner uses the EcoPaw system" loading="lazy"><figcaption>How the system is used</figcaption></figure></div></div>
+    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="eco" style="--r:0.716"><img src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"> <figcaption>Rewards app</figcaption></figure> <figure data-lb="eco" style="--r:1.421"><img src="eco-screens.webp" alt="EcoPaw app screens: scan the bin, earn points, redeem rewards" loading="lazy"> <figcaption>App screens I designed</figcaption></figure> <figure data-lb="eco" style="--r:1.202"><img src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"> <figcaption>Smart bin</figcaption></figure></div> <div class="jg-row"><figure data-lb="eco" style="--r:1.636"><img src="eco-bin-views.webp" alt="EcoPaw bin from the back, front, side, bottom and top" loading="lazy"> <figcaption>Bin views</figcaption></figure> <figure data-lb="eco" style="--r:1.942"><img src="eco-scoop-parts.webp" alt="EcoPawScoop CAD model with its parts list" loading="lazy"> <figcaption>Scoop and parts list</figcaption></figure></div> <div class="jg-row solo"><figure data-lb="eco" style="--r:2.02"><img src="eco-storyboard.webp" alt="Storyboard of how a dog owner uses the EcoPaw system" loading="lazy"> <figcaption>How the system is used</figcaption></figure></div></div>
   </article>
   <!-- PILL -->
   <article class="proj" id="p-pill">
     <div class="proj-head" data-reveal>
-      <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>2025<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>IoT project</span><h3>Smart Pill Dispenser</h3></div>
+      <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>2025<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>IoT project</span> <h3>Smart Pill Dispenser</h3></div>
       <div>
         <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-connected Python dashboard, then traced and fixed the sync faults between the hardware and the cloud.</p>
-        <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
+        <div class="stack"><span>Raspberry Pi</span> <span>Python</span> <span>Tkinter</span> <span>Adafruit IO</span></div>
       </div>
     </div>
-    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="pill" style="--r:0.722"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure><figure data-lb="pill" style="--r:0.751"><img src="pill-mechanism.webp" alt="Inside the dispenser: wiring, sensors and the servo locking mechanism" loading="lazy"><figcaption>Wiring and locking mechanism</figcaption></figure><figure data-lb="pill" style="--r:1.263"><img src="pill-dashboard.webp" alt="My Python dashboard showing status, pills remaining and alerts" loading="lazy"><figcaption>My Python dashboard</figcaption></figure></div><div class="jg-row"><figure data-lb="pill" style="--r:1.012"><img src="pill-code-sensehat.webp" alt="Python code for the SenseHat passcode check and LED feedback" loading="lazy"><figcaption>Passcode check (Python)</figcaption></figure><figure data-lb="pill" style="--r:1.322"><img src="pill-code-servo.webp" alt="Python code configuring the servo motors for the panel lock and dispenser" loading="lazy"><figcaption>Servo control (Python)</figcaption></figure></div></div>
+    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="pill" style="--r:0.722"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"> <figcaption>Prototype</figcaption></figure> <figure data-lb="pill" style="--r:0.751"><img src="pill-mechanism.webp" alt="Inside the dispenser: wiring, sensors and the servo locking mechanism" loading="lazy"> <figcaption>Wiring and locking mechanism</figcaption></figure> <figure data-lb="pill" style="--r:1.263"><img src="pill-dashboard.webp" alt="My Python dashboard showing status, pills remaining and alerts" loading="lazy"> <figcaption>My Python dashboard</figcaption></figure></div> <div class="jg-row"><figure data-lb="pill" style="--r:1.012"><img src="pill-code-sensehat.webp" alt="Python code for the SenseHat passcode check and LED feedback" loading="lazy"> <figcaption>Passcode check (Python)</figcaption></figure> <figure data-lb="pill" style="--r:1.322"><img src="pill-code-servo.webp" alt="Python code configuring the servo motors for the panel lock and dispenser" loading="lazy"> <figcaption>Servo control (Python)</figcaption></figure></div></div>
   </article>
 </section>
 
 <!-- BUSINESS -->
 <section class="sec biz" id="business">
-  <p class="biz-k" data-reveal>Entrepreneurship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Founder, since 2024</p>
+  <p class="biz-k" data-reveal>Entrepreneurship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Founder, since 2024</p>
   <div class="biz-wrap">
-    <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 figures</div>
+    <div class="biz-big" data-reveal>S$300<br> <span>→</span> 5 figures</div>
     <div class="biz-photos">
       <figure data-lb="watch"><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
       <figure data-lb="watch"><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
@@ -1118,10 +1158,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     </div>
   </div>
   <div class="biz-row">
-    <div data-reveal><b>2024</b><span>Started with S$300 of my own money</span></div>
-    <div data-reveal><b>Sourcing</b><span>I source, authenticate and grade every watch myself</span></div>
-    <div data-reveal><b>Pricing</b><span>I price from market research and negotiate every deal myself</span></div>
-    <div data-reveal><b>First year</b><span>Five-figure revenue and a base of repeat customers</span></div>
+    <div data-reveal><b>2024</b> <span>Started with S$300 of my own money</span></div>
+    <div data-reveal><b>Sourcing</b> <span>I source, authenticate and grade every watch myself</span></div>
+    <div data-reveal><b>Pricing</b> <span>I price from market research and negotiate every deal myself</span></div>
+    <div data-reveal><b>First year</b> <span>Five-figure revenue and a base of repeat customers</span></div>
   </div>
   <div class="biz-cta">
     <p>A luxury watch resale business. Self-funded and still running.</p>
@@ -1132,42 +1172,44 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- PROFILE -->
 <section class="sec" id="profile">
   <div class="prof2">
-    <div class="prof-main"><p class="prof-k">About</p><p class="prof-say" data-reveal>Robotics &amp; Mechatronics at Nanyang Polytechnic, class of 2027. From sales orders to customer support to my own watch business, I find the slow, manual steps and <mark>replace them with tools that work.</mark></p></div>
-    <div class="pgrid">
-      <div class="pblock" data-reveal>
-        <h3>Education</h3>
-        <p class="pb-title">Diploma in Robotics &amp; Mechatronics</p>
-        <p class="pb-sub">Nanyang Polytechnic<span class="meta-sep" aria-hidden="true"></span><span class="vh">, </span><span class="nw">2024 – 2027 (expected)</span></p>
-        <p class="pb-note"><b>Relevant coursework:</b> Automation Systems Design, Technopreneurship, Microcontroller Applications, Quality Assurance</p>
+    <div class="prof-main"><p class="prof-k">About</p> <p class="prof-say" data-reveal>Robotics &amp; Mechatronics at Nanyang Polytechnic, class of 2027. From sales orders to customer support to my own watch business, I find the slow, manual steps and <mark>replace them with tools that work.</mark></p></div>
+    <div class="prow" data-reveal>
+      <h3 class="prow-k">Education</h3>
+      <div class="prow-body edu">
+        <div>
+          <p class="pb-title">Diploma in Robotics &amp; Mechatronics</p>
+          <p class="pb-sub">Nanyang Polytechnic<span class="meta-sep" aria-hidden="true"></span> <span class="vh">, </span> <span class="nw">2024 – 2027 (expected)</span></p>
+          <p class="pb-note"><b>Relevant coursework:</b> Automation Systems Design, Technopreneurship, Microcontroller Applications, Quality Assurance</p>
+        </div>
+        <div>
+          <h4 class="prow-sub">Selected grades</h4>
+          <ul class="gtiles">
+            <li><b>A+</b> <span>Probability &amp; Statistics</span></li>
+            <li><b>A</b> <span>AI Applications</span></li>
+            <li><b>A</b> <span>Calculus</span></li>
+            <li><b>A</b> <span>Automatic Control</span></li>
+            <li><b>A</b> <span>Motion Control &amp; Drives</span></li>
+            <li><b>A</b> <span>Device Interfacing &amp; Programming</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="pblock" data-reveal>
-        <h3>Selected grades</h3>
-        <ul class="glist">
-          <li><span>Probability &amp; Statistics</span><b>A+</b></li>
-          <li><span>AI Applications</span><b>A</b></li>
-          <li><span>Calculus</span><b>A</b></li>
-          <li><span>Automatic Control</span><b>A</b></li>
-          <li><span>Motion Control &amp; Drives</span><b>A</b></li>
-          <li><span>Device Interfacing &amp; Programming</span><b>A</b></li>
-        </ul>
-      </div>
-      <div class="pblock" data-reveal>
-        <h3>Achievements &amp; leadership</h3>
-        <ul class="alist">
-          <li><b>Top 3, Singapore Physics League</b><span>Casual Category, 2026</span></li>
-          <li><b>Senior Peer Support Leader, NYP</b><span>Peer Support Leadership Training, Levels 1 &amp; 2</span></li>
-          <li><b>NUS Centre for Hydrogen Innovations Challenge</b><span>Participant, 2026</span></li>
-          <li><b>Huawei Tech4City Competition</b><span>Participant, 2026</span></li>
-        </ul>
-      </div>
-      <div class="pblock" data-reveal>
-        <h3>Skills</h3>
-        <dl class="slist">
-          <div><dt>Programming</dt><dd>Python, C++, HTML/CSS/JavaScript, Flask, Tkinter</dd></div>
-          <div><dt>Data &amp; automation</dt><dd>PDF data extraction, reconciliation, Excel automation, Power Automate, Apps Script, statistical analysis</dd></div>
-          <div><dt>Engineering</dt><dd>PLC, microcontrollers, IoT, CAD (Autodesk Inventor), 3D modelling</dd></div>
-          <div><dt>Business</dt><dd>Pricing, negotiation, market research, quotations, inventory management, technical writing</dd></div>
-        </dl>
+    </div>
+    <div class="prow" data-reveal>
+      <h3 class="prow-k">Achievements and leadership</h3>
+      <ul class="prow-body alist2">
+        <li><b>Top 3, Singapore Physics League</b> <span>Casual Category, 2026</span></li>
+        <li><b>Senior Peer Support Leader, NYP</b> <span>Peer Support Leadership Training, Levels 1 and 2</span></li>
+        <li><b>NUS Centre for Hydrogen Innovations Challenge</b> <span>Participant, 2026</span></li>
+        <li><b>Huawei Tech4City Competition</b> <span>Participant, 2026</span></li>
+      </ul>
+    </div>
+    <div class="prow" data-reveal>
+      <h3 class="prow-k">Technical skills</h3>
+      <div class="prow-body sk4">
+        <div><h4 class="prow-sub">Software Development</h4> <ul class="sk"><li>Python</li> <li>C++</li> <li>HTML, CSS, JavaScript</li> <li>Flask</li> <li>Tkinter</li> <li>Google Apps Script</li></ul></div>
+        <div><h4 class="prow-sub">Engineering</h4> <ul class="sk"><li>PLC</li> <li>Microcontrollers</li> <li>IoT</li> <li>CAD (Autodesk Inventor)</li> <li>3D modelling</li></ul></div>
+        <div><h4 class="prow-sub">Automation</h4> <ul class="sk"><li>PDF data extraction</li> <li>Excel automation</li> <li>Power Automate</li> <li>Data reconciliation</li> <li>Statistical analysis</li></ul></div>
+        <div><h4 class="prow-sub">Business</h4> <ul class="sk"><li>Pricing</li> <li>Negotiation</li> <li>Market research</li> <li>Quotations</li> <li>Inventory management</li> <li>Technical writing</li></ul></div>
       </div>
     </div>
   </div>
@@ -1179,22 +1221,22 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <p class="k">Get in touch</p>
     <a class="mail" href="mailto:qx703@proton.me">qx703@proton.me</a>
     <dl class="contact-links">
-      <div><dt>Phone</dt><dd><a href="tel:+6592308839">+65 9230 8839</a></dd></div>
-      <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ngqinxuan" target="_blank" rel="noopener">linkedin.com/in/ngqinxuan</a></dd></div>
-      <div><dt>Résumé</dt><dd><a href="Resume_Ng_Qin_Xuan.pdf" target="_blank" rel="noopener">Download PDF</a></dd></div>
-      <div><dt>Watch shop</dt><dd><a href="https://carousell.app.link/qBIrn3XiW3b" target="_blank" rel="noopener">Carousell</a></dd></div>
+      <div><dt>Phone</dt> <dd><a href="tel:+6592308839">+65 9230 8839</a></dd></div>
+      <div><dt>LinkedIn</dt> <dd><a href="https://linkedin.com/in/ngqinxuan" target="_blank" rel="noopener">linkedin.com/in/ngqinxuan</a></dd></div>
+      <div><dt>Résumé</dt> <dd><a href="Resume_Ng_Qin_Xuan.pdf" target="_blank" rel="noopener">Download PDF</a></dd></div>
+      <div><dt>Watch shop</dt> <dd><a href="https://carousell.app.link/qBIrn3XiW3b" target="_blank" rel="noopener">Carousell</a></dd></div>
     </dl>
   </div>
-  <div class="foot"><span>© 2026 Ng Qin Xuan, Singapore</span><button type="button" class="to-top">Back to top</button></div>
+  <div class="foot"><span>© 2026 Ng Qin Xuan, Singapore</span> <button type="button" class="to-top">Back to top</button></div>
 </section>
 
 </main>
 
 <!-- LIGHTBOX -->
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <div class="lb-top"><span class="lb-ct">1 / 1</span><button type="button" class="lb-close">Close</button></div>
+  <div class="lb-top"><span class="lb-ct">1 / 1</span> <button type="button" class="lb-close">Close</button></div>
   <div class="lb-stage"><img alt=""></div>
-  <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous image">←</button><span class="lb-cap"></span><button type="button" class="lb-next" aria-label="Next image">→</button></div>
+  <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous image">←</button> <span class="lb-cap"></span> <button type="button" class="lb-next" aria-label="Next image">→</button></div>
 </div>
 
 <script>
