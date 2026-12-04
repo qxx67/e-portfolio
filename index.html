@@ -126,27 +126,27 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 /* AIRBITAT HORIZONTAL */
 .air{background:var(--night);color:#E9ECEF;overflow:hidden}
 .air-pin{height:100svh;display:flex;align-items:center}
-.air-track{display:flex;gap:clamp(1rem,2vw,1.6rem);padding:0 var(--pad);align-items:center;height:78svh;will-change:transform}
+.air-track{display:flex;gap:clamp(1rem,2vw,1.6rem);padding:0 var(--pad);padding-right:calc(var(--pad) * 2);align-items:center;height:78svh;will-change:transform}
 .air-intro{flex:none;width:min(40vw,560px);height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-right:2rem}
 .air-intro .k{font-size:.95rem;color:#8A939F}
-.air-intro h2{font-size:clamp(3rem,7vw,7rem);color:#fff}
+.air-intro h2{font-size:clamp(2.6rem,5vw,5.2rem);color:#fff}
 .air-intro h2 span{color:var(--marker)}
 .air-intro p{font-size:1.1rem;max-width:30ch;color:#C5CBD3}
 .air-ph{flex:none;height:100%;aspect-ratio:3/4;position:relative;overflow:hidden;cursor:zoom-in}
 .air-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .air-ph:hover img{transform:scale(1.05)}
 .air-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .9rem;background:linear-gradient(transparent,rgba(17,20,24,.75));font-size:.9rem;font-weight:500;color:#fff}
-.air-did{flex:none;width:min(46vw,620px);height:100%;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding-left:1rem}
+.air-did{flex:none;width:min(42vw,560px);height:100%;display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:0 3rem 0 0}
 .air-did h3{font-family:var(--dp);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:650;letter-spacing:-.03em;color:#fff;margin-bottom:.5rem}
 .air-did a{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-top:1px solid #2c323a;text-decoration:none;transition:padding .4s var(--ease)}
 .air-did a:hover{padding-left:.6rem}
-.air-did a b{font-family:var(--dp);font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.03em;color:#fff}
+.air-did a b{font-family:var(--dp);font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:650;letter-spacing:-.03em;color:#fff}
 .air-did a span{color:#8A939F;font-size:.9rem}
 .air-did a i{font-style:normal;color:var(--marker)}
 .air-src{font-size:.8rem;color:#8A939F;padding:0 var(--pad) 1.4rem}
 @media(max-width:880px){
   .air-pin{height:auto;display:block;padding:4.5rem 0 1rem}
-  .air-track{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;flex-wrap:nowrap;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
+  .air-track{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);flex-wrap:nowrap;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
   .air-intro{width:82vw;height:auto;scroll-snap-align:start;gap:1.5rem}
   .air-ph{height:auto;width:72vw;scroll-snap-align:center}
   .air-did{width:86vw;height:auto;scroll-snap-align:start}
@@ -359,7 +359,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span></span>
     </h1>
     <div class="hero-foot" data-hero-fade>
-      <p class="hero-intro">Ng Qin Xuan. Robotics student, AI Intern at ST Engineering Innosparks, and founder of a watch business.</p>
+      <p class="hero-intro">I'm Qin Xuan: a Robotics &amp; Mechatronics student at NYP, an AI Intern at ST Engineering Innosparks, and the founder of a luxury watch resale business.</p>
       <div class="hero-actions">
         <a href="#work" class="btn btn-solid magnetic">See my work</a>
         <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé</a>
@@ -369,13 +369,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="reel" data-hero-fade>
     <div class="reel-frame">
       <div class="reel-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, on site">
-      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="A pair, deployed">
-      <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="In the garden">
-      <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="New wrap, indoors">
-      <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="Forest wrap">
+      <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler at an outdoor site">
+      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Two Urban Coolers at an indoor venue">
+      <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="Urban Cooler in a garden area">
+      <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="Urban Cooler with a custom printed wrap">
+      <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="Urban Cooler in a covered walkway">
     </div>
-    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, on site</span><span class="ct">1 / 5</span></div>
+    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler at an outdoor site</span><span class="ct">1 / 5</span></div>
   </div>
 </section>
 
@@ -406,37 +406,38 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="air-pin">
     <div class="air-track">
       <div class="air-intro">
-        <span class="k">Internship · Sep 2026 – Apr 2027</span>
-        <h2 class="dp">AI Intern,<br><span>Airbitat.</span></h2>
-        <p>Six months at ST Engineering Innosparks, with the team behind the Urban Cooler. I built their software, then moved into sales.</p>
+        <span class="k">AI Intern, ST Engineering Innosparks<br>Sep 2026 – Apr 2027</span>
+        <h2 class="dp">Six months on the <span>Airbitat</span> team.</h2>
+        <p>Airbitat makes the Urban Cooler. I built software tools for the team's day-to-day operations, then moved into customer service and sales.</p>
       </div>
-      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>On site</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>The fleet</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting a wrap</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Panel installation</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Indoors</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>A pair on display</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"><figcaption>New wrap</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"><figcaption>Close-up</figcaption></figure>
       <div class="air-did">
-        <h3>What I did there</h3>
+        <h3>What I worked on</h3>
         <a href="#p-so"><i>→</i><b>Sales order automation</b><span>Python</span></a>
-        <a href="#p-faq"><i>→</i><b>Customer support website</b><span>Web</span></a>
+        <a href="#p-faq"><i>→</i><b>Customer support site</b><span>Web</span></a>
         <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
         <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
-        <a href="#profile"><i>→</i><b>4 manuals, 3 languages</b><span>Writing</span></a>
-        <a href="#profile"><i>→</i><b>Quotes, POs, enquiries</b><span>Sales</span></a>
+        <a href="#profile"><i>→</i><b>Technical manuals</b><span>3 languages</span></a>
+        <a href="#profile"><i>→</i><b>Quotations and orders</b><span>Sales</span></a>
       </div>
+      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>Deployed outdoors</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>Several units at one venue</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting a printed wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Installing the side panels</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Deployed indoors</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>Two units side by side</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"><figcaption>Custom printed wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"><figcaption>Grille and wrap detail</figcaption></figure>
+
     </div>
   </div>
-  <p class="air-src">Photos of Airbitat Urban Cooler deployments, shared by the team. Click any photo to enlarge.</p>
+  <p class="air-src">Photos of Urban Cooler deployments, shared by the Airbitat team. Click a photo to enlarge it.</p>
 </section>
 
 <!-- WORK -->
 <section class="sec" id="work">
   <div class="sec-head">
     <h2 class="sec-title"><span class="line-mask"><span>Things</span></span><span class="line-mask"><span>I've built.</span></span></h2>
-    <p class="sec-note">Automation, websites, dashboards and robotics. Real photos where I have them, and clearly labelled diagrams where the data is confidential.</p>
+    <p class="sec-note">Automation, websites, dashboards and robotics. Where a project uses confidential company data, I show a labelled diagram instead of a screenshot.</p>
   </div>
 
   <!-- SO -->
@@ -469,13 +470,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         </div>
         <div class="flowline"><span>Order PDFs</span><i>→</i><span>SharePoint folder</span><i>→</i><span>Python parser</span><i>→</i><span>Excel</span><i>→</i><span>Web dashboard</span></div>
       </div>
-      <p class="cap">Interactive diagram with made-up sample data.</p>
+      <p class="cap">Interactive demo with sample data. Real orders are confidential.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · 2026</span>
       <h3>Sales Order Automation</h3>
-      <p>Order PDFs in two layouts used to be copied into Excel by hand. Now a script reads them.</p>
-      <div class="out"><b>Outcome</b>Runs on the team's laptop, reading straight from SharePoint. It catches revisions and cancellations, and flags overdue servicing.</div>
+      <p>Sales order PDFs came in two different layouts and were typed into Excel by hand. I built a Python pipeline that reads them automatically.</p>
+      <div class="out"><b>Outcome</b>It runs on the team's work laptop and reads orders directly from SharePoint. It also handles revised and cancelled orders, and flags overdue servicing.</div>
       <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
     </div>
   </article>
@@ -492,13 +493,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <div class="scr"><div class="st">Admin <em>4</em></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div></div>
         </div>
       </div>
-      <p class="cap">Left: the product. Right: a diagram of the site's flow, not a screenshot.</p>
+      <p class="cap">Left: the Urban Cooler. Right: a diagram of the site's four steps, not a screenshot.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · 2026</span>
       <h3>Airbitat Support Form</h3>
-      <p>The troubleshooting steps used to live in a spreadsheet. Now customers check the common fixes online, and anything unsolved reaches the service team with photos and the full history.</p>
-      <div class="out"><b>Outcome</b>Live and handed over. It has an admin view, service steps in three languages, and the installation guides.</div>
+      <p>A troubleshooting website that replaced Airbitat's Excel-based pre-check process. Customers try the common fixes first, and anything unresolved goes to the service team with photos and a record of the steps already tried.</p>
+      <div class="out"><b>Outcome</b>Live and handed over to the team. It includes an admin dashboard, service steps in English, Chinese and Tamil, and the installation guides.</div>
       <div class="stack"><span>HTML/CSS/JS</span><span>Render</span><span>Cloudinary</span><span>Apps Script</span></div>
     </div>
   </article>
@@ -517,13 +518,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <div class="pnl donut-p"><h5>Units by product</h5><div class="donut"><div></div></div></div>
         </div>
       </div>
-      <p class="cap">Layout diagram. The figures are placeholders.</p>
+      <p class="cap">Layout diagram. The bars are placeholders, not real figures.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship · 2026</span>
       <h3>Sales Dashboard</h3>
-      <p>The old pivots broke with #REF! errors whenever a filter changed. I rebuilt the dashboard so one slicer drives everything.</p>
-      <div class="out"><b>Outcome</b>The team filters by year and country in one place, and nothing breaks.</div>
+      <p>The team's sales summary showed #REF! errors whenever a filter changed. I rebuilt it so a single slicer controls every chart and figure.</p>
+      <div class="out"><b>Outcome</b>The team can filter by year and country in one place, and the summary no longer breaks.</div>
       <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
     </div>
   </article>
@@ -539,9 +540,9 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       </div>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">NYP · 2026 · Group venture</span>
+      <span class="yr">NYP · 2026 · Group project</span>
       <h3>EcoPaw</h3>
-      <p>A smart pet waste system made up of a scoop, an IoT bin and a rewards app. I did the business model, competitor analysis and the app UI/UX, and pitched it.</p>
+      <p>A smart dog waste system: a hands-free scoop, an IoT bin and a rewards app. I worked on the business model, the competitor analysis and the app's UI/UX, and pitched the concept.</p>
       <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
       <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
     </div>
@@ -554,13 +555,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <figure class="b-a" data-lb="pill" tabindex="0"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure>
         <figure class="b-b" data-lb="pill" tabindex="0"><img src="pill-inside.webp" alt="Inside the dispenser: wiring and pill tube" loading="lazy"><figcaption>Inside</figcaption></figure>
         <figure class="b-c" data-lb="pill" tabindex="0"><img src="pill-dash.webp" alt="My Python dashboard showing pills remaining" loading="lazy"><figcaption>My Python dashboard</figcaption></figure>
-        <figure class="b-d" data-lb="pill" tabindex="0"><img src="pill-code.webp" alt="SenseHat passcode code" loading="lazy"><figcaption>Passcode code</figcaption></figure>
+        <figure class="b-d" data-lb="pill" tabindex="0"><img src="pill-code.webp" alt="Python code for the SenseHat passcode" loading="lazy"><figcaption>Passcode logic in Python</figcaption></figure>
       </div>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">NYP · 2025 · IoT</span>
+      <span class="yr">NYP · 2025 · IoT project</span>
       <h3>Smart Pill Dispenser</h3>
-      <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-linked Python dashboard and fixed the hardware-to-cloud sync faults.</p>
+      <p>A Raspberry Pi pill dispenser with a passcode lock, pill counting and tamper alerts. I built the Python dashboard that syncs with the cloud, and fixed the data faults between the hardware and the cloud.</p>
       <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
     </div>
   </article>
@@ -578,7 +579,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="mini-txt">
       <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · 2026</span>
       <h3>Account Hierarchy Builder</h3>
-      <p>A Python script that turns 160+ separate Excel exports into one clean account hierarchy.</p>
+      <p>A Python script that merges more than 160 separate Excel exports into one account hierarchy.</p>
     </div>
   </div>
 </section>
@@ -586,7 +587,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- BUSINESS -->
 <section class="sec biz" id="business">
   <div class="biz-wrap">
-    <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 fig.</div>
+    <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 figures</div>
     <div class="biz-photos">
       <figure data-lb="watch"><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
       <figure data-lb="watch"><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
@@ -594,13 +595,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     </div>
   </div>
   <div class="biz-row">
-    <div data-reveal><b>2024</b><span>Founded with S$300 of my own money</span></div>
-    <div data-reveal><b>Source &amp; authenticate</b><span>I grade every pre-owned watch myself</span></div>
-    <div data-reveal><b>Price &amp; negotiate</b><span>From market research, deal by deal</span></div>
-    <div data-reveal><b>Year one</b><span>Five-figure annual revenue, with repeat buyers</span></div>
+    <div data-reveal><b>2024</b><span>Started with S$300 of my own money</span></div>
+    <div data-reveal><b>Sourcing</b><span>I source, authenticate and grade every watch myself</span></div>
+    <div data-reveal><b>Pricing</b><span>Prices come from market research, and I negotiate every deal directly</span></div>
+    <div data-reveal><b>First year</b><span>Five-figure annual revenue and a base of repeat customers</span></div>
   </div>
   <div class="biz-cta">
-    <p>Luxury watch resale. Self-funded and still running.</p>
+    <p>A luxury watch resale business, self-funded and still running.</p>
     <a href="https://carousell.app.link/qBIrn3XiW3b" class="btn magnetic" target="_blank" rel="noopener">See the shop on Carousell ↗</a>
   </div>
 </section>
@@ -608,10 +609,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- PROFILE -->
 <section class="sec" id="profile">
   <div class="prof">
-    <p class="prof-say" data-reveal>Diploma in Robotics &amp; Mechatronics at NYP, graduating 2027. I find the work people do by hand and <mark>build something that does it for them.</mark></p>
+    <p class="prof-say" data-reveal>Robotics &amp; Mechatronics student at Nanyang Polytechnic, graduating in 2027. I look for work people still do by hand, and <mark>build tools that do it for them.</mark></p>
     <div class="prof-side">
-      <div data-reveal><h3>Grades</h3><div class="chips"><span><b>D</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing</span></div></div>
-      <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span><span>4 technical manuals in EN, 中文, தமிழ்</span></div></div>
+      <div data-reveal><h3>Grades</h3><div class="chips"><span><b>D</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing &amp; Programming</span></div></div>
+      <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span><span>4 technical manuals in English, Chinese and Tamil</span></div></div>
       <div data-reveal><h3>Skills</h3><div class="chips soft"><span>Python</span><span>HTML/CSS/JS</span><span>Flask</span><span>C++</span><span>Power Automate</span><span>Excel</span><span>Apps Script</span><span>PLC</span><span>Microcontrollers</span><span>IoT</span><span>Inventor CAD</span><span>Pricing</span><span>Negotiation</span><span>Quotations</span></div></div>
     </div>
   </div>
@@ -838,7 +839,7 @@ mm.add('(min-width:881px)',()=>{
   const dist=()=>at.scrollWidth-innerWidth;
   const tw=gsap.to(at,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.air-pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
   gsap.utils.toArray('.air-ph img').forEach(img=>gsap.fromTo(img,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:img.parentElement,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
-  gsap.from('.air-did a',{x:60,opacity:0,stagger:.08,ease:'expo.out',duration:1,scrollTrigger:{trigger:'.air-did',containerAnimation:tw,start:'left 80%'}});
+  gsap.from('.air-did a',{y:30,opacity:0,stagger:.07,ease:'expo.out',duration:1,scrollTrigger:{trigger:'.air-pin',start:'top 70%'}});
   if(fine){const ap=document.querySelector('.air-pin');ap.addEventListener('pointerenter',e=>{if(!e.target.closest('[data-lb],a'))cur.classList.add('is-drag');});ap.addEventListener('pointerleave',()=>cur.classList.remove('is-drag'));
     ap.addEventListener('pointerover',e=>{cur.classList.toggle('is-drag',!e.target.closest('[data-lb],a'));});}
 });
