@@ -110,8 +110,8 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .strip{overflow:hidden;padding:clamp(2.5rem,5vw,4rem) 0}
 .strip-track{display:flex;gap:1rem;width:max-content;animation:marq 60s linear infinite}
 .strip:hover .strip-track{animation-play-state:paused}
-.strip figure{height:clamp(220px,34vw,420px);flex:none;overflow:hidden;background:var(--tint)}
-.strip img{height:100%;width:auto;object-fit:cover;transition:transform 1s var(--ease)}
+.strip figure{height:clamp(240px,30vw,380px);aspect-ratio:4/5;flex:none;overflow:hidden;background:var(--tint)}
+.strip img{height:100%;width:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .strip figure:hover img{transform:scale(1.05)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -132,14 +132,10 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .air-intro h2{font-size:clamp(3rem,7vw,7rem);color:#fff}
 .air-intro h2 span{color:var(--marker)}
 .air-intro p{font-size:1.1rem;max-width:30ch;color:#C5CBD3}
-.air-ph{flex:none;height:100%;position:relative;overflow:hidden;cursor:zoom-in}
-.air-ph.wide{aspect-ratio:4/3}
-.air-ph.tall{aspect-ratio:3/4}
-.air-ph.slim{aspect-ratio:9/16}
-.air-ph.short{height:70%;align-self:flex-end}
+.air-ph{flex:none;height:100%;aspect-ratio:3/4;position:relative;overflow:hidden;cursor:zoom-in}
 .air-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .air-ph:hover img{transform:scale(1.05)}
-.air-ph figcaption{position:absolute;left:0;bottom:0;padding:.5rem .8rem;background:var(--night);font-size:.85rem;color:#E9ECEF}
+.air-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .9rem;background:linear-gradient(transparent,rgba(17,20,24,.75));font-size:.9rem;font-weight:500;color:#fff}
 .air-did{flex:none;width:min(46vw,620px);height:100%;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding-left:1rem}
 .air-did h3{font-family:var(--dp);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:650;letter-spacing:-.03em;color:#fff;margin-bottom:.5rem}
 .air-did a{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-top:1px solid #2c323a;text-decoration:none;transition:padding .4s var(--ease)}
@@ -152,7 +148,7 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
   .air-pin{height:auto;display:block;padding:4.5rem 0 1rem}
   .air-track{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;flex-wrap:nowrap;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
   .air-intro{width:82vw;height:auto;scroll-snap-align:start;gap:1.5rem}
-  .air-ph{height:60svh;scroll-snap-align:center}.air-ph.short{height:60svh}
+  .air-ph{height:auto;width:72vw;scroll-snap-align:center}
   .air-did{width:86vw;height:auto;scroll-snap-align:start}
 }
 
@@ -202,7 +198,7 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 /* Support form composition */
 .faq-comp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0;background:var(--tint);min-height:520px}
 .faq-photo{position:relative;overflow:hidden;cursor:zoom-in}
-.faq-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.faq-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .faq-photo:hover img{transform:scale(1.05)}
 .screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:clamp(1.2rem,3vw,2.4rem);align-content:center}
 .scr{background:#fff;box-shadow:0 30px 60px -34px rgba(17,20,24,.4);padding:1rem;min-height:210px;display:flex;flex-direction:column;gap:.5rem;font-size:.8rem}
@@ -244,19 +240,19 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 @media(max-width:880px){.kpi{grid-column:span 6}.chart,.donut-p{grid-column:span 12}}
 
 /* Bento collages */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,11vw,170px);gap:.8rem}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.bento figure{aspect-ratio:3/4}
+@media(max-width:700px){.bento{grid-template-columns:1fr 1fr}}
 .bento figure{position:relative;overflow:hidden;background:var(--tint);cursor:zoom-in}
 .bento img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .bento figure:hover img{transform:scale(1.05)}
 .bento figcaption{position:absolute;left:0;bottom:0;background:var(--paper);font-size:.8rem;padding:.3rem .6rem;transform:translateY(100%);transition:transform .4s var(--ease)}
 .bento figure:hover figcaption,.bento figure:focus-visible figcaption{transform:none}
-.b-a{grid-column:1/3;grid-row:span 4}
-.b-b{grid-column:3/7;grid-row:span 2}
-.b-c{grid-column:3/5;grid-row:span 2}
-.b-d{grid-column:5/7;grid-row:span 2}
-.bento.eco .b-a img{object-fit:cover;object-position:center 30%}
-.bento.pd{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(200px,22vw,330px)}.bento.pd figure{grid-column:auto!important;grid-row:auto!important;background:#fff}.bento.pd img{object-fit:contain}
-@media(max-width:600px){.bento{grid-auto-rows:90px}}
+.bento.eco .b-b img{object-position:center top}
+
+.bento.pd .b-d img{object-position:left top}
+
+
 
 /* Small project */
 .mini{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:center;margin-top:clamp(4rem,8vw,7rem);padding-top:2rem;border-top:1px solid var(--ink)}
@@ -275,13 +271,10 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .biz-wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:center}
 .biz-big{grid-column:1/8;font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 78;font-size:clamp(4rem,13vw,13rem);letter-spacing:-.06em;line-height:.85;color:#fff}
 .biz-big span{color:var(--marker)}
-.biz-photos{grid-column:8/13;position:relative;height:clamp(320px,36vw,460px)}
-.biz-photos figure{position:absolute;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);cursor:zoom-in;transition:transform .6s var(--ease)}
-.biz-photos figure:hover{transform:translateY(-8px) rotate(0deg)!important;z-index:5}
-.biz-photos img{width:100%;height:100%;object-fit:cover}
-.biz-photos figure:nth-child(1){width:62%;aspect-ratio:3/2;left:0;top:4%;transform:rotate(-4deg)}
-.biz-photos figure:nth-child(2){width:56%;aspect-ratio:3/2;right:0;top:30%;transform:rotate(3deg);z-index:2}
-.biz-photos figure:nth-child(3){width:52%;aspect-ratio:3/2;left:12%;bottom:0;transform:rotate(-1deg);z-index:3}
+.biz-photos{grid-column:8/13;display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:.8rem;justify-content:end}
+.biz-photos figure{overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.biz-photos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.biz-photos figure:hover img{transform:scale(1.05)}
 .biz-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(3rem,6vw,5rem);border-top:1px solid #2c323a;padding-top:1.4rem}
 .biz-row b{display:block;font-family:var(--dp);font-weight:650;font-size:1.25rem;color:#fff;letter-spacing:-.02em}
 .biz-row span{font-size:.93rem;color:#9BA3AD}
@@ -377,10 +370,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="reel-frame">
       <div class="reel-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
       <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, on site">
-      <img src="eco-app-phone.webp" alt="EcoPaw rewards app on a phone" data-cap="EcoPaw rewards app">
-      <img src="pill_hardware_internal.webp" alt="Smart Pill Dispenser prototype with labelled parts" data-cap="Smart Pill Dispenser prototype">
-      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Urban Coolers, deployed">
-      <img src="eco-bin.webp" alt="EcoPaw smart bin concept render" data-cap="EcoPaw smart bin">
+      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="A pair, deployed">
+      <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="In the garden">
+      <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="New wrap, indoors">
+      <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="Forest wrap">
     </div>
     <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, on site</span><span class="ct">1 / 5</span></div>
   </div>
@@ -390,22 +383,21 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <section class="strip" aria-label="Photo strip">
   <div class="strip-track">
     <figure><img src="cooler-garden.webp" alt="Urban Cooler in a garden setting" loading="lazy"></figure>
-    <figure><img src="eco-app-screens.webp" alt="EcoPaw app screens" loading="lazy"></figure>
     <figure><img src="cooler-fleet.webp" alt="A row of Urban Coolers" loading="lazy"></figure>
-    <figure><img src="pill_dispenser_mechanism.webp" alt="Pill dispenser hardware layout" loading="lazy"></figure>
     <figure><img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"></figure>
-    <figure><img src="eco-scoop-cad.webp" alt="EcoPaw scoop CAD model and prototype" loading="lazy"></figure>
     <figure><img src="cooler-closeup.webp" alt="Close-up of an Urban Cooler" loading="lazy"></figure>
-    <figure><img src="watch3.webp" alt="Pre-owned luxury watches" loading="lazy"></figure>
-    <!-- duplicate for seamless loop -->
+    <figure><img src="cooler-indoor.webp" alt="Urban Cooler indoors" loading="lazy"></figure>
+    <figure><img src="cooler-amber.webp" alt="Urban Cooler with an amber wrap" loading="lazy"></figure>
+    <figure><img src="cooler-pavilion.webp" alt="Urban Cooler in a pavilion" loading="lazy"></figure>
+    <figure><img src="cooler-wall.webp" alt="Urban Cooler against a wall" loading="lazy"></figure>
     <figure aria-hidden="true"><img src="cooler-garden.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="eco-app-screens.webp" alt="" loading="lazy"></figure>
     <figure aria-hidden="true"><img src="cooler-fleet.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="pill_dispenser_mechanism.webp" alt="" loading="lazy"></figure>
     <figure aria-hidden="true"><img src="cooler-blue.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="eco-scoop-cad.webp" alt="" loading="lazy"></figure>
     <figure aria-hidden="true"><img src="cooler-closeup.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="watch3.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-indoor.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-amber.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-pavilion.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-wall.webp" alt="" loading="lazy"></figure>
   </div>
 </section>
 
@@ -418,14 +410,14 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <h2 class="dp">AI Intern,<br><span>Airbitat.</span></h2>
         <p>Six months at ST Engineering Innosparks, with the team behind the Urban Cooler. I built their software, then moved into sales.</p>
       </div>
-      <figure class="air-ph tall" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>On site</figcaption></figure>
-      <figure class="air-ph wide short" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>The fleet</figcaption></figure>
-      <figure class="air-ph slim" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting a wrap</figcaption></figure>
-      <figure class="air-ph slim short" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Panel installation</figcaption></figure>
-      <figure class="air-ph tall" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Indoors</figcaption></figure>
-      <figure class="air-ph wide" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>A pair on display</figcaption></figure>
-      <figure class="air-ph slim short" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"><figcaption>New wrap</figcaption></figure>
-      <figure class="air-ph tall" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"><figcaption>Close-up</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>On site</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>The fleet</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting a wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Panel installation</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Indoors</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>A pair on display</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"><figcaption>New wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"><figcaption>Close-up</figcaption></figure>
       <div class="air-did">
         <h3>What I did there</h3>
         <a href="#p-so"><i>→</i><b>Sales order automation</b><span>Python</span></a>
@@ -540,10 +532,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <article class="show flip" id="p-eco">
     <div class="show-vis" data-clip>
       <div class="bento eco">
-        <figure class="b-a" data-lb="eco" tabindex="0"><img src="eco-app-phone.webp" alt="EcoPaw app on a phone" loading="lazy"><figcaption>Rewards app</figcaption></figure>
-        <figure class="b-b" data-lb="eco" tabindex="0"><img src="eco-app-screens.webp" alt="EcoPaw app screens: scan, earn points, redeem" loading="lazy"><figcaption>App UI I designed</figcaption></figure>
-        <figure class="b-c" data-lb="eco" tabindex="0"><img src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"><figcaption>Smart bin</figcaption></figure>
-        <figure class="b-d" data-lb="eco" tabindex="0"><img src="eco-scoop-cad.webp" alt="EcoPaw scoop CAD model and prototype" loading="lazy"><figcaption>Scoop CAD</figcaption></figure>
+        <figure class="b-a" data-lb="eco" tabindex="0"><img src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"><figcaption>Rewards app</figcaption></figure>
+        <figure class="b-b" data-lb="eco" tabindex="0"><img src="eco-points.webp" alt="EcoPaw app screen: points earned" loading="lazy"><figcaption>App UI I designed</figcaption></figure>
+        <figure class="b-c" data-lb="eco" tabindex="0"><img src="eco-binphoto.webp" alt="EcoPaw smart bin render" loading="lazy"><figcaption>Smart bin</figcaption></figure>
+        <figure class="b-d" data-lb="eco" tabindex="0"><img src="eco-scoop.webp" alt="EcoPaw scoop 3D model" loading="lazy"><figcaption>Scoop CAD</figcaption></figure>
       </div>
     </div>
     <div class="show-txt" data-reveal>
@@ -559,10 +551,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <article class="show" id="p-pill">
     <div class="show-vis" data-clip>
       <div class="bento pd">
-        <figure class="b-a" data-lb="pill" tabindex="0"><img src="pill_hardware_internal.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure>
-        <figure class="b-b" data-lb="pill" tabindex="0"><img src="pill_servo_code.webp" alt="Python dashboard showing dispenser status and pill count" loading="lazy"><figcaption>My Python dashboard</figcaption></figure>
-        <figure class="b-c" data-lb="pill" tabindex="0"><img src="pill_dispenser_mechanism.webp" alt="Dispenser hardware layout and locking mechanism" loading="lazy"><figcaption>Locking mechanism</figcaption></figure>
-        <figure class="b-d" data-lb="pill" tabindex="0"><img src="pill_hardware_front.webp" alt="Code for SenseHat passcode verification" loading="lazy"><figcaption>Passcode code</figcaption></figure>
+        <figure class="b-a" data-lb="pill" tabindex="0"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure>
+        <figure class="b-b" data-lb="pill" tabindex="0"><img src="pill-inside.webp" alt="Inside the dispenser: wiring and pill tube" loading="lazy"><figcaption>Inside</figcaption></figure>
+        <figure class="b-c" data-lb="pill" tabindex="0"><img src="pill-dash.webp" alt="My Python dashboard showing pills remaining" loading="lazy"><figcaption>My Python dashboard</figcaption></figure>
+        <figure class="b-d" data-lb="pill" tabindex="0"><img src="pill-code.webp" alt="SenseHat passcode code" loading="lazy"><figcaption>Passcode code</figcaption></figure>
       </div>
     </div>
     <div class="show-txt" data-reveal>
@@ -852,7 +844,7 @@ mm.add('(min-width:881px)',()=>{
 });
 
 /* business photos float */
-gsap.utils.toArray('.biz-photos figure').forEach((f,k)=>gsap.fromTo(f,{y:80*(k+1)},{y:0,ease:'none',scrollTrigger:{trigger:'.biz',start:'top bottom',end:'center center',scrub:true}}));
+gsap.from('.biz-photos figure',{y:50,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.biz-photos',start:'top 85%'}});
 gsap.from('.biz-big',{xPercent:-10,ease:'none',scrollTrigger:{trigger:'.biz',start:'top bottom',end:'center center',scrub:true}});
 
 addEventListener('load',()=>ScrollTrigger.refresh());
