@@ -172,21 +172,6 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .stage{position:relative;background:var(--tint);overflow:hidden}
 
 
-/* screenshot viewer */
-document.querySelectorAll('[data-shots]').forEach(box=>{
-  const imgs=[...box.querySelectorAll('.view img')],th=[...box.querySelectorAll('.thumb')],view=box.querySelector('.view');let cur=0;
-  const show=i=>{cur=i;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));th.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-pressed',k===i)});};
-  th.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
-  const list=()=>imgs.map(im=>({src:im.src,alt:im.alt}));
-  view.addEventListener('click',()=>lbOpen(list(),cur));
-  view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lbOpen(list(),cur);}if(e.key==='ArrowRight')show((cur+1)%imgs.length);if(e.key==='ArrowLeft')show((cur-1+imgs.length)%imgs.length);});
-  if(fine&&cur!==null){view.addEventListener('pointerenter',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.add('is-view'));view.addEventListener('pointerleave',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.remove('is-view'));}
-});
-
-
-/* 3D model: click to interact so page scrolling isn't captured */
-document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').addEventListener('click',()=>{f.classList.add('live');f.querySelector('iframe').focus();});});
-
 /* SO demo */
 .demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,2.5rem);padding:clamp(1.4rem,4vw,3.5rem);align-items:center}
 .letter{background:#fff;box-shadow:0 30px 60px -30px rgba(17,20,24,.35);padding:1.6rem 1.5rem;font-size:.86rem;display:flex;flex-direction:column;gap:.6rem;transform:rotate(-1.5deg)}
@@ -539,6 +524,36 @@ body{font-size:1rem;line-height:1.6}
 .jg figcaption{font-size:.8125rem;color:var(--mute);margin-top:.45rem}
 @media(max-width:880px){.proj-head{grid-template-columns:1fr}.proj-head p{font-size:1.0625rem}}
 @media(max-width:600px){.jg-row{flex-wrap:wrap}.jg figure{flex:1 1 100%}.jg-row.solo{max-width:none}}
+
+/* ===== final pass ===== */
+h1,h2,h3,h4,.sec-title,.show-txt h3,.proj-head h3{text-wrap:balance}
+p,li,.cap,.sec-note{text-wrap:pretty}
+.meta-sep{display:inline-block;width:1px;height:.75em;background:currentColor;opacity:.45;margin:0 .6em;vertical-align:-.05em}
+.chips span b{margin-right:.45rem}
+/* dashboard illustration */
+.dash2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:clamp(.8rem,2vw,1.5rem);align-items:center;padding:clamp(1.2rem,3.5vw,2.75rem)}
+.dash2 p{font-size:.875rem;line-height:1.5;color:var(--mute);margin-top:.75rem}
+.d-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:99px;margin-bottom:.75rem}
+.d-tag.bad{background:#FDE2E1;color:#B42318}.d-tag.good{background:#DCFCE7;color:#166534}
+.d-arrow{font-size:1.6rem;color:var(--mute)}
+.mini-sheet{background:#fff;box-shadow:0 20px 40px -28px rgba(17,20,24,.45);font-size:.8125rem}
+.ms-row{display:grid;grid-template-columns:1.3fr 1fr 1fr}
+.ms-row span{padding:.5rem .65rem;border-right:1px solid #ECEEF1;border-bottom:1px solid #ECEEF1;white-space:nowrap}
+.ms-h span{background:#F3F4F6;font-weight:600}
+.ms-row .ref{color:#B42318;font-weight:600;background:#FFF5F5}
+.wf{background:#fff;box-shadow:0 20px 40px -28px rgba(17,20,24,.45);padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.wf-slicer{display:flex;gap:.4rem;align-items:center;font-size:.75rem}
+.wf-slicer b{font-weight:600;margin-right:.2rem}
+.wf-slicer i{font-style:normal;border:1px solid var(--ink);border-radius:99px;padding:.1rem .6rem}
+.wf-slicer i.on{background:var(--ink);color:#fff}
+.wf-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.wf-kpis i{height:38px;background:#EEF0F3;border-radius:3px}
+.wf-charts{display:grid;grid-template-columns:1.6fr 1fr;gap:.6rem;height:140px}
+.wf-bars{display:flex;align-items:flex-end;gap:8%;padding:0 6%;border-bottom:1px solid #C9CED6;background:repeating-linear-gradient(0deg,transparent 0 27px,#F3F4F6 27px 28px)}
+.wf-bars i{flex:1;height:var(--h);background:#C9CED6;border-radius:2px 2px 0 0}
+.wf-donut{align-self:center;justify-self:center;width:96px;height:96px;border-radius:50%;background:conic-gradient(#9AA3AF 0 45%,#C9CED6 45% 75%,#E3E6EA 75%);-webkit-mask:radial-gradient(circle,transparent 40%,#000 41%);mask:radial-gradient(circle,transparent 40%,#000 41%)}
+.wf-legend{display:flex;gap:1rem;font-size:.75rem;color:var(--mute)}
+@media(max-width:700px){.dash2{grid-template-columns:1fr}.d-arrow{transform:rotate(90deg);justify-self:center}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -551,7 +566,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <div class="cursor" aria-hidden="true"></div>
 
 <header class="site-head">
-  <a href="#top" class="mark">qin<i>xuan</i></a>
+  <a href="#top" class="mark">Qin<i>xuan</i></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#airbitat">Internship</a>
@@ -577,7 +592,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span></span>
     </h1>
     <div class="hero-foot" data-hero-fade>
-      <p class="hero-intro">I'm Qin Xuan: a Robotics &amp; Mechatronics student at NYP, an AI Intern at ST Engineering Innosparks, and the founder of a luxury watch resale business.</p>
+      <p class="hero-intro">I'm Qin Xuan. I study Robotics &amp; Mechatronics at NYP, build software as an AI Intern at ST Engineering Innosparks, and run my own luxury watch business.</p>
       <div class="hero-actions">
         <a href="#work" class="btn btn-solid magnetic">See my work</a>
         <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé</a>
@@ -624,18 +639,18 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="air-pin">
     <div class="air-track">
       <div class="air-intro">
-        <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"><br>AI Intern, Innosparks · Sep 2026 – Apr 2027</span>
-        <h2 class="dp">Six months on the <span>Airbitat</span> team.</h2>
+        <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"><br>AI Intern, Innosparks<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Sep 2026 – Apr 2027</span>
+        <h2 class="dp">Interning on the <span>Airbitat</span> team.</h2>
         <p>Airbitat builds the Urban Cooler, an evaporative cooler. I spent twelve weeks building software and technical guides for the team, then moved into customer service and sales.</p>
       </div>
       <div class="air-did">
         <h3>What I built</h3>
         <a href="#p-so"><i>→</i><b>Sales order automation</b><span>Python</span></a>
+        <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
+        <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
         <a href="#p-faq"><i>→</i><b>Customer support website</b><span>Web</span></a>
         <a href="#p-man"><i>→</i><b>Guides and 3D model</b><span>Docs</span></a>
         <a href="#p-cs"><i>→</i><b>Quotation tools</b><span>Sales</span></a>
-        <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
-        <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
       </div>
       <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"><figcaption>Week 1: factory walkthrough</figcaption></figure>
       <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"><figcaption>Inside the frame</figcaption></figure>
@@ -663,7 +678,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <img src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
       <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span><span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
-    <p class="sec-note">Six projects from my internship on the Airbitat team. Where the data is confidential, I use sample data or blur it.</p>
+    <p class="sec-note">Six projects, in the order I built them. Confidential data is replaced with samples or blurred.</p>
   </div>
   <!-- SO -->
   <article class="show" id="p-so">
@@ -703,11 +718,82 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">The real dashboard, with customer details blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · Weeks 1–4</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 1–4</span>
       <h3>Sales Order Automation</h3>
       <p>Sales and delivery orders arrived as PDFs in two different layouts, and each one was typed into the SO list by hand. I built a Python pipeline that reads them, matches every delivery order to its sales order and keeps one master list.</p>
       <div class="out"><b>Outcome</b>Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop, reads straight from SharePoint, flags overdue servicing and refreshes on a schedule.</div>
       <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
+    </div>
+  </article>
+  <!-- DASH -->
+  <article class="show flip" id="p-dash">
+    <div class="show-vis" data-clip>
+      <div class="stage dash2">
+        <div class="d-before">
+          <span class="d-tag bad">Before</span>
+          <div class="mini-sheet">
+            <div class="ms-row ms-h"><span>Country</span><span>Revenue</span><span>Units</span></div>
+            <div class="ms-row"><span>Country A</span><span class="ref">#REF!</span><span class="ref">#REF!</span></div>
+            <div class="ms-row"><span>Country B</span><span class="ref">#REF!</span><span>···</span></div>
+            <div class="ms-row"><span>Country C</span><span>···</span><span class="ref">#REF!</span></div>
+            <div class="ms-row"><span>Total</span><span class="ref">#REF!</span><span class="ref">#REF!</span></div>
+          </div>
+          <p>Summary formulas pointed at pivot rows. Filter a country out, and they broke.</p>
+        </div>
+        <div class="d-arrow" aria-hidden="true">→</div>
+        <div class="d-after">
+          <span class="d-tag good">After</span>
+          <div class="wf">
+            <div class="wf-slicer"><b>Slicer</b><i class="on">Year</i><i>Country</i></div>
+            <div class="wf-kpis"><i></i><i></i><i></i></div>
+            <div class="wf-charts"><div class="wf-bars"><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:55%"></i></div><div class="wf-donut"></div></div>
+            <div class="wf-legend"><span>Revenue pivot</span><span>Units pivot</span></div>
+          </div>
+          <p>Two pivot tables, one shared slicer, summary cards and charts on one page.</p>
+        </div>
+      </div>
+      <p class="cap">Illustration of the rebuild. No real figures are shown.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Week 2</span>
+      <h3>Sales Dashboard</h3>
+      <p>The team's sales summary broke with #REF! errors whenever a filter changed. I rebuilt it around two pivot tables and one shared slicer.</p>
+      <div class="out"><b>Outcome</b>Revenue and units now filter by year and country from one place, without errors. The real figures are confidential, so the visual is an illustration.</div>
+      <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
+    </div>
+  </article>
+  <!-- ACCOUNT -->
+  <article class="show" id="p-acc">
+    <div class="show-vis" data-clip>
+      <div class="stage acc-stage">
+        <div class="acc-flow"><span><b>160+</b> Excel exports, one per account</span><i>→</i><span><b>build_hierarchy.py</b> reads and links them</span><i>→</i><span><b>1</b> workbook</span></div>
+        <div class="xl">
+          <div class="xl-bar"><span>Hierarchy.xlsx</span><em>Sample data</em></div>
+          <table>
+            <thead><tr><th></th><th>Account</th><th>Group</th><th>User / Device</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr class="l1"><td>1</td><td>Sample Account A</td><td></td><td></td><td>Account</td></tr>
+              <tr class="l2"><td>2</td><td></td><td>Pavilion B</td><td></td><td>Group</td></tr>
+              <tr class="l3"><td>3</td><td></td><td></td><td>user01@example.com</td><td>User</td></tr>
+              <tr class="l3"><td>4</td><td></td><td></td><td>UC-00042</td><td>Device</td></tr>
+              <tr class="l3"><td>5</td><td></td><td></td><td>UC-00043</td><td>Device</td></tr>
+              <tr class="l2"><td>6</td><td></td><td>Main Hall</td><td></td><td>Group</td></tr>
+              <tr class="l3"><td>7</td><td></td><td></td><td>UC-00051</td><td>Device</td></tr>
+              <tr class="l1"><td>8</td><td>Sample Account B</td><td></td><td></td><td>Account</td></tr>
+              <tr class="l2"><td>9</td><td></td><td>Level 1</td><td></td><td>Group</td></tr>
+              <tr class="l3"><td>10</td><td></td><td></td><td>user02@example.com</td><td>User</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="cap">Sample data. The real account data is confidential.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Week 2</span>
+      <h3>Account Hierarchy Builder</h3>
+      <p>The team had over 160 Excel exports, one per customer account, so seeing what sat under each account meant opening them one by one.</p>
+      <div class="out"><b>What I built</b>A Python script that reads every export in a folder, links each user and device to its group and account, and writes the full hierarchy to a single workbook.</div>
+      <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
     </div>
   </article>
   <!-- FAQ -->
@@ -741,7 +827,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Screenshots of the live site. The admin page shows sample entries.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · Weeks 5–12</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 5–12</span>
       <h3>Airbitat Support Form</h3>
       <p>Customers troubleshot from an Excel sheet that was hard to follow, and the service team couldn't see what they had already tried. I designed and built a website that guides customers through the checks and sends anything unresolved to the team, with photos and a record of every step.</p>
       <div class="out"><b>Outcome</b>Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
@@ -770,7 +856,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Live 3D model. Drag to rotate, or use its buttons to show the lifting rig and separate the parts.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · Weeks 11–12</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 11–12</span>
       <h3>Guides and 3D model</h3>
       <p>Installation and servicing guidance was scattered across training slides and manufacturer sheets. I turned it into four illustrated guides, and built a 3D model of the cooler to draw them from.</p>
       <ul class="pts">
@@ -821,7 +907,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Screenshots of my tools. Names, amounts and quotation numbers are placeholders.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship · Customer service · Weeks 13–16</span>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 13–16</span>
       <h3>Quotation tools</h3>
       <p>In week 13 I took over quotations, purchase orders and customer enquiries. I learned the process from handwritten SOP notes, then built tools so every quotation email goes out complete and consistent.</p>
       <ul class="pts">
@@ -832,64 +918,6 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       </ul>
       <div class="stack"><span>HTML/CSS/JS</span><span>Excel</span><span>SOP design</span></div>
       <a href="email-templates.html" class="btn btn-line" target="_blank" rel="noopener">Try the email templates ↗</a>
-    </div>
-  </article>
-  <!-- DASH -->
-  <article class="show" id="p-dash">
-    <div class="show-vis" data-clip>
-      <div class="stage">
-        <div class="dash">
-          <div class="pnl slicer"><h5>Year</h5><span>2022</span><span class="on">2023</span><span class="gap"></span><h5>Country</h5><span class="on">All</span></div>
-          <div class="pnl kpi"><h5>Revenue</h5><div class="v"></div><div class="s"></div></div>
-          <div class="pnl kpi"><h5>Invoiced</h5><div class="v" style="width:55%"></div><div class="s"></div></div>
-          <div class="pnl kpi"><h5>Units</h5><div class="v" style="width:40%"></div><div class="s"></div></div>
-          <div class="pnl kpi"><h5>Products</h5><div class="v" style="width:30%"></div><div class="s"></div></div>
-          <div class="pnl chart"><h5>Revenue by country</h5><div class="bars"><i style="--h:80%"></i><i style="--h:55%"></i><i style="--h:35%"></i><i style="--h:65%"></i><i style="--h:25%"></i><i style="--h:45%"></i></div></div>
-          <div class="pnl donut-p"><h5>Units by product</h5><div class="donut"><div></div></div></div>
-        </div>
-      </div>
-      <p class="cap">Layout diagram. Bar heights are placeholders.</p>
-    </div>
-    <div class="show-txt" data-reveal>
-      <span class="yr">Internship · Sales</span>
-      <h3>Sales Dashboard</h3>
-      <p>The team's sales summary broke with #REF! errors whenever a filter changed. I rebuilt it around two pivot tables and one shared slicer.</p>
-      <div class="out"><b>Outcome</b>Revenue and units now filter by year and country from one place, without errors.</div>
-      <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
-    </div>
-  </article>
-  <!-- ACCOUNT -->
-  <article class="show flip" id="p-acc">
-    <div class="show-vis" data-clip>
-      <div class="stage acc-stage">
-        <div class="acc-flow"><span><b>160+</b> Excel exports, one per account</span><i>→</i><span><b>build_hierarchy.py</b> reads and links them</span><i>→</i><span><b>1</b> workbook</span></div>
-        <div class="xl">
-          <div class="xl-bar"><span>Hierarchy.xlsx</span><em>Sample data</em></div>
-          <table>
-            <thead><tr><th></th><th>Account</th><th>Group</th><th>User / Device</th><th>Type</th></tr></thead>
-            <tbody>
-              <tr class="l1"><td>1</td><td>Sample Account A</td><td></td><td></td><td>Account</td></tr>
-              <tr class="l2"><td>2</td><td></td><td>Pavilion B</td><td></td><td>Group</td></tr>
-              <tr class="l3"><td>3</td><td></td><td></td><td>user01@example.com</td><td>User</td></tr>
-              <tr class="l3"><td>4</td><td></td><td></td><td>UC-00042</td><td>Device</td></tr>
-              <tr class="l3"><td>5</td><td></td><td></td><td>UC-00043</td><td>Device</td></tr>
-              <tr class="l2"><td>6</td><td></td><td>Main Hall</td><td></td><td>Group</td></tr>
-              <tr class="l3"><td>7</td><td></td><td></td><td>UC-00051</td><td>Device</td></tr>
-              <tr class="l1"><td>8</td><td>Sample Account B</td><td></td><td></td><td>Account</td></tr>
-              <tr class="l2"><td>9</td><td></td><td>Level 1</td><td></td><td>Group</td></tr>
-              <tr class="l3"><td>10</td><td></td><td></td><td>user02@example.com</td><td>User</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <p class="cap">Sample data. The real account data is confidential.</p>
-    </div>
-    <div class="show-txt" data-reveal>
-      <span class="yr">Internship · Week 2</span>
-      <h3>Account Hierarchy Builder</h3>
-      <p>The team had over 160 Excel exports, one per customer account, so seeing what sat under each account meant opening them one by one.</p>
-      <div class="out"><b>What I built</b>A Python script that reads every export in a folder, links each user and device to its group and account, and writes the full hierarchy to a single workbook.</div>
-      <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
     </div>
   </article>
 </section>
@@ -903,7 +931,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <!-- ECOPAW -->
   <article class="proj" id="p-eco">
     <div class="proj-head" data-reveal>
-      <div><span class="yr">NYP · 2026 · Group project</span><h3>EcoPaw</h3></div>
+      <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>2026<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Group project</span><h3>EcoPaw</h3></div>
       <div>
         <p>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app. I developed the business model and competitor analysis, designed the app's UI/UX and pitched the concept.</p>
         <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
@@ -915,7 +943,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <!-- PILL -->
   <article class="proj" id="p-pill">
     <div class="proj-head" data-reveal>
-      <div><span class="yr">NYP · 2025 · IoT project</span><h3>Smart Pill Dispenser</h3></div>
+      <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>2025<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>IoT project</span><h3>Smart Pill Dispenser</h3></div>
       <div>
         <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-connected Python dashboard, then traced and fixed the sync faults between the hardware and the cloud.</p>
         <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
@@ -927,7 +955,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
 <!-- BUSINESS -->
 <section class="sec biz" id="business">
-  <p class="biz-k" data-reveal>Entrepreneurship · Founder, since 2024</p>
+  <p class="biz-k" data-reveal>Entrepreneurship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Founder, since 2024</p>
   <div class="biz-wrap">
     <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 figures</div>
     <div class="biz-photos">
@@ -1089,6 +1117,8 @@ document.querySelectorAll('[data-shots]').forEach(box=>{
   if(fine&&cur!==null){view.addEventListener('pointerenter',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.add('is-view'));view.addEventListener('pointerleave',()=>document.querySelector('.cursor')&&document.querySelector('.cursor').classList.remove('is-view'));}
 });
 
+/* 3D model: click to interact so page scrolling isn't captured */
+document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').addEventListener('click',()=>{f.classList.add('live');f.querySelector('iframe').focus();});});
 /* SO demo */
 const demo=document.getElementById('diag-so');
 const fields=[...demo.querySelectorAll('[data-f]')],cells=[...demo.querySelectorAll('tr.new td')];
@@ -1183,8 +1213,8 @@ gsap.utils.toArray('[data-clip]').forEach(el=>{
   gsap.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 85%'}});
   const imgs=el.querySelectorAll('img');if(imgs.length)gsap.from(imgs,{scale:1.2,duration:1.6,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 85%'}});
 });
-gsap.from('.bars i',{scaleY:0,duration:1,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:'.bars',start:'top 85%'}});
-gsap.from('.scr',{y:50,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.screens',start:'top 80%'}});
+
+
 
 /* airbitat horizontal pin (desktop) */
 const mm=gsap.matchMedia();
