@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ng Qin Xuan — Engineer, builder, founder</title>
-<meta name="description" content="Ng Qin Xuan — Robotics & Mechatronics student at Nanyang Polytechnic, AI Intern at ST Engineering Innosparks, and founder of a luxury watch resale business.">
+<meta name="description" content="Ng Qin Xuan: Robotics & Mechatronics student at Nanyang Polytechnic, AI Intern at ST Engineering Innosparks, and founder of a luxury watch resale business.">
 <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url(bricolage.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
@@ -12,22 +12,23 @@
 @font-face{font-family:'Instrument Sans';src:url(instrument-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(instrument-600.woff2) format('woff2');font-weight:600;font-display:swap}
 :root{
-  --paper:#F2F3F5; --ink:#111418; --mute:#5D6470; --rule:#D5D9DF;
+  --paper:#F2F3F5; --ink:#111418; --mute:#5D6470; --rule:#D5D9DF; --tint:#E3E7EC;
   --cobalt:#2643D9; --marker:#FFE066; --night:#14171C;
   --dp:'Bricolage Grotesque',system-ui,sans-serif; --bd:'Instrument Sans',system-ui,sans-serif;
-  --pad:clamp(1.25rem,4vw,4rem);
-  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(1.25rem,4vw,4rem); --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--bd);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--bd);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
+button{font:inherit;color:inherit}
 ::selection{background:var(--marker);color:var(--ink)}
 :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dp{font-family:var(--dp);font-variation-settings:'wdth' 86;letter-spacing:-.045em;line-height:.92;font-weight:700}
 
 /* LOADER */
 .loader{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:flex;align-items:flex-end;padding:var(--pad);pointer-events:none}
@@ -39,8 +40,10 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 /* CURSOR */
 .cursor{position:fixed;top:0;left:0;z-index:150;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s;mix-blend-mode:multiply;display:none}
 .cursor.is-link{width:44px;height:44px;margin:-22px 0 0 -22px;background:var(--marker)}
-.cursor.is-view{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--marker)}
+.cursor.is-view{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--marker);mix-blend-mode:normal}
 .cursor.is-view::after{content:'View';position:absolute;inset:0;display:grid;place-items:center;font:600 .8rem var(--bd);color:var(--ink)}
+.cursor.is-drag{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--marker);mix-blend-mode:normal}
+.cursor.is-drag::after{content:'Scroll';position:absolute;inset:0;display:grid;place-items:center;font:600 .8rem var(--bd);color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.cursor{display:block}}
 
 /* HEADER */
@@ -55,7 +58,7 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 .nav a:not(.pill):hover::after{transform:scaleX(1);transform-origin:left}
 .pill{border:1px solid var(--ink);padding:.45rem .95rem;border-radius:99px;transition:background .25s,color .25s}
 .pill:hover{background:var(--ink);color:var(--paper)}
-.menu-btn{display:none;background:none;border:1px solid var(--ink);border-radius:99px;padding:.4rem .9rem;font:500 .9rem var(--bd);color:var(--ink);cursor:pointer}
+.menu-btn{display:none;background:none;border:1px solid var(--ink);border-radius:99px;padding:.4rem .9rem;font-weight:500;font-size:.9rem;cursor:pointer}
 @media(max-width:880px){
   .nav{position:fixed;inset:0;height:100svh;background:var(--ink);color:var(--paper);flex-direction:column;justify-content:center;gap:1.3rem;font-family:var(--dp);font-size:2.2rem;font-weight:600;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
   .nav.open{opacity:1;visibility:visible}
@@ -67,123 +70,114 @@ html:not(.js) .loader,html.no-intro .loader{display:none}
 }
 
 /* HERO */
-.hero{position:relative;min-height:100svh;padding:7rem var(--pad) 2.5rem;display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.grid-bg{position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(460px circle at var(--mx,72%) var(--my,38%),#000 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.08) 100%);
-          mask-image:radial-gradient(460px circle at var(--mx,72%) var(--my,38%),#000 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.08) 100%)}
-.hero-lines{align-self:center;position:relative;z-index:1;display:block}
-.hl{display:block;position:relative}
-.hl-word{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 85;font-size:clamp(3.6rem,15vw,14.5rem);line-height:.86;letter-spacing:-.055em;position:relative;display:inline-block;padding-right:.05em}
+.hero{position:relative;min-height:100svh;padding:6.5rem var(--pad) 2rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch;overflow:hidden}
+.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(460px circle at var(--mx,30%) var(--my,40%),#000 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.06) 100%);mask-image:radial-gradient(460px circle at var(--mx,30%) var(--my,40%),#000 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.06) 100%)}
+.hero-left{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.hero-lines{display:block;margin-top:auto}
+.hl{display:block}
+.hl-word{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 85;font-size:clamp(3.6rem,11.2vw,12rem);line-height:.86;letter-spacing:-.055em;position:relative;display:inline-block;padding-right:.05em}
 .hl-word .ink{position:relative;z-index:1;display:inline-block}
 .hl-word .hlbar{position:absolute;left:-.04em;right:-.02em;bottom:.07em;height:.28em;background:var(--marker);transform-origin:left;z-index:0}
-.hl:nth-child(3){padding-left:clamp(0rem,14vw,16rem)}
-.hl:nth-child(4){padding-left:clamp(0rem,6vw,7rem)}
-.hl-note{font-family:var(--bd);font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--mute);line-height:1.35;max-width:24ch;position:absolute;right:0;bottom:1.4em}
-.hl-note b{display:block;color:var(--ink);font-weight:600}
-.hero-foot{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,34rem) auto;justify-content:space-between;align-items:end;gap:2rem;margin-top:2.5rem}
-.hero-intro{font-size:1.15rem;line-height:1.5;max-width:34rem}
-.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.5rem;border-radius:99px;font:600 .95rem var(--bd);text-decoration:none;border:1px solid var(--ink);transition:background .25s,color .25s,border-color .25s}
+.hl:nth-child(3){padding-left:clamp(0rem,7vw,8rem)}
+.hl:nth-child(4){padding-left:clamp(0rem,3vw,3.5rem)}
+.hero-foot{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:end;justify-content:space-between}
+.hero-intro{font-size:1.1rem;line-height:1.45;max-width:30ch}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:99px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);transition:background .25s,color .25s,border-color .25s;cursor:pointer;background:none}
 .btn-solid{background:var(--ink);color:var(--paper)}
 .btn-solid:hover{background:var(--cobalt);border-color:var(--cobalt)}
 .btn-line:hover{background:var(--ink);color:var(--paper)}
-.scroll-cue{position:absolute;left:50%;bottom:1.2rem;width:1px;height:48px;background:var(--rule);overflow:hidden;z-index:1}
-.scroll-cue::after{content:'';position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:cue 2.2s var(--ease) infinite}
-@keyframes cue{to{top:100%}}
-@media(max-width:1100px){.hl-note{position:static;display:block;margin:.5rem 0 1.4rem}}
-@media(max-width:880px){.hl-word{font-size:clamp(3.6rem,19vw,9rem)}.hl:nth-child(n){padding-left:0}.hero-foot{grid-template-columns:1fr}.scroll-cue{display:none}}
-
-/* SECTIONS */
-.sec{padding:clamp(5rem,11vw,10rem) var(--pad)}
-.sec-title{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 90;font-size:clamp(2.6rem,7vw,6rem);letter-spacing:-.045em;line-height:.98;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
-.sec-title small{display:block;font-family:var(--bd);font-size:1rem;font-weight:500;letter-spacing:0;color:var(--mute);margin-bottom:1rem;font-variation-settings:normal}
-.line-mask{display:block;overflow:hidden;padding-bottom:.06em}
-.line-mask>span{display:inline-block}
-
-/* ABOUT */
-.about-statement{font-family:var(--dp);font-weight:500;font-size:clamp(1.7rem,3.6vw,3.1rem);line-height:1.14;letter-spacing:-.025em;max-width:26ch}
-html.anim .about-statement .w{opacity:.14}
-.about-statement mark{background:none;color:inherit;box-shadow:inset 0 -.28em 0 var(--marker)}
-.about-cols{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;margin-top:clamp(3.5rem,7vw,6rem)}
-.about-col h3{font-family:var(--dp);font-size:1.35rem;font-weight:650;letter-spacing:-.02em;margin-bottom:.8rem}
-.about-col p,.about-col li{color:#2b3038;font-size:1rem}
-.about-col ul{list-style:none}
-.about-col li{padding:.45rem 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:1rem}
-.about-col li span:last-child{color:var(--mute);text-align:right}
-.about-col:nth-child(1){grid-column:1/5}
-.about-col:nth-child(2){grid-column:6/9}
-.about-col:nth-child(3){grid-column:10/13}
-@media(max-width:1000px){.about-col:nth-child(1){grid-column:1/7}.about-col:nth-child(2){grid-column:7/13}.about-col:nth-child(3){grid-column:1/7}}
-@media(max-width:680px){.about-col:nth-child(n){grid-column:1/-1}}
-
-/* EXPERIENCE */
-.exp{background:#E6E9ED}
-.exp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
-.exp-side{position:sticky;top:7rem;align-self:start}
-.exp-role{font-family:var(--dp);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
-.exp-org{margin-top:.5rem;color:var(--mute)}
-.exp-side p{margin-top:1.4rem;max-width:38ch}
-.tl{list-style:none;position:relative}
-.tl::before{content:'';position:absolute;left:7px;top:.6rem;bottom:.6rem;width:1px;background:#C3C9D1}
-.tl-progress{position:absolute;left:7px;top:.6rem;width:1px;height:calc(100% - 1.2rem);background:var(--ink);transform-origin:top}
-html.anim .tl-progress{transform:scaleY(0)}
-.tl>li{position:relative;padding:0 0 3rem 2.6rem}
-.tl>li:last-child{padding-bottom:0}
-.tl>li::before{content:'';position:absolute;left:0;top:.45rem;width:15px;height:15px;border-radius:50%;background:#E6E9ED;border:1px solid var(--ink)}
-.tl>li.now::before{background:var(--marker)}
-.tl time{font-size:.9rem;color:var(--mute)}
-.tl h4{font-family:var(--dp);font-size:1.4rem;font-weight:650;letter-spacing:-.02em;margin:.15rem 0 .5rem;line-height:1.2}
-.tl ul{padding-left:1.1rem}
-.tl ul li{padding-bottom:.35rem}
-.tl a{text-underline-offset:3px;font-weight:500}
-@media(max-width:880px){.exp-grid{grid-template-columns:1fr}.exp-side{position:static}}
-
-/* WORK INDEX */
-.index{list-style:none;border-top:1px solid var(--ink)}
-.index li{border-bottom:1px solid var(--ink)}
-.index a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1rem;padding:clamp(1rem,2.2vw,1.6rem) 0;text-decoration:none}
-.index .t{font-family:var(--dp);font-weight:650;font-variation-settings:'wdth' 88;font-size:clamp(1.8rem,5vw,4.4rem);letter-spacing:-.04em;line-height:1;transition:transform .5s var(--ease),color .3s}
-.index .m{font-size:.92rem;color:var(--mute);text-align:right}
-.index a:hover .t,.index a:focus-visible .t{transform:translateX(1.2rem);color:var(--cobalt)}
-@media(max-width:600px){.index a{grid-template-columns:1fr}.index .m{text-align:left}}
-.preview{position:fixed;top:0;left:0;width:min(30vw,420px);aspect-ratio:4/3;z-index:90;pointer-events:none;overflow:hidden;opacity:0;transform:scale(.85);transition:opacity .3s,transform .4s var(--ease);background:#E3E7EC}
-.preview.on{opacity:1;transform:scale(1)}
-.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
-.preview img.on{opacity:1}
-@media (hover:none),(max-width:880px){.preview{display:none}}
-
-/* CASE STUDIES */
-.case{padding-top:clamp(5rem,10vw,9rem)}
-.case-head{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:end;margin-bottom:clamp(1.8rem,3vw,2.8rem)}
-.case-title{grid-column:1/9;font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 88;font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:-.045em;line-height:.95}
-.case-meta{grid-column:9/13;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;font-size:.92rem}
-.case-meta dt{color:var(--mute)}
-.case.flip .case-title{grid-column:5/13;order:2;text-align:right}
-.case.flip .case-meta{grid-column:1/5;order:1}
-.case-lede{font-family:var(--dp);font-weight:500;font-size:clamp(1.25rem,2vw,1.6rem);letter-spacing:-.015em;line-height:1.3;max-width:40ch;margin-bottom:2rem}
-.case.flip .case-lede{margin-left:auto}
-.stage{position:relative;background:#E3E7EC;overflow:hidden}
-.stage-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--mute);padding-top:.7rem}
-.case-body{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;margin-top:clamp(2rem,4vw,3.5rem)}
-.case-body h4{font-family:var(--dp);font-size:1.15rem;font-weight:650;margin-bottom:.6rem;letter-spacing:-.01em}
-.case-body>div{font-size:1rem;color:#2b3038}
-.case-body ul{padding-left:1.1rem}
-.case-body li{margin-bottom:.35rem}
-.case-body .c1{grid-column:1/5}.case-body .c2{grid-column:5/9}.case-body .c3{grid-column:9/13}
-.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-.stack span{font-size:.82rem;padding:.25rem .7rem;border:1px solid var(--ink);border-radius:99px}
+.reel{position:relative;z-index:1;min-height:420px;display:flex;flex-direction:column}
+.reel-frame{position:relative;flex:1;overflow:hidden;background:var(--tint)}
+.reel-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-frame img:not(.on){visibility:hidden}
+.reel-frame img.on{visibility:visible}
+.reel-cap{display:flex;justify-content:space-between;gap:1rem;padding-top:.7rem;font-size:.88rem}
+.reel-cap .rl{font-weight:600}
+.reel-cap .ct{color:var(--mute);font-variant-numeric:tabular-nums}
+.reel-bars{position:absolute;left:1rem;right:1rem;top:1rem;display:flex;gap:.35rem;z-index:3}
+.reel-bars i{flex:1;height:2px;background:rgba(255,255,255,.45);overflow:hidden;position:relative}
+.reel-bars i b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
 @media(max-width:880px){
-  .case-title,.case.flip .case-title{grid-column:1/-1;order:0;text-align:left}
-  .case-meta,.case.flip .case-meta{grid-column:1/-1;order:1}
-  .case.flip .case-lede{margin-left:0}
-  .case-body .c1,.case-body .c2,.case-body .c3{grid-column:1/-1}
+  .hero{grid-template-columns:1fr;padding-top:5.5rem}
+  .hl-word{font-size:clamp(3.6rem,19vw,9rem)}
+  .hl:nth-child(n){padding-left:0}
+  .reel{min-height:0}.reel-frame{flex:none;aspect-ratio:4/5}
 }
 
-/* SO DEMO */
-.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,3rem);padding:clamp(1.2rem,3.5vw,3rem);align-items:center}
-.letter{background:#fff;box-shadow:0 30px 60px -30px rgba(17,20,24,.35);padding:1.6rem 1.5rem;font-size:.86rem;line-height:1.5;display:flex;flex-direction:column;gap:.6rem;transform:rotate(-1.5deg)}
+/* MARQUEE */
+.strip{overflow:hidden;padding:clamp(2.5rem,5vw,4rem) 0}
+.strip-track{display:flex;gap:1rem;width:max-content;animation:marq 60s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip figure{height:clamp(220px,34vw,420px);flex:none;overflow:hidden;background:var(--tint)}
+.strip img{height:100%;width:auto;object-fit:cover;transition:transform 1s var(--ease)}
+.strip figure:hover img{transform:scale(1.05)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* SECTION HEADS */
+.sec{padding:clamp(4.5rem,9vw,8rem) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.sec-title{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 88;font-size:clamp(2.8rem,8vw,7.5rem);letter-spacing:-.05em;line-height:.92}
+.line-mask{display:block;overflow:hidden;padding-bottom:.06em}
+.line-mask>span{display:inline-block}
+.sec-note{max-width:32ch;color:var(--mute);font-size:1rem}
+
+/* AIRBITAT HORIZONTAL */
+.air{background:var(--night);color:#E9ECEF;overflow:hidden}
+.air-pin{height:100svh;display:flex;align-items:center}
+.air-track{display:flex;gap:clamp(1rem,2vw,1.6rem);padding:0 var(--pad);align-items:center;height:78svh;will-change:transform}
+.air-intro{flex:none;width:min(40vw,560px);height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-right:2rem}
+.air-intro .k{font-size:.95rem;color:#8A939F}
+.air-intro h2{font-size:clamp(3rem,7vw,7rem);color:#fff}
+.air-intro h2 span{color:var(--marker)}
+.air-intro p{font-size:1.1rem;max-width:30ch;color:#C5CBD3}
+.air-ph{flex:none;height:100%;position:relative;overflow:hidden;cursor:zoom-in}
+.air-ph.wide{aspect-ratio:4/3}
+.air-ph.tall{aspect-ratio:3/4}
+.air-ph.slim{aspect-ratio:9/16}
+.air-ph.short{height:70%;align-self:flex-end}
+.air-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.air-ph:hover img{transform:scale(1.05)}
+.air-ph figcaption{position:absolute;left:0;bottom:0;padding:.5rem .8rem;background:var(--night);font-size:.85rem;color:#E9ECEF}
+.air-did{flex:none;width:min(46vw,620px);height:100%;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding-left:1rem}
+.air-did h3{font-family:var(--dp);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:650;letter-spacing:-.03em;color:#fff;margin-bottom:.5rem}
+.air-did a{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-top:1px solid #2c323a;text-decoration:none;transition:padding .4s var(--ease)}
+.air-did a:hover{padding-left:.6rem}
+.air-did a b{font-family:var(--dp);font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.03em;color:#fff}
+.air-did a span{color:#8A939F;font-size:.9rem}
+.air-did a i{font-style:normal;color:var(--marker)}
+.air-src{font-size:.8rem;color:#8A939F;padding:0 var(--pad) 1.4rem}
+@media(max-width:880px){
+  .air-pin{height:auto;display:block;padding:4.5rem 0 1rem}
+  .air-track{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;flex-wrap:nowrap;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
+  .air-intro{width:82vw;height:auto;scroll-snap-align:start;gap:1.5rem}
+  .air-ph{height:60svh;scroll-snap-align:center}.air-ph.short{height:60svh}
+  .air-did{width:86vw;height:auto;scroll-snap-align:start}
+}
+
+/* SHOWCASES */
+.show{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,3vw,3rem);padding-top:clamp(4rem,8vw,7rem)}
+.show-vis{grid-column:1/9;position:relative}
+.show-txt{grid-column:9/13;align-self:start;position:sticky;top:6.5rem}
+.show.flip .show-vis{grid-column:5/13;order:2}
+.show.flip .show-txt{grid-column:1/5;order:1}
+.show-txt .yr{font-size:.9rem;color:var(--mute)}
+.show-txt h3{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 88;font-size:clamp(2.2rem,4.6vw,4.2rem);letter-spacing:-.045em;line-height:.95;margin:.4rem 0 1rem}
+.show-txt p{font-size:1.05rem;max-width:34ch}
+.show-txt .out{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.95rem;color:#2b3038}
+.show-txt .out b{display:block;font-weight:600;color:var(--ink);font-size:.85rem;margin-bottom:.15rem}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
+.stack span{font-size:.8rem;padding:.25rem .7rem;border:1px solid var(--ink);border-radius:99px}
+.show-txt .btn{margin-top:1.3rem;padding:.7rem 1.1rem;font-size:.88rem}
+.cap{font-size:.84rem;color:var(--mute);padding-top:.6rem}
+@media(max-width:880px){.show-vis,.show.flip .show-vis,.show-txt,.show.flip .show-txt{grid-column:1/-1;order:0;position:static}}
+
+.stage{position:relative;background:var(--tint);overflow:hidden}
+
+/* SO demo */
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,2.5rem);padding:clamp(1.4rem,4vw,3.5rem);align-items:center}
+.letter{background:#fff;box-shadow:0 30px 60px -30px rgba(17,20,24,.35);padding:1.6rem 1.5rem;font-size:.86rem;display:flex;flex-direction:column;gap:.6rem;transform:rotate(-1.5deg)}
 .letter .lh{font-family:var(--dp);font-weight:700;font-size:1rem;border-bottom:2px solid var(--ink);padding-bottom:.4rem;margin-bottom:.3rem}
 .letter .ln{height:7px;background:#E7EAEE}
 .letter .f{display:flex;gap:.6rem;flex-wrap:wrap}
@@ -192,41 +186,44 @@ html.anim .tl-progress{transform:scaleY(0)}
 .letter .f span.hit{background:var(--marker)}
 .sheet{background:#fff;font-size:.86rem;box-shadow:0 30px 60px -30px rgba(17,20,24,.35);overflow-x:auto}
 .sheet-bar{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem;border-bottom:1px solid var(--rule);font-weight:600}
-.sheet table{border-collapse:collapse;width:100%;min-width:480px}
+.sheet table{border-collapse:collapse;width:100%;min-width:460px}
 .sheet th,.sheet td{border-bottom:1px solid #EDF0F3;border-right:1px solid #EDF0F3;padding:.5rem .65rem;text-align:left;white-space:nowrap;height:2.3rem}
 .sheet th{font-weight:600;background:#F6F7F9}
 .sheet td{transition:background 1.2s}
 .sheet td.fill{background:var(--marker);transition:background .2s}
 .sheet td.fill.done{background:transparent;transition:background 1.2s}
-.replay{background:none;border:1px solid var(--ink);border-radius:99px;padding:.3rem .8rem;font:500 .82rem var(--bd);cursor:pointer;color:var(--ink)}
+.replay{background:none;border:1px solid var(--ink);border-radius:99px;padding:.3rem .8rem;font-weight:500;font-size:.82rem;cursor:pointer}
 .replay:hover{background:var(--ink);color:#fff}
-.flowline{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:0 clamp(1.2rem,3.5vw,3rem) clamp(1.2rem,3.5vw,3rem);font-size:.85rem}
+.flowline{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:0 clamp(1.4rem,4vw,3.5rem) clamp(1.4rem,4vw,3.5rem);font-size:.85rem}
 .flowline span{background:#fff;padding:.35rem .7rem;border:1px solid var(--rule)}
 .flowline i{font-style:normal;color:var(--cobalt)}
 @media(max-width:880px){.demo{grid-template-columns:1fr}.letter{transform:none}}
 
-/* SUPPORT FORM SCREENS */
-.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem);padding:clamp(1.2rem,3.5vw,3rem) clamp(1.2rem,3.5vw,3rem) clamp(2.5rem,5vw,5rem);align-items:start}
-.scr{background:#fff;box-shadow:0 30px 60px -34px rgba(17,20,24,.4);padding:1rem;min-height:300px;display:flex;flex-direction:column;gap:.55rem;font-size:.8rem}
-.scr:nth-child(2){margin-top:2.2rem}.scr:nth-child(3){margin-top:1rem}.scr:nth-child(4){margin-top:3.2rem;background:var(--night);color:#fff}
+/* Support form composition */
+.faq-comp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0;background:var(--tint);min-height:520px}
+.faq-photo{position:relative;overflow:hidden;cursor:zoom-in}
+.faq-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.faq-photo:hover img{transform:scale(1.05)}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:clamp(1.2rem,3vw,2.4rem);align-content:center}
+.scr{background:#fff;box-shadow:0 30px 60px -34px rgba(17,20,24,.4);padding:1rem;min-height:210px;display:flex;flex-direction:column;gap:.5rem;font-size:.8rem}
+.scr:nth-child(2){transform:translateY(1.5rem)}.scr:nth-child(4){transform:translateY(1.5rem);background:var(--night);color:#fff}
 .scr .st{font-weight:600;font-size:.85rem;display:flex;justify-content:space-between}
 .scr .st em{font-style:normal;color:var(--mute);font-weight:500}
 .scr:nth-child(4) .st em{color:#9aa3ae}
-.fld{height:26px;border:1px solid var(--rule);border-radius:3px}
+.fld{height:22px;border:1px solid var(--rule);border-radius:3px}
 .lbl{height:6px;width:40%;background:#E4E7EB}
-.bt{height:30px;background:var(--ink);border-radius:3px;margin-top:auto}
-.step{display:flex;gap:.5rem;align-items:center;padding:.45rem;border:1px solid var(--rule);border-radius:3px}
-.step .bx{width:14px;height:14px;border:1px solid var(--ink);border-radius:2px;flex:none}
+.bt{height:26px;background:var(--ink);border-radius:3px;margin-top:auto}
+.step{display:flex;gap:.5rem;align-items:center;padding:.4rem;border:1px solid var(--rule);border-radius:3px}
+.step .bx{width:13px;height:13px;border:1px solid var(--ink);border-radius:2px;flex:none}
 .step.ck .bx{background:var(--marker)}
 .step .ln{flex:1;height:6px;background:#E4E7EB}
-.drop{border:1px dashed var(--mute);border-radius:3px;padding:1rem .5rem;text-align:center;color:var(--mute)}
+.drop{border:1px dashed var(--mute);border-radius:3px;padding:.8rem .5rem;text-align:center;color:var(--mute)}
 .rowl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:.4rem;padding:.35rem 0;border-bottom:1px solid #2c323a}
-.rowl span{height:8px;background:#3a414b}
-.rowl span.y{background:var(--marker)}
+.rowl span{height:8px;background:#3a414b}.rowl span.y{background:var(--marker)}
 .lang{display:flex;gap:.3rem;font-size:.75rem}.lang span{border:1px solid var(--rule);padding:0 .35rem;border-radius:2px}
-@media(max-width:880px){.screens{grid-template-columns:1fr 1fr}.scr:nth-child(n){margin-top:0}}
+@media(max-width:880px){.faq-comp{grid-template-columns:1fr}.faq-photo{aspect-ratio:4/3}}
 
-/* DASHBOARD DIAGRAM */
+/* Dashboard diagram */
 .dash{padding:clamp(1.2rem,3.5vw,3rem);display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
 .dash .pnl{background:#fff;padding:1rem;box-shadow:0 20px 50px -34px rgba(17,20,24,.4);font-size:.82rem}
 .dash .pnl h5{font-weight:600;font-size:.82rem;margin-bottom:.7rem}
@@ -235,7 +232,6 @@ html.anim .tl-progress{transform:scaleY(0)}
 .kpi .s{height:6px;width:45%;background:#E4E7EB}
 .slicer{grid-column:span 12;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .slicer h5{margin:0 .4rem 0 0!important}
-.slicer h5+span{margin-left:0}
 .slicer span{border:1px solid var(--ink);padding:.15rem .7rem;border-radius:99px;font-size:.78rem}
 .slicer span.on{background:var(--ink);color:#fff}
 .slicer .gap{border:none;padding:0;width:1rem}
@@ -247,76 +243,69 @@ html.anim .tl-progress{transform:scaleY(0)}
 .donut div{width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--cobalt) 0 46%,var(--ink) 46% 74%,var(--marker) 74% 100%);-webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%)}
 @media(max-width:880px){.kpi{grid-column:span 6}.chart,.donut-p{grid-column:span 12}}
 
-/* MORE PROJECTS */
-.more{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3rem,5vw,4.5rem) 2rem;margin-top:clamp(5rem,10vw,9rem)}
-.more-title{grid-column:1/-1;font-family:var(--dp);font-weight:650;font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.035em}
-.mp{display:flex;flex-direction:column;gap:.8rem}
-.mp h3{font-family:var(--dp);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.05}
-.mp .yr{font-size:.88rem;color:var(--mute)}
-.mp p{font-size:.98rem;color:#2b3038;max-width:60ch}
-.mp-eco{grid-column:1/8}.mp-pill{grid-column:9/13;margin-top:clamp(0rem,8vw,8rem)}.mp-acc{grid-column:1/6}.mp-red{grid-column:7/13;align-self:end}
-@media(max-width:880px){.mp-eco,.mp-pill,.mp-acc,.mp-red{grid-column:1/-1;margin-top:0}}
-.tree{background:#E3E7EC;padding:1.4rem;font-size:.85rem;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;align-items:center}
+/* Bento collages */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,11vw,170px);gap:.8rem}
+.bento figure{position:relative;overflow:hidden;background:var(--tint);cursor:zoom-in}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bento figure:hover img{transform:scale(1.05)}
+.bento figcaption{position:absolute;left:0;bottom:0;background:var(--paper);font-size:.8rem;padding:.3rem .6rem;transform:translateY(100%);transition:transform .4s var(--ease)}
+.bento figure:hover figcaption,.bento figure:focus-visible figcaption{transform:none}
+.b-a{grid-column:1/3;grid-row:span 4}
+.b-b{grid-column:3/7;grid-row:span 2}
+.b-c{grid-column:3/5;grid-row:span 2}
+.b-d{grid-column:5/7;grid-row:span 2}
+.bento.eco .b-a img{object-fit:cover;object-position:center 30%}
+.bento.pd{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(200px,22vw,330px)}.bento.pd figure{grid-column:auto!important;grid-row:auto!important;background:#fff}.bento.pd img{object-fit:contain}
+@media(max-width:600px){.bento{grid-auto-rows:90px}}
+
+/* Small project */
+.mini{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:center;margin-top:clamp(4rem,8vw,7rem);padding-top:2rem;border-top:1px solid var(--ink)}
+.mini .tree{grid-column:1/6;background:var(--tint);padding:1.4rem;font-size:.85rem;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;align-items:center}
 .tree .src{color:var(--mute)}
 .tree .n{background:#fff;padding:.3rem .6rem;border-left:3px solid var(--cobalt);width:max-content}
 .tree .n.l2{margin-left:1.4rem;border-left-color:var(--ink)}
 .tree .n.l3{margin-left:2.8rem;border-left-color:#D4B13A}
-.red-strip{background:#E3E7EC;padding:1.4rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
-.red-strip i{aspect-ratio:2/3;background:#C8362F;position:relative}
-.red-strip i::after{content:'';position:absolute;left:30%;right:30%;top:22%;aspect-ratio:1;border:1px solid #E8C35A;border-radius:50%}
-.red-strip i:nth-child(2n){background:#A92B26}
-.red-strip i.pick{outline:2px solid var(--ink);outline-offset:3px}
-
-/* SLIDESHOW */
-.slides{position:relative;background:var(--ink);overflow:hidden}
-.slides-track{display:flex;transition:transform .6s var(--ease)}
-.slides-track img{flex:0 0 100%;width:100%;object-fit:contain;background:var(--ink)}
-.mp-eco .slides-track img{aspect-ratio:16/9}
-.mp-pill .slides-track img{aspect-ratio:4/5;background:#fff}
-.slides-ui{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mute)}
-.slides-ui button{background:none;border:1px solid var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--ink);transition:background .2s,color .2s}
-.slides-ui button:hover{background:var(--ink);color:#fff}
-.slides-ui .ctrl{display:flex;gap:.4rem}
+.mini-txt{grid-column:7/13}
+.mini-txt h3{font-family:var(--dp);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.mini-txt p{margin-top:.6rem;max-width:44ch}
+@media(max-width:880px){.mini .tree,.mini-txt{grid-column:1/-1}}
 
 /* BUSINESS */
-.biz{background:var(--night);color:#E9ECEF}
-.biz .sec-title small{color:#8A939F}
-.biz-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:start}
-.biz-photos{grid-column:1/7;display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:1rem}
-.biz-photos figure{overflow:hidden}
-.biz-photos figure:nth-child(2){margin-top:4rem}
-.biz-photos figure:nth-child(3){margin-top:-2rem}
-.biz-photos img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s var(--ease)}
-.biz-photos figure:hover img{transform:scale(1.06)}
-.biz-text{grid-column:8/13}
-.biz-big{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 80;font-size:clamp(3.4rem,8vw,7rem);letter-spacing:-.05em;line-height:.9;color:#fff}
+.biz{background:var(--night);color:#E9ECEF;overflow:hidden}
+.biz-wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:center}
+.biz-big{grid-column:1/8;font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 78;font-size:clamp(4rem,13vw,13rem);letter-spacing:-.06em;line-height:.85;color:#fff}
 .biz-big span{color:var(--marker)}
-.biz-text .cap{color:#8A939F;margin:.8rem 0 2.4rem}
-.steps{list-style:none;counter-reset:s}
-.steps li{border-top:1px solid #2c323a;padding:1.1rem 0 1.1rem 2.6rem;position:relative;counter-increment:s}
-.steps li::before{content:counter(s);position:absolute;left:0;top:1.1rem;font-family:var(--dp);font-weight:650;color:var(--marker)}
-.steps h4{font-family:var(--dp);font-weight:650;font-size:1.2rem;color:#fff;margin-bottom:.2rem}
-.steps p{font-size:.97rem;color:#B6BDC6}
-.biz .btn{border-color:#E9ECEF;color:#E9ECEF;margin-top:1.8rem}
+.biz-photos{grid-column:8/13;position:relative;height:clamp(320px,36vw,460px)}
+.biz-photos figure{position:absolute;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);cursor:zoom-in;transition:transform .6s var(--ease)}
+.biz-photos figure:hover{transform:translateY(-8px) rotate(0deg)!important;z-index:5}
+.biz-photos img{width:100%;height:100%;object-fit:cover}
+.biz-photos figure:nth-child(1){width:62%;aspect-ratio:3/2;left:0;top:4%;transform:rotate(-4deg)}
+.biz-photos figure:nth-child(2){width:56%;aspect-ratio:3/2;right:0;top:30%;transform:rotate(3deg);z-index:2}
+.biz-photos figure:nth-child(3){width:52%;aspect-ratio:3/2;left:12%;bottom:0;transform:rotate(-1deg);z-index:3}
+.biz-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(3rem,6vw,5rem);border-top:1px solid #2c323a;padding-top:1.4rem}
+.biz-row b{display:block;font-family:var(--dp);font-weight:650;font-size:1.25rem;color:#fff;letter-spacing:-.02em}
+.biz-row span{font-size:.93rem;color:#9BA3AD}
+.biz-cta{margin-top:2.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.biz-cta p{color:#9BA3AD;font-size:.95rem}
+.biz .btn{border-color:#E9ECEF;color:#E9ECEF}
 .biz .btn:hover{background:var(--marker);color:var(--ink);border-color:var(--marker)}
-.biz-note{font-size:.8rem;color:#8A939F;margin-top:.6rem}
-@media(max-width:880px){.biz-photos,.biz-text{grid-column:1/-1}}
+@media(max-width:880px){.biz-big,.biz-photos{grid-column:1/-1}.biz-row{grid-template-columns:1fr 1fr}}
 
-/* SKILLS */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
-.skills>div{padding:1.4rem 1.4rem 1.6rem 0;border-right:1px solid var(--rule)}
-.skills>div+div{padding-left:1.4rem}
-.skills>div:last-child{border-right:none}
-.skills h3{font-family:var(--dp);font-weight:650;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:.9rem}
-.skills ul{list-style:none}
-.skills li{padding:.28rem 0;font-size:.98rem}
-@media(max-width:880px){.skills{grid-template-columns:1fr 1fr}.skills>div{border-right:none;border-bottom:1px solid var(--rule);padding-left:0!important}}
-@media(max-width:520px){.skills{grid-template-columns:1fr}}
+/* PROFILE */
+.prof{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem}
+.prof-say{grid-column:1/7;font-family:var(--dp);font-weight:500;font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.12;letter-spacing:-.025em}
+.prof-say mark{background:none;color:inherit;box-shadow:inset 0 -.28em 0 var(--marker)}
+.prof-side{grid-column:8/13;display:flex;flex-direction:column;gap:2rem}
+.prof-side h3{font-size:.95rem;font-weight:600;margin-bottom:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{font-size:.88rem;padding:.35rem .8rem;border:1px solid var(--ink);border-radius:99px}
+.chips span b{font-weight:600;background:var(--marker);border-radius:99px;padding:0 .4rem;margin-right:.35rem}
+.chips.soft span{border-color:var(--rule);background:#fff}
+@media(max-width:880px){.prof-say,.prof-side{grid-column:1/-1}}
 
 /* CONTACT */
 .contact{min-height:90svh;display:flex;flex-direction:column;justify-content:space-between;background:var(--marker)}
-.contact .sec-title{margin-bottom:1.5rem}
-.contact .sec-title small{color:#5a4f1a}
+.contact .k{font-size:1rem;color:#5a4f1a;margin-bottom:1rem}
 .mail{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 82;font-size:clamp(2.2rem,9.5vw,9rem);letter-spacing:-.055em;line-height:.95;text-decoration:none;display:inline-block;overflow-wrap:anywhere;transition:color .3s}
 .mail:hover{color:var(--cobalt)}
 .contact-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;margin-top:3rem;border-top:1px solid var(--ink);padding-top:1.4rem}
@@ -324,11 +313,21 @@ html.anim .tl-progress{transform:scaleY(0)}
 .contact-links dd a{font-weight:600;text-decoration:none;font-size:1.05rem}
 .contact-links dd a:hover{text-decoration:underline;text-underline-offset:3px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin-top:4rem}
-.foot button{background:none;border:none;font:inherit;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.foot button{background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
-/* initial reveal states, only when animations will run */
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:180;background:rgba(17,20,24,.96);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;color:#E9ECEF}
+.lb.open{opacity:1;visibility:visible}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);font-size:.9rem}
+.lb-top button,.lb-nav button{background:none;border:1px solid #E9ECEF;border-radius:99px;padding:.45rem 1rem;cursor:pointer;color:#E9ECEF}
+.lb-top button:hover,.lb-nav button:hover{background:var(--marker);color:var(--ink);border-color:var(--marker)}
+.lb-stage{display:grid;place-items:center;padding:0 var(--pad);min-height:0}
+.lb-stage img{max-height:78svh;max-width:100%;object-fit:contain;transition:opacity .25s}
+.lb-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem var(--pad) 1.4rem}
+.lb-cap{font-size:.92rem;color:#C5CBD3;text-align:center;flex:1}
+
 html.anim [data-reveal]{opacity:0;transform:translateY(40px)}
-html.anim [data-img-reveal]{clip-path:inset(100% 0 0 0)}
+html.anim [data-clip]{clip-path:inset(100% 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 <script>
@@ -340,23 +339,15 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
 <div class="loader" aria-hidden="true"><div class="loader-name"><span>Qin</span> <span>Xuan</span><div class="loader-bar"></div></div></div>
 <div class="cursor" aria-hidden="true"></div>
-<div class="preview" aria-hidden="true">
-  <img data-k="so" src="diag-so.webp" alt="">
-  <img data-k="faq" src="diag-faq.webp" alt="">
-  <img data-k="dash" src="diag-dash.webp" alt="">
-  <img data-k="eco" src="ecopaw_slide_16.webp" alt="">
-  <img data-k="pill" src="pill_hardware_internal.webp" alt="">
-</div>
 
 <header class="site-head">
   <a href="#top" class="mark">ng<i>qx</i></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
+    <a href="#airbitat">Internship</a>
     <a href="#work">Work</a>
     <a href="#business">Business</a>
-    <a href="#skills">Skills</a>
+    <a href="#profile">Profile</a>
     <a href="#contact">Contact</a>
     <a href="Resume_Ng_Qin_Xuan.pdf" class="pill" target="_blank" rel="noopener">Résumé</a>
   </nav>
@@ -364,117 +355,102 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
 <main id="top">
 
+<!-- HERO -->
 <section class="hero" aria-label="Introduction">
   <div class="grid-bg"></div>
-  <h1 class="hero-lines">
-    <span class="visually-hidden">Ng Qin Xuan: engineer, builder and founder.</span>
-    <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Engineer.</span></span><span class="hl-note"><b>Robotics &amp; Mechatronics</b>Nanyang Polytechnic, 2024–2027</span></span>
-    <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Builder.</span></span><span class="hl-note"><b>AI Intern</b>ST Engineering Innosparks</span></span>
-    <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span><span class="hl-note"><b>Luxury watch resale</b>Self-funded, since 2024</span></span>
-  </h1>
-  <div class="hero-foot">
-    <p class="hero-intro" data-hero-fade>I'm Ng Qin Xuan, from Singapore. I write Python and build web tools that take repetitive manual work off people's plates. I also run a watch business I started with S$300.</p>
-    <div class="hero-actions" data-hero-fade>
-      <a href="#work" class="btn btn-solid magnetic">See my work</a>
-      <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé (PDF)</a>
+  <div class="hero-left">
+    <h1 class="hero-lines">
+      <span class="vh">Ng Qin Xuan: engineer, builder and founder.</span>
+      <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Engineer.</span></span></span>
+      <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Builder.</span></span></span>
+      <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span></span>
+    </h1>
+    <div class="hero-foot" data-hero-fade>
+      <p class="hero-intro">Ng Qin Xuan. Robotics student, AI Intern at ST Engineering Innosparks, and founder of a watch business.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-solid magnetic">See my work</a>
+        <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé</a>
+      </div>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
-</section>
-
-<section class="sec" id="about">
-  <h2 class="sec-title"><small>About</small><span class="line-mask"><span>Trained on machines.</span></span><span class="line-mask"><span>Working in software.</span></span></h2>
-  <p class="about-statement" data-words>I study robotics, but what I enjoy most is finding a process people do by hand, like copying orders into Excel or emailing back and forth about a fault, and <mark>replacing it with something that runs on its own.</mark> Running my own business taught me to care about whether a tool actually saves someone time.</p>
-  <div class="about-cols">
-    <div class="about-col" data-reveal>
-      <h3>Study</h3>
-      <p style="margin-bottom:1rem">Diploma in Robotics &amp; Mechatronics, Nanyang Polytechnic, graduating 2027.</p>
-      <ul>
-        <li><span>Probability &amp; Statistics</span><span>Distinction</span></li>
-        <li><span>AI Applications</span><span>A</span></li>
-        <li><span>Calculus</span><span>A</span></li>
-        <li><span>Automatic Control</span><span>A</span></li>
-        <li><span>Motion Control &amp; Drives</span><span>A</span></li>
-        <li><span>Device Interfacing &amp; Programming</span><span>A</span></li>
-      </ul>
+  <div class="reel" data-hero-fade>
+    <div class="reel-frame">
+      <div class="reel-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, on site">
+      <img src="eco-app-phone.webp" alt="EcoPaw rewards app on a phone" data-cap="EcoPaw rewards app">
+      <img src="pill_hardware_internal.webp" alt="Smart Pill Dispenser prototype with labelled parts" data-cap="Smart Pill Dispenser prototype">
+      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Urban Coolers, deployed">
+      <img src="eco-bin.webp" alt="EcoPaw smart bin concept render" data-cap="EcoPaw smart bin">
     </div>
-    <div class="about-col" data-reveal>
-      <h3>How I work</h3>
-      <p>I start with the person doing the task: what they copy, what they check, and where it goes wrong. Then I build a small version that works, and add to it in stages. I keep things rule-based where that's enough, and use machine learning only where it actually helps. I see each tool through to handover, so the team can run it without me.</p>
-    </div>
-    <div class="about-col" data-reveal>
-      <h3>Also</h3>
-      <ul>
-        <li><span>Singapore Physics League</span><span>Top 3, 2026</span></li>
-        <li><span>Senior Peer Support Leader</span><span>NYP</span></li>
-        <li><span>NUS Hydrogen Innovations Challenge</span><span>2026</span></li>
-        <li><span>Huawei Tech4City</span><span>2026</span></li>
-      </ul>
-    </div>
+    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, on site</span><span class="ct">1 / 5</span></div>
   </div>
 </section>
 
-<section class="sec exp" id="experience">
-  <h2 class="sec-title"><small>Experience</small><span class="line-mask"><span>Inside a real</span></span><span class="line-mask"><span>product team.</span></span></h2>
-  <div class="exp-grid">
-    <div class="exp-side" data-reveal>
-      <div class="exp-role">AI Intern</div>
-      <div class="exp-org">ST Engineering Innosparks, Airbitat sustainable cooling team<br>Sep 2026 – Apr 2027, Singapore</div>
-      <p>Airbitat makes the Urban Cooler. I joined the team to build software for its operations, then moved into customer service and sales, so I've seen the same product from both sides.</p>
-    </div>
-    <ol class="tl">
-      <span class="tl-progress" aria-hidden="true"></span>
-      <li data-reveal>
-        <time>September 2026</time>
-        <h4>Automating order paperwork</h4>
-        <ul>
-          <li>Built a Python pipeline that reads sales and delivery order PDFs and turns them into one clean list. <a href="#p-so">See the project</a></li>
-          <li>Wrote a tool that merges 160+ per-account Excel exports into a single hierarchy.</li>
-          <li>Scoped an inventory and production readiness system across three warehouses.</li>
-        </ul>
-      </li>
-      <li data-reveal>
-        <time>September – October 2026</time>
-        <h4>Building the Airbitat Support Form</h4>
-        <ul>
-          <li>Turned the team's pre-check troubleshooting workbook into a customer-facing website, and owned it from requirements to handover. <a href="#p-faq">See the project</a></li>
-          <li>Wrote four technical manuals for installation, servicing and part replacement, with service steps in English, Chinese and Tamil.</li>
-        </ul>
-      </li>
-      <li data-reveal>
-        <time>From October 2026</time>
-        <h4>Customer service and sales</h4>
-        <ul>
-          <li>Handle customer enquiries end to end, prepare quotations and verify purchase orders.</li>
-          <li>Rebuilt the team's sales dashboard in Excel. <a href="#p-dash">See the project</a></li>
-        </ul>
-      </li>
-      <li class="now" data-reveal>
-        <time>April 2027</time>
-        <h4>Internship ends</h4>
-      </li>
-    </ol>
+<!-- MARQUEE -->
+<section class="strip" aria-label="Photo strip">
+  <div class="strip-track">
+    <figure><img src="cooler-garden.webp" alt="Urban Cooler in a garden setting" loading="lazy"></figure>
+    <figure><img src="eco-app-screens.webp" alt="EcoPaw app screens" loading="lazy"></figure>
+    <figure><img src="cooler-fleet.webp" alt="A row of Urban Coolers" loading="lazy"></figure>
+    <figure><img src="pill_dispenser_mechanism.webp" alt="Pill dispenser hardware layout" loading="lazy"></figure>
+    <figure><img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"></figure>
+    <figure><img src="eco-scoop-cad.webp" alt="EcoPaw scoop CAD model and prototype" loading="lazy"></figure>
+    <figure><img src="cooler-closeup.webp" alt="Close-up of an Urban Cooler" loading="lazy"></figure>
+    <figure><img src="watch3.webp" alt="Pre-owned luxury watches" loading="lazy"></figure>
+    <!-- duplicate for seamless loop -->
+    <figure aria-hidden="true"><img src="cooler-garden.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="eco-app-screens.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-fleet.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="pill_dispenser_mechanism.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-blue.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="eco-scoop-cad.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="cooler-closeup.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="watch3.webp" alt="" loading="lazy"></figure>
   </div>
 </section>
 
+<!-- AIRBITAT -->
+<section class="air" id="airbitat" aria-label="Internship at ST Engineering Innosparks">
+  <div class="air-pin">
+    <div class="air-track">
+      <div class="air-intro">
+        <span class="k">Internship · Sep 2026 – Apr 2027</span>
+        <h2 class="dp">AI Intern,<br><span>Airbitat.</span></h2>
+        <p>Six months at ST Engineering Innosparks, with the team behind the Urban Cooler. I built their software, then moved into sales.</p>
+      </div>
+      <figure class="air-ph tall" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"><figcaption>On site</figcaption></figure>
+      <figure class="air-ph wide short" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"><figcaption>The fleet</figcaption></figure>
+      <figure class="air-ph slim" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"><figcaption>Fitting a wrap</figcaption></figure>
+      <figure class="air-ph slim short" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"><figcaption>Panel installation</figcaption></figure>
+      <figure class="air-ph tall" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"><figcaption>Indoors</figcaption></figure>
+      <figure class="air-ph wide" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"><figcaption>A pair on display</figcaption></figure>
+      <figure class="air-ph slim short" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"><figcaption>New wrap</figcaption></figure>
+      <figure class="air-ph tall" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"><figcaption>Close-up</figcaption></figure>
+      <div class="air-did">
+        <h3>What I did there</h3>
+        <a href="#p-so"><i>→</i><b>Sales order automation</b><span>Python</span></a>
+        <a href="#p-faq"><i>→</i><b>Customer support website</b><span>Web</span></a>
+        <a href="#p-dash"><i>→</i><b>Sales dashboard</b><span>Excel</span></a>
+        <a href="#p-acc"><i>→</i><b>Account hierarchy tool</b><span>Python</span></a>
+        <a href="#profile"><i>→</i><b>4 manuals, 3 languages</b><span>Writing</span></a>
+        <a href="#profile"><i>→</i><b>Quotes, POs, enquiries</b><span>Sales</span></a>
+      </div>
+    </div>
+  </div>
+  <p class="air-src">Photos of Airbitat Urban Cooler deployments, shared by the team. Click any photo to enlarge.</p>
+</section>
+
+<!-- WORK -->
 <section class="sec" id="work">
-  <h2 class="sec-title"><small>Selected work</small><span class="line-mask"><span>Things I've built.</span></span></h2>
-  <ul class="index">
-    <li><a href="#p-so" data-k="so"><span class="t">Sales Order Automation</span><span class="m">Python, internship, 2026</span></a></li>
-    <li><a href="#p-faq" data-k="faq"><span class="t">Airbitat Support Form</span><span class="m">Website, internship, 2026</span></a></li>
-    <li><a href="#p-dash" data-k="dash"><span class="t">Sales Dashboard</span><span class="m">Excel, internship, 2026</span></a></li>
-    <li><a href="#p-eco" data-k="eco"><span class="t">EcoPaw</span><span class="m">Venture, NYP, 2026</span></a></li>
-    <li><a href="#p-pill" data-k="pill"><span class="t">Smart Pill Dispenser</span><span class="m">IoT, NYP, 2025</span></a></li>
-  </ul>
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="line-mask"><span>Things</span></span><span class="line-mask"><span>I've built.</span></span></h2>
+    <p class="sec-note">Automation, websites, dashboards and robotics. Real photos where I have them, and clearly labelled diagrams where the data is confidential.</p>
+  </div>
 
-  <article class="case" id="p-so">
-    <div class="case-head">
-      <h3 class="case-title" data-reveal>Sales Order Automation</h3>
-      <dl class="case-meta" data-reveal><dt>Role</dt><dd>Built it end to end</dd><dt>Where</dt><dd>ST Engineering Innosparks</dd><dt>When</dt><dd>2026</dd></dl>
-    </div>
-    <p class="case-lede" data-reveal>Order letters came in as PDFs in two different layouts, and someone had to copy each one into Excel by hand. Now a script reads them.</p>
-    <figure>
-      <div class="stage" data-img-reveal id="diag-so">
+  <!-- SO -->
+  <article class="show" id="p-so">
+    <div class="show-vis" data-clip>
+      <div class="stage" id="diag-so">
         <div class="demo">
           <div class="letter">
             <div class="lh">Sales Order Confirmation</div>
@@ -485,7 +461,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
             <div class="f"><b>Equipment No.</b><span data-f>UC-00042</span></div>
             <div class="f"><b>Servicing</b><span data-f>Yes</span></div>
             <div class="f"><b>Type</b><span data-f>Annual</span></div>
-            <div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:75%"></div>
+            <div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
           </div>
           <div class="sheet">
             <div class="sheet-bar"><span>SO list</span><button class="replay" type="button">Replay</button></div>
@@ -499,60 +475,46 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
             </table>
           </div>
         </div>
-        <div class="flowline"><span>Order PDFs</span><i>→</i><span>Synced SharePoint folder</span><i>→</i><span>Python parser</span><i>→</i><span>Excel list</span><i>→</i><span>Web dashboard</span></div>
+        <div class="flowline"><span>Order PDFs</span><i>→</i><span>SharePoint folder</span><i>→</i><span>Python parser</span><i>→</i><span>Excel</span><i>→</i><span>Web dashboard</span></div>
       </div>
-      <figcaption class="stage-cap"><span>Interactive diagram with made-up sample data. The real data is confidential.</span></figcaption>
-    </figure>
-    <div class="case-body">
-      <div class="c1" data-reveal><h4>The problem</h4><p>Sales and delivery orders arrived as PDFs in two different letter layouts. The SO number, customer, equipment number and servicing details were copied into a spreadsheet by hand, and it was easy to miss revisions or cancellations.</p></div>
-      <div class="c2" data-reveal><h4>What I built</h4><ul>
-        <li>A Python parser that handles both layouts and pulls out the key fields</li>
-        <li>Logic that reconciles revisions, duplicates and cancellations, and flags overdue servicing</li>
-        <li>A Flask dashboard with scheduled refreshes, plus a password-protected web viewer for the team</li>
-        <li>An extension that brings incident report data into the same dashboard</li></ul></div>
-      <div class="c3" data-reveal><h4>Outcome</h4><p>It runs on the team's work laptop and reads orders straight from the synced SharePoint folders, so the list stays up to date without anyone copying it by hand.</p>
-        <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span><span>Render</span></div></div>
+      <p class="cap">Interactive diagram with made-up sample data.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship · 2026</span>
+      <h3>Sales Order Automation</h3>
+      <p>Order PDFs in two layouts used to be copied into Excel by hand. Now a script reads them.</p>
+      <div class="out"><b>Outcome</b>Runs on the team's laptop, reading straight from SharePoint. It catches revisions and cancellations, and flags overdue servicing.</div>
+      <div class="stack"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>Power Automate</span><span>Flask</span></div>
     </div>
   </article>
 
-  <article class="case flip" id="p-faq">
-    <div class="case-head">
-      <h3 class="case-title" data-reveal>Airbitat Support Form</h3>
-      <dl class="case-meta" data-reveal><dt>Role</dt><dd>Requirements to handover</dd><dt>Where</dt><dd>ST Engineering Innosparks</dd><dt>When</dt><dd>2026</dd></dl>
-    </div>
-    <p class="case-lede" data-reveal>A troubleshooting website for Urban Cooler customers. They check the common fixes first, and anything unsolved reaches the service team with the full context.</p>
-    <figure>
-      <div class="stage" data-img-reveal id="diag-faq">
-        <div class="screens">
-          <div class="scr"><div class="st">Sign in <em>1</em></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="bt"></div></div>
-          <div class="scr"><div class="st">Pre-check <em>2</em></div><div class="lang"><span>EN</span><span>中文</span><span>தமிழ்</span></div><div class="step ck"><span class="bx"></span><span class="ln"></span></div><div class="step ck"><span class="bx"></span><span class="ln"></span></div><div class="step"><span class="bx"></span><span class="ln"></span></div><div class="step"><span class="bx"></span><span class="ln"></span></div><div class="bt"></div></div>
-          <div class="scr"><div class="st">Enquiry <em>3</em></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld" style="height:60px"></div><div class="drop">Photos and videos</div><div class="bt"></div></div>
-          <div class="scr"><div class="st">Admin <em>4</em></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div></div>
+  <!-- FAQ -->
+  <article class="show flip" id="p-faq">
+    <div class="show-vis" data-clip>
+      <div class="faq-comp">
+        <figure class="faq-photo" data-lb="faq"><img src="cooler-garden-wrap.webp" alt="The Urban Cooler the support site is for" loading="lazy"></figure>
+        <div class="screens" aria-label="Diagram of the support site's four steps">
+          <div class="scr"><div class="st">Sign in <em>1</em></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="lbl"></div><div class="fld"></div><div class="bt"></div></div>
+          <div class="scr"><div class="st">Pre-check <em>2</em></div><div class="lang"><span>EN</span><span>中文</span><span>தமிழ்</span></div><div class="step ck"><span class="bx"></span><span class="ln"></span></div><div class="step ck"><span class="bx"></span><span class="ln"></span></div><div class="step"><span class="bx"></span><span class="ln"></span></div><div class="bt"></div></div>
+          <div class="scr"><div class="st">Enquiry <em>3</em></div><div class="lbl"></div><div class="fld"></div><div class="fld" style="height:44px"></div><div class="drop">Photos and videos</div><div class="bt"></div></div>
+          <div class="scr"><div class="st">Admin <em>4</em></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div><div class="rowl"><span></span><span></span><span></span></div><div class="rowl"><span></span><span></span><span class="y"></span></div></div>
         </div>
       </div>
-      <figcaption class="stage-cap"><span>Diagram of the user journey, not a screenshot.</span><span>Sign in, pre-check, enquiry, admin</span></figcaption>
-    </figure>
-    <div class="case-body">
-      <div class="c1" data-reveal><h4>The problem</h4><p>The team's pre-check troubleshooting steps lived in an Excel workbook. Customers who needed help emailed the service team, often without saying what they had already tried.</p></div>
-      <div class="c2" data-reveal><h4>What I built</h4><ul>
-        <li>A sign-in page that pre-fills the customer's details</li>
-        <li>Step-by-step pre-check guides, linked to the installation and hoisting guides</li>
-        <li>An enquiry form that takes photos and videos and carries the customer's pre-check history</li>
-        <li>An admin page backed by Google Sheets, which also shows pre-checks that weren't finished</li>
-        <li>A staff-only Service Steps page in English, Chinese and Tamil</li></ul></div>
-      <div class="c3" data-reveal><h4>Outcome</h4><p>It replaced the Excel-based process. The site is live and shared with the team, and enquiries go straight to the shared service mailbox.</p>
-        <div class="stack"><span>HTML, CSS, JS</span><span>GitHub</span><span>Render</span><span>Web3Forms</span><span>Cloudinary</span><span>Apps Script</span></div></div>
+      <p class="cap">Left: the product. Right: a diagram of the site's flow, not a screenshot.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship · 2026</span>
+      <h3>Airbitat Support Form</h3>
+      <p>The troubleshooting steps used to live in a spreadsheet. Now customers check the common fixes online, and anything unsolved reaches the service team with photos and the full history.</p>
+      <div class="out"><b>Outcome</b>Live and handed over. It has an admin view, service steps in three languages, and the installation guides.</div>
+      <div class="stack"><span>HTML/CSS/JS</span><span>Render</span><span>Cloudinary</span><span>Apps Script</span></div>
     </div>
   </article>
 
-  <article class="case" id="p-dash">
-    <div class="case-head">
-      <h3 class="case-title" data-reveal>Sales Dashboard</h3>
-      <dl class="case-meta" data-reveal><dt>Role</dt><dd>Rebuilt the dashboard</dd><dt>Where</dt><dd>ST Engineering Innosparks</dd><dt>When</dt><dd>2026</dd></dl>
-    </div>
-    <p class="case-lede" data-reveal>The team's sales workbook had pivots that broke whenever a filter changed. I rebuilt the dashboard so one filter drives everything.</p>
-    <figure>
-      <div class="stage" data-img-reveal id="diag-dash">
+  <!-- DASH -->
+  <article class="show" id="p-dash">
+    <div class="show-vis" data-clip>
+      <div class="stage">
         <div class="dash">
           <div class="pnl slicer"><h5>Year</h5><span>2022</span><span class="on">2023</span><span class="gap"></span><h5>Country</h5><span class="on">All</span></div>
           <div class="pnl kpi"><h5>Revenue</h5><div class="v"></div><div class="s"></div></div>
@@ -563,125 +525,110 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <div class="pnl donut-p"><h5>Units by product</h5><div class="donut"><div></div></div></div>
         </div>
       </div>
-      <figcaption class="stage-cap"><span>Layout diagram. The bar heights are placeholders, not real figures.</span></figcaption>
-    </figure>
-    <div class="case-body">
-      <div class="c1" data-reveal><h4>The problem</h4><p>The old summary sheet used formulas that pointed at pivot rows. When a country was filtered out, those rows disappeared and the formulas broke with #REF! errors.</p></div>
-      <div class="c2" data-reveal><h4>What I built</h4><ul>
-        <li>Two clean pivot tables, one for revenue and one for units</li>
-        <li>A single shared slicer connected to both pivots</li>
-        <li>Summary cards and charts arranged on one page</li></ul></div>
-      <div class="c3" data-reveal><h4>Outcome</h4><p>The team can filter by year and country in one place, and the summary cards no longer break when a filter changes.</p>
-        <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span><span>Charts</span></div></div>
+      <p class="cap">Layout diagram. The figures are placeholders.</p>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">Internship · 2026</span>
+      <h3>Sales Dashboard</h3>
+      <p>The old pivots broke with #REF! errors whenever a filter changed. I rebuilt the dashboard so one slicer drives everything.</p>
+      <div class="out"><b>Outcome</b>The team filters by year and country in one place, and nothing breaks.</div>
+      <div class="stack"><span>Excel</span><span>PivotTables</span><span>Slicers</span></div>
     </div>
   </article>
 
-  <div class="more">
-    <h3 class="more-title" data-reveal>More projects</h3>
-
-    <article class="mp mp-eco" id="p-eco" data-reveal>
-      <div class="slides" data-slides>
-        <div class="slides-track">
-          <img src="ecopaw_slide_01.webp" alt="EcoPaw title slide" loading="lazy">
-          <img src="ecopaw_slide_03.webp" alt="Problem: 670 pet waste complaints" loading="lazy">
-          <img src="ecopaw_slide_04.webp" alt="Rising pet ownership" loading="lazy">
-          <img src="ecopaw_slide_05.webp" alt="Why owners don't pick up after their dogs" loading="lazy">
-          <img src="ecopaw_slide_07.webp" alt="EcoPawScoop compared with Petmaker" loading="lazy">
-          <img src="ecopaw_slide_08.webp" alt="EcoPaw Bin compared with PawPail" loading="lazy">
-          <img src="ecopaw_slide_09.webp" alt="EcoPaw App compared with Poop Scouts" loading="lazy">
-          <img src="ecopaw_slide_10.webp" alt="System storyboard" loading="lazy">
-          <img src="ecopaw_slide_11.webp" alt="Scoop selling points" loading="lazy">
-          <img src="ecopaw_slide_12.webp" alt="Bin selling points" loading="lazy">
-          <img src="ecopaw_slide_14.webp" alt="Market research" loading="lazy">
-          <img src="ecopaw_slide_15.webp" alt="EcoPawScoop parts" loading="lazy">
-          <img src="ecopaw_slide_16.webp" alt="Scoop 3D model" loading="lazy">
-          <img src="ecopaw_slide_17.webp" alt="EcoPaw Bin" loading="lazy">
-          <img src="ecopaw_slide_18.webp" alt="Bin views" loading="lazy">
-          <img src="ecopaw_slide_19.webp" alt="EcoPaw App" loading="lazy">
-          <img src="ecopaw_slide_20.webp" alt="App screens" loading="lazy">
-          <img src="ecopaw_slide_22.webp" alt="The system's advantage" loading="lazy">
-        </div>
+  <!-- ECOPAW -->
+  <article class="show flip" id="p-eco">
+    <div class="show-vis" data-clip>
+      <div class="bento eco">
+        <figure class="b-a" data-lb="eco" tabindex="0"><img src="eco-app-phone.webp" alt="EcoPaw app on a phone" loading="lazy"><figcaption>Rewards app</figcaption></figure>
+        <figure class="b-b" data-lb="eco" tabindex="0"><img src="eco-app-screens.webp" alt="EcoPaw app screens: scan, earn points, redeem" loading="lazy"><figcaption>App UI I designed</figcaption></figure>
+        <figure class="b-c" data-lb="eco" tabindex="0"><img src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"><figcaption>Smart bin</figcaption></figure>
+        <figure class="b-d" data-lb="eco" tabindex="0"><img src="eco-scoop-cad.webp" alt="EcoPaw scoop CAD model and prototype" loading="lazy"><figcaption>Scoop CAD</figcaption></figure>
       </div>
-      <div class="slides-ui"><span class="count">1 / 18</span><span class="ctrl"><button type="button" data-dir="-1" aria-label="Previous slide">←</button><button type="button" data-dir="1" aria-label="Next slide">→</button></span></div>
-      <span class="yr">Technopreneurship, NYP, 2026. Group project.</span>
-      <h3>EcoPaw: smart pet waste collection</h3>
-      <p>A three-part concept: a hands-free scoop, an IoT smart bin and a rewards app. My part was the business model, revenue strategy and competitor analysis, plus the rewards app UI/UX (QR scanning, carbon points, voucher redemption). I also pitched the value proposition.</p>
-    </article>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">NYP · 2026 · Group venture</span>
+      <h3>EcoPaw</h3>
+      <p>A smart pet waste system made up of a scoop, an IoT bin and a rewards app. I did the business model, competitor analysis and the app UI/UX, and pitched it.</p>
+      <div class="stack"><span>Business model</span><span>UI/UX</span><span>Pitching</span></div>
+      <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
+    </div>
+  </article>
 
-    <article class="mp mp-pill" id="p-pill" data-reveal>
-      <div class="slides" data-slides>
-        <div class="slides-track">
-          <img src="pill_hardware_internal.webp" alt="The assembled dispenser with labelled components" loading="lazy">
-          <img src="pill_dispenser_mechanism.webp" alt="Dispenser hardware layout and locking mechanism" loading="lazy">
-          <img src="pill_servo_code.webp" alt="The Python dashboard showing dispenser status, pill count and activity log" loading="lazy">
-          <img src="pill_hardware_front.webp" alt="Code: SenseHat passcode verification and LED feedback" loading="lazy">
-          <img src="pill_sensehat_code.webp" alt="Code: servo motor configuration and panel lock" loading="lazy">
-        </div>
+  <!-- PILL -->
+  <article class="show" id="p-pill">
+    <div class="show-vis" data-clip>
+      <div class="bento pd">
+        <figure class="b-a" data-lb="pill" tabindex="0"><img src="pill_hardware_internal.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"><figcaption>Prototype</figcaption></figure>
+        <figure class="b-b" data-lb="pill" tabindex="0"><img src="pill_servo_code.webp" alt="Python dashboard showing dispenser status and pill count" loading="lazy"><figcaption>My Python dashboard</figcaption></figure>
+        <figure class="b-c" data-lb="pill" tabindex="0"><img src="pill_dispenser_mechanism.webp" alt="Dispenser hardware layout and locking mechanism" loading="lazy"><figcaption>Locking mechanism</figcaption></figure>
+        <figure class="b-d" data-lb="pill" tabindex="0"><img src="pill_hardware_front.webp" alt="Code for SenseHat passcode verification" loading="lazy"><figcaption>Passcode code</figcaption></figure>
       </div>
-      <div class="slides-ui"><span class="count">1 / 5</span><span class="ctrl"><button type="button" data-dir="-1" aria-label="Previous slide">←</button><button type="button" data-dir="1" aria-label="Next slide">→</button></span></div>
-      <span class="yr">IoT project, NYP, 2025</span>
+    </div>
+    <div class="show-txt" data-reveal>
+      <span class="yr">NYP · 2025 · IoT</span>
       <h3>Smart Pill Dispenser</h3>
-      <p>A Raspberry Pi dispenser with a passcode lock, a pill counter and tamper alerts. I built the Python dashboard linked to cloud storage, and traced and fixed sync faults between the hardware and the cloud.</p>
-    </article>
+      <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-linked Python dashboard and fixed the hardware-to-cloud sync faults.</p>
+      <div class="stack"><span>Raspberry Pi</span><span>Python</span><span>Tkinter</span><span>Adafruit IO</span></div>
+    </div>
+  </article>
 
-    <article class="mp mp-acc" data-reveal>
-      <div class="tree" aria-label="Diagram: many files merged into an account, group and user hierarchy">
-        <span class="src">160+ files</span><span class="n">Account</span>
-        <span></span><span class="n l2">Group</span>
-        <span></span><span class="n l3">User / Device</span>
-        <span></span><span class="n l3">User / Device</span>
-        <span></span><span class="n l2">Group</span>
-        <span></span><span class="n l3">User / Device</span>
-      </div>
-      <span class="yr">Internship, 2026</span>
+  <!-- ACCOUNT -->
+  <div class="mini" id="p-acc" data-reveal>
+    <div class="tree" aria-label="Diagram: many files merged into one account, group and user hierarchy">
+      <span class="src">160+ files</span><span class="n">Account</span>
+      <span></span><span class="n l2">Group</span>
+      <span></span><span class="n l3">User / Device</span>
+      <span></span><span class="n l3">User / Device</span>
+      <span></span><span class="n l2">Group</span>
+      <span></span><span class="n l3">User / Device</span>
+    </div>
+    <div class="mini-txt">
+      <span class="yr" style="font-size:.9rem;color:var(--mute)">Internship · 2026</span>
       <h3>Account Hierarchy Builder</h3>
-      <p>A Python script that merges more than 160 separate per-account Excel exports into one Account → Group → User/Device hierarchy, delivered as a single Excel file.</p>
-    </article>
-
-    <article class="mp mp-red" data-reveal>
-      <div class="red-strip" aria-label="Diagram: a row of red packet designs with one shortlisted"><i></i><i class="pick"></i><i></i><i class="pick"></i><i></i></div>
-      <span class="yr">Personal project, 2026</span>
-      <h3>A&amp;A Boutique catalogue</h3>
-      <p>A static catalogue website for a red packet business, built with plain HTML, CSS and JavaScript and hosted on Render. Customers shortlist designs, and the site writes a ready-to-send WhatsApp or email enquiry for them.</p>
-    </article>
+      <p>A Python script that turns 160+ separate Excel exports into one clean account hierarchy.</p>
+    </div>
   </div>
 </section>
 
+<!-- BUSINESS -->
 <section class="sec biz" id="business">
-  <h2 class="sec-title"><small>Entrepreneurship</small><span class="line-mask"><span>A watch business,</span></span><span class="line-mask"><span>from S$300.</span></span></h2>
-  <div class="biz-grid">
+  <div class="biz-wrap">
+    <div class="biz-big" data-reveal>S$300<br><span>→</span> 5 fig.</div>
     <div class="biz-photos">
-      <figure data-img-reveal><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
-      <figure data-img-reveal><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
-      <figure data-img-reveal><img src="watch2.webp" alt="Dive watch" loading="lazy"></figure>
+      <figure data-lb="watch"><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
+      <figure data-lb="watch"><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
+      <figure data-lb="watch"><img src="watch2.webp" alt="Dive watch" loading="lazy"></figure>
     </div>
-    <div class="biz-text">
-      <div class="biz-big" data-reveal>S$300 <span>→</span><br>5 figures</div>
-      <p class="cap" data-reveal>Annual revenue within the first year, self-funded.</p>
-      <ol class="steps">
-        <li data-reveal><h4>Started with S$300</h4><p>Founded in 2024 with my own money.</p></li>
-        <li data-reveal><h4>Learned to buy right</h4><p>I source pre-owned watches, then authenticate and grade each one myself before listing it.</p></li>
-        <li data-reveal><h4>Priced from the market</h4><p>Prices come from market trends and competitor research. I negotiate purchases and sales directly with buyers and sellers.</p></li>
-        <li data-reveal><h4>Built repeat customers</h4><p>I manage the inventory and cash flow myself, and look after a base of repeat customers.</p></li>
-      </ol>
-      <a href="https://carousell.app.link/qBIrn3XiW3b" class="btn magnetic" target="_blank" rel="noopener">See the shop on Carousell ↗</a>
+  </div>
+  <div class="biz-row">
+    <div data-reveal><b>2024</b><span>Founded with S$300 of my own money</span></div>
+    <div data-reveal><b>Source &amp; authenticate</b><span>I grade every pre-owned watch myself</span></div>
+    <div data-reveal><b>Price &amp; negotiate</b><span>From market research, deal by deal</span></div>
+    <div data-reveal><b>Year one</b><span>Five-figure annual revenue, with repeat buyers</span></div>
+  </div>
+  <div class="biz-cta">
+    <p>Luxury watch resale. Self-funded and still running.</p>
+    <a href="https://carousell.app.link/qBIrn3XiW3b" class="btn magnetic" target="_blank" rel="noopener">See the shop on Carousell ↗</a>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="sec" id="profile">
+  <div class="prof">
+    <p class="prof-say" data-reveal>Diploma in Robotics &amp; Mechatronics at NYP, graduating 2027. I find the work people do by hand and <mark>build something that does it for them.</mark></p>
+    <div class="prof-side">
+      <div data-reveal><h3>Grades</h3><div class="chips"><span><b>D</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing</span></div></div>
+      <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span><span>4 technical manuals in EN, 中文, தமிழ்</span></div></div>
+      <div data-reveal><h3>Skills</h3><div class="chips soft"><span>Python</span><span>HTML/CSS/JS</span><span>Flask</span><span>C++</span><span>Power Automate</span><span>Excel</span><span>Apps Script</span><span>PLC</span><span>Microcontrollers</span><span>IoT</span><span>Inventor CAD</span><span>Pricing</span><span>Negotiation</span><span>Quotations</span></div></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="skills">
-  <h2 class="sec-title"><small>Skills</small><span class="line-mask"><span>What I work with.</span></span></h2>
-  <div class="skills" data-reveal>
-    <div><h3>Software</h3><ul><li>Python</li><li>HTML, CSS, JavaScript</li><li>Flask</li><li>C++</li><li>Tkinter</li><li>Git, GitHub, Render</li></ul></div>
-    <div><h3>Data and automation</h3><ul><li>PDF data extraction</li><li>Data reconciliation</li><li>Excel automation and pivots</li><li>Power Automate</li><li>Google Apps Script</li><li>Statistical analysis</li></ul></div>
-    <div><h3>Engineering</h3><ul><li>PLC programming</li><li>Microcontrollers</li><li>IoT, Raspberry Pi</li><li>Autodesk Inventor CAD</li><li>Motion control</li></ul></div>
-    <div><h3>Business</h3><ul><li>Pricing and market research</li><li>Negotiation</li><li>Quotations and POs</li><li>Inventory and cash flow</li><li>Technical writing</li><li>Process improvement</li></ul></div>
-  </div>
-</section>
-
+<!-- CONTACT -->
 <section class="sec contact" id="contact">
   <div>
-    <h2 class="sec-title"><small>Contact</small><span class="line-mask"><span>Let's talk.</span></span></h2>
+    <p class="k">Contact</p>
     <a class="mail" href="mailto:qx703@proton.me">qx703@proton.me</a>
     <dl class="contact-links">
       <div><dt>Phone</dt><dd><a href="tel:+6592308839">+65 9230 8839</a></dd></div>
@@ -695,6 +642,19 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
 </main>
 
+<!-- LIGHTBOX -->
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top"><span class="lb-ct">1 / 1</span><button type="button" class="lb-close">Close</button></div>
+  <div class="lb-stage"><img alt=""></div>
+  <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous image">←</button><span class="lb-cap"></span><button type="button" class="lb-next" aria-label="Next image">→</button></div>
+</div>
+
+<script>
+/* EcoPaw deck slides for the lightbox */
+window.DECKS={eco:[
+ ['ecopaw_slide_01','EcoPaw title slide'],['ecopaw_slide_03','The problem: 670 pet waste complaints'],['ecopaw_slide_04','Rising pet ownership'],['ecopaw_slide_05','Why owners don\'t pick up'],['ecopaw_slide_07','EcoPawScoop vs Petmaker'],['ecopaw_slide_08','EcoPaw Bin vs PawPail'],['ecopaw_slide_09','EcoPaw App vs Poop Scouts'],['ecopaw_slide_10','System storyboard'],['ecopaw_slide_11','Scoop selling points'],['ecopaw_slide_12','Bin selling points'],['ecopaw_slide_14','Market research'],['ecopaw_slide_15','EcoPawScoop parts'],['ecopaw_slide_16','Scoop 3D model'],['ecopaw_slide_17','EcoPaw Bin'],['ecopaw_slide_18','Bin views'],['ecopaw_slide_19','EcoPaw App'],['ecopaw_slide_20','App screens'],['ecopaw_slide_22','The system\'s advantage']
+].map(([f,a])=>({src:''+f+'.webp',alt:a}))};
+</script>
 <script src="gsap.min.js"></script>
 <script src="ScrollTrigger.min.js"></script>
 <script src="lenis.min.js"></script>
@@ -704,6 +664,7 @@ const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const hasGsap=!!(window.gsap&&window.ScrollTrigger);
+const mobile=()=>matchMedia('(max-width:880px)').matches;
 
 /* smooth scroll */
 let lenis=null;
@@ -714,7 +675,7 @@ if(window.Lenis&&!reduce){
 }
 function goTo(el){
   if(!el)return;
-  if(lenis)lenis.scrollTo(el,{offset:el===document.body?0:-40,duration:1.3});
+  if(lenis)lenis.scrollTo(el,{offset:el===document.body?0:-30,duration:1.3});
   else (el===document.body?window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}):el.scrollIntoView({behavior:reduce?'auto':'smooth'}));
 }
 
@@ -722,10 +683,8 @@ function goTo(el){
 const head=document.querySelector('.site-head'),nav=document.getElementById('nav'),mb=document.querySelector('.menu-btn');
 function closeMenu(){nav.classList.remove('open');head.classList.remove('menu-open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';if(lenis)lenis.start();}
 mb.addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);head.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Close':'Menu';if(lenis)o?lenis.stop():lenis.start();});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 let lastY=0;
 addEventListener('scroll',()=>{const y=scrollY;head.classList.toggle('scrolled',y>40);head.classList.toggle('hide',y>lastY&&y>400&&!nav.classList.contains('open'));lastY=y;},{passive:true});
-
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const id=a.getAttribute('href');const el=id==='#top'?document.body:document.querySelector(id);
   if(!el)return;e.preventDefault();closeMenu();goTo(el);history.replaceState(null,'',id==='#top'?location.pathname:id);
@@ -742,10 +701,8 @@ if(fine&&!reduce){
   let x=-100,y=-100,cx=x,cy=y;
   addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;});
   (function loop(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop);})();
-  document.querySelectorAll('a,button,[data-slides]').forEach(el=>{
-    el.addEventListener('pointerenter',()=>cur.classList.add(el.closest('.index')?'is-view':'is-link'));
-    el.addEventListener('pointerleave',()=>cur.classList.remove('is-link','is-view'));
-  });
+  const set=(sel,cls)=>document.querySelectorAll(sel).forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add(cls));el.addEventListener('pointerleave',()=>cur.classList.remove(cls));});
+  set('a,button','is-link');set('[data-lb]','is-view');
 }else cur.remove();
 
 /* magnetic buttons */
@@ -754,30 +711,38 @@ if(fine&&!reduce)document.querySelectorAll('.magnetic').forEach(b=>{
   b.addEventListener('pointerleave',()=>{b.style.transition='transform .6s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s';b.style.transform='';setTimeout(()=>b.style.transition='',600);});
 });
 
-/* project index hover preview */
-const pv=document.querySelector('.preview');
-if(fine&&!reduce){
-  let px=0,py=0,tx=0,ty=0,run=false;const imgs=[...pv.querySelectorAll('img')];
-  const follow=()=>{px+=(tx-px)*.15;py+=(ty-py)*.15;pv.style.transform=`translate(${px}px,${py}px)`;if(run)requestAnimationFrame(follow);};
-  document.querySelectorAll('.index a').forEach(a=>{
-    a.addEventListener('pointerenter',e=>{imgs.forEach(i=>i.classList.toggle('on',i.dataset.k===a.dataset.k));tx=px=e.clientX+40;ty=py=e.clientY-pv.offsetHeight/2;pv.classList.add('on');if(!run){run=true;follow();}});
-    a.addEventListener('pointermove',e=>{tx=Math.min(e.clientX+40,innerWidth-pv.offsetWidth-20);ty=e.clientY-pv.offsetHeight/2;});
-    a.addEventListener('pointerleave',()=>{pv.classList.remove('on');setTimeout(()=>{if(!pv.classList.contains('on'))run=false;},400);});
-  });
-}else pv.remove();
-
-/* slideshows */
-document.querySelectorAll('[data-slides]').forEach(s=>{
-  const track=s.querySelector('.slides-track'),n=track.children.length,ui=s.nextElementSibling,count=ui.querySelector('.count');let i=0;
-  const go=d=>{i=(i+d+n)%n;track.style.transform=`translateX(-${i*100}%)`;count.textContent=`${i+1} / ${n}`;};
-  ui.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
-  s.tabIndex=0;s.setAttribute('role','region');s.setAttribute('aria-label','Slideshow. Use the left and right arrow keys.');
-  s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}});
-  let sx=null;s.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-  s.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?1:-1);sx=null;});
+/* lightbox */
+const lb=document.querySelector('.lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.lb-cap'),lbCt=lb.querySelector('.lb-ct');
+let lbList=[],lbI=0,lastFocus=null;
+function lbShow(){const it=lbList[lbI];lbImg.src=it.src;lbImg.alt=it.alt;lbCap.textContent=it.alt;lbCt.textContent=`${lbI+1} / ${lbList.length}`;}
+function lbOpen(list,i){lbList=list;lbI=i;lastFocus=document.activeElement;lbShow();lb.classList.add('open');if(lenis)lenis.stop();lb.querySelector('.lb-close').focus();}
+function lbClose(){lb.classList.remove('open');if(lenis)lenis.start();if(lastFocus)lastFocus.focus();}
+const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow();};
+lb.querySelector('.lb-close').addEventListener('click',lbClose);
+lb.querySelector('.lb-prev').addEventListener('click',()=>lbGo(-1));
+lb.querySelector('.lb-next').addEventListener('click',()=>lbGo(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))lbClose();});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(lb.classList.contains('open'))lbClose();else closeMenu();}
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1);
 });
+let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)lbGo(d<0?1:-1);sx=null;});
+const groups={};
+document.querySelectorAll('[data-lb]').forEach(f=>{const g=f.dataset.lb;(groups[g]=groups[g]||[]).push(f);});
+Object.values(groups).forEach(figs=>{
+  const list=figs.map(f=>{const im=f.querySelector('img');return{src:im.currentSrc||im.src,alt:im.alt};});
+  figs.forEach((f,i)=>{
+    f.addEventListener('click',()=>lbOpen(list.map((it,k)=>({src:figs[k].querySelector('img').src,alt:it.alt})),i));
+    if(!f.hasAttribute('tabindex'))f.tabIndex=0;
+    f.setAttribute('role','button');f.setAttribute('aria-label','Enlarge: '+list[i].alt);
+    f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});
+  });
+});
+document.querySelectorAll('[data-deck]').forEach(b=>b.addEventListener('click',()=>lbOpen(window.DECKS[b.dataset.deck],0)));
 
-/* SO extraction demo */
+/* SO demo */
 const demo=document.getElementById('diag-so');
 const fields=[...demo.querySelectorAll('[data-f]')],cells=[...demo.querySelectorAll('tr.new td')];
 const finals=cells.map(c=>c.textContent);
@@ -798,30 +763,52 @@ if(!reduce&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runDemo();io.disconnect();}}),{threshold:.4});io.observe(demo);
 }
 
-/* split about statement into words */
-const st=document.querySelector('[data-words]');
-(function split(node){[...node.childNodes].forEach(c=>{
-  if(c.nodeType===3){const frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))frag.appendChild(document.createTextNode(t));else{const s=document.createElement('span');s.className='w';s.textContent=t;frag.appendChild(s);}});c.replaceWith(frag);}
-  else if(c.nodeType===1)split(c);
-});})(st);
+/* hero reel */
+const reel=document.querySelector('.reel'),rImgs=[...reel.querySelectorAll('.reel-frame img')],rBars=[...reel.querySelectorAll('.reel-bars b')],rLbl=reel.querySelector(".rl"),rCt=reel.querySelector('.ct');
+let rI=0,rPaused=false,rTween=null;
+const DUR=3.2;
+function reelTo(n){
+  const prev=rImgs[rI];rI=(n+rImgs.length)%rImgs.length;const next=rImgs[rI];
+  rLbl.textContent=next.dataset.cap;rCt.textContent=`${rI+1} / ${rImgs.length}`;
+  rBars.forEach((b,k)=>{if(hasGsap)gsap.set(b,{scaleX:k<rI?1:0});else b.style.transform=`scaleX(${k<rI?1:0})`;});
+  if(hasGsap&&!reduce){
+    next.classList.add('on');next.style.zIndex=2;prev.style.zIndex=1;
+    gsap.fromTo(next,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.1,ease:'expo.inOut',onComplete:()=>{if(prev!==next)prev.classList.remove('on');}});
+    gsap.fromTo(next,{scale:1.18},{scale:1,duration:1.6,ease:'expo.out'});
+  }else{rImgs.forEach(i=>i.classList.toggle('on',i===next));}
+}
+function reelRun(){
+  if(!hasGsap||reduce)return;
+  rTween&&rTween.kill();
+  rTween=gsap.fromTo(rBars[rI],{scaleX:0},{scaleX:1,duration:DUR,ease:'none',paused:rPaused,onComplete:()=>{reelTo(rI+1);reelRun();}});
+}
+reel.addEventListener('pointerenter',()=>{rPaused=true;rTween&&rTween.pause();});
+reel.addEventListener('pointerleave',()=>{rPaused=false;rTween&&rTween.resume();});
+reel.querySelector('.reel-frame').addEventListener('click',()=>{reelTo(rI+1);reelRun();});
+document.addEventListener('visibilitychange',()=>{if(!rTween)return;document.hidden?rTween.pause():(!rPaused&&rTween.resume());});
+rLbl.textContent=rImgs[0].dataset.cap;
 
 /* GSAP choreography */
 if(!hasGsap||reduce){root.classList.add('no-intro');return;}
 root.classList.add('anim');
 gsap.registerPlugin(ScrollTrigger);
 
-const words=gsap.utils.toArray('.hl-word .ink'),bars=gsap.utils.toArray('.hlbar'),notes=gsap.utils.toArray('.hl-note');
-gsap.set(words,{yPercent:110});gsap.set(bars,{scaleX:0});gsap.set(notes,{opacity:0,y:12});
-gsap.set('[data-hero-fade]',{opacity:0,y:24});gsap.set('.site-head',{opacity:0});
-const wordBoxes=document.querySelectorAll('.hl-word');wordBoxes.forEach(w=>w.style.overflow='hidden');
+const words=gsap.utils.toArray('.hl-word .ink'),bars=gsap.utils.toArray('.hlbar');
+const wordBoxes=document.querySelectorAll('.hl-word');
+gsap.set(words,{yPercent:110});gsap.set(bars,{scaleX:0});
+gsap.set('[data-hero-fade]',{opacity:0,y:30});gsap.set('.site-head',{opacity:0});
+gsap.set('.reel-frame',{clipPath:'inset(0 0 100% 0)'});
+wordBoxes.forEach(w=>w.style.overflow='hidden');
 
 const heroTl=gsap.timeline({paused:true});
 heroTl.to(words,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.12})
   .add(()=>wordBoxes.forEach(w=>w.style.overflow=''))
-  .to(bars,{scaleX:1,duration:.8,ease:'expo.inOut',stagger:.14},'-=.75')
-  .to(notes,{opacity:1,y:0,duration:.6,stagger:.1},'-=.6')
-  .to('[data-hero-fade]',{opacity:1,y:0,duration:.8,stagger:.1,ease:'expo.out'},'-=.5')
-  .to('.site-head',{opacity:1,duration:.6},'-=.8');
+  .to('[data-hero-fade]',{opacity:1,y:0,duration:.9,stagger:.1,ease:'expo.out'},'-=.9')
+  .to('.reel-frame',{clipPath:'inset(0 0 0% 0)',duration:1.3,ease:'expo.inOut'},'-=1')
+  .fromTo('.reel-frame img.on',{scale:1.25},{scale:1,duration:1.8,ease:'expo.out'},'<')
+  .to(bars,{scaleX:1,duration:.8,ease:'expo.inOut',stagger:.14},'-=1.4')
+  .to('.site-head',{opacity:1,duration:.6},'-=1')
+  .add(reelRun);
 
 if(!root.classList.contains('no-intro')){
   const lt=gsap.timeline({onComplete:()=>{try{sessionStorage.setItem('seenIntro','1')}catch(e){}const l=document.querySelector('.loader');if(l)l.remove();}});
@@ -831,27 +818,42 @@ if(!root.classList.contains('no-intro')){
     .add(()=>heroTl.play(),'-=.45');
 }else heroTl.play();
 
+/* hero scroll parallax */
+gsap.to('.reel-frame img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.utils.toArray('.hl').forEach((l,k)=>gsap.to(l,{xPercent:k%2?5:-3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}));
 
-gsap.utils.toArray('.sec-title').forEach(t=>{
-  gsap.from(t.querySelectorAll('.line-mask>span'),{yPercent:110,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:t,start:'top 85%'}});
-  const sm=t.querySelector('small');if(sm)gsap.from(sm,{opacity:0,y:10,duration:.6,scrollTrigger:{trigger:t,start:'top 85%'}});
-});
+/* marquee: speed and skew follow scroll velocity */
+const track=document.querySelector('.strip-track');
+let skewTo=gsap.quickTo(track,'skewX',{duration:.5,ease:'power3'});
+ScrollTrigger.create({trigger:'.strip',start:'top bottom',end:'bottom top',onUpdate:s=>{const v=gsap.utils.clamp(-6,6,s.getVelocity()/-250);skewTo(v);}});
 
-gsap.to('.about-statement .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'.about-statement',start:'top 80%',end:'bottom 50%',scrub:true}});
+/* titles */
+gsap.utils.toArray('.sec-title').forEach(t=>gsap.from(t.querySelectorAll('.line-mask>span'),{yPercent:110,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:t,start:'top 85%'}}));
 
+/* reveals */
 ScrollTrigger.batch('[data-reveal]',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,ease:'expo.out',stagger:.1,overwrite:true})});
+gsap.utils.toArray('[data-clip]').forEach(el=>{
+  gsap.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 85%'}});
+  const imgs=el.querySelectorAll('img');if(imgs.length)gsap.from(imgs,{scale:1.2,duration:1.6,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 85%'}});
+});
+gsap.from('.bars i',{scaleY:0,duration:1,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:'.bars',start:'top 85%'}});
+gsap.from('.scr',{y:50,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.screens',start:'top 80%'}});
 
-gsap.utils.toArray('[data-img-reveal]').forEach(el=>{
-  const img=el.querySelector('img');
-  gsap.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 88%'}});
-  if(img)gsap.from(img,{scale:1.25,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+/* airbitat horizontal pin (desktop) */
+const mm=gsap.matchMedia();
+mm.add('(min-width:881px)',()=>{
+  const at=document.querySelector('.air-track');
+  const dist=()=>at.scrollWidth-innerWidth;
+  const tw=gsap.to(at,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.air-pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+  gsap.utils.toArray('.air-ph img').forEach(img=>gsap.fromTo(img,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:img.parentElement,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
+  gsap.from('.air-did a',{x:60,opacity:0,stagger:.08,ease:'expo.out',duration:1,scrollTrigger:{trigger:'.air-did',containerAnimation:tw,start:'left 80%'}});
+  if(fine){const ap=document.querySelector('.air-pin');ap.addEventListener('pointerenter',e=>{if(!e.target.closest('[data-lb],a'))cur.classList.add('is-drag');});ap.addEventListener('pointerleave',()=>cur.classList.remove('is-drag'));
+    ap.addEventListener('pointerover',e=>{cur.classList.toggle('is-drag',!e.target.closest('[data-lb],a'));});}
 });
 
-gsap.fromTo('.tl-progress',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.tl',start:'top 70%',end:'bottom 60%',scrub:true}});
-gsap.from('.bars i',{scaleY:0,duration:1,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:'.bars',start:'top 85%'}});
-gsap.from('.scr',{y:60,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.screens',start:'top 80%'}});
-gsap.from('.biz-big',{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.biz',start:'top bottom',end:'center center',scrub:true}});
+/* business photos float */
+gsap.utils.toArray('.biz-photos figure').forEach((f,k)=>gsap.fromTo(f,{y:80*(k+1)},{y:0,ease:'none',scrollTrigger:{trigger:'.biz',start:'top bottom',end:'center center',scrub:true}}));
+gsap.from('.biz-big',{xPercent:-10,ease:'none',scrollTrigger:{trigger:'.biz',start:'top bottom',end:'center center',scrub:true}});
 
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
