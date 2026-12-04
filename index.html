@@ -590,6 +590,21 @@ p,li,.cap,.sec-note{text-wrap:pretty}
 
 .hero-hi{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 90;font-size:clamp(1.9rem,2.8vw,2.6rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:.6rem;color:var(--ink)}
 .hero-hi span{color:var(--cobalt)}
+
+/* ===== intro loader ===== */
+.loader{display:block;align-items:initial;padding:0;clip-path:inset(0 0 0 0)}
+.ld-grid{position:absolute;inset:0;opacity:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 55%,#000 20%,transparent 75%)}
+.ld-top,.ld-bottom{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font-size:.9375rem;color:#9BA3AD;font-family:var(--bd)}
+.ld-top{top:1.6rem}.ld-bottom{bottom:2.4rem}
+.ld-count{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.ld-mid{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%)}
+.ld-name{font-family:var(--dp);font-weight:700;font-variation-settings:'wdth' 85;font-size:clamp(4rem,16vw,15rem);letter-spacing:-.05em;line-height:.9;color:#fff;overflow:hidden;padding-bottom:.06em;display:flex}
+.ld-name span{display:inline-block}
+.ld-roles{position:relative;height:clamp(2.2rem,3.8vw,3.4rem);overflow:hidden;clip-path:inset(0);margin-top:.8rem;font-family:var(--dp);font-weight:650;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.03em;color:#fff}
+.ld-role{position:absolute;left:0;top:0;z-index:1;padding:0 .1em;visibility:hidden}
+.ld-mark{position:absolute;left:0;bottom:.06em;width:8.5em;max-width:60%;height:.32em;background:var(--marker);transform:scaleX(0);transform-origin:left;opacity:.9}
+.ld-line{position:absolute;left:var(--pad);right:var(--pad);bottom:1.4rem;height:1px;background:rgba(255,255,255,.15)}
+.ld-line i{position:absolute;inset:0;background:var(--marker);transform:scaleX(0);transform-origin:left}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -598,7 +613,16 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 </head>
 <body>
 
-<div class="loader" aria-hidden="true"><div class="loader-name"><span>Qin</span> <span>Xuan</span><div class="loader-bar"></div></div></div>
+<div class="loader" aria-hidden="true">
+  <div class="ld-grid"></div>
+  <div class="ld-top"><span>Portfolio · 2026</span><span class="ld-count">000</span></div>
+  <div class="ld-mid">
+    <div class="ld-name"><span>Q</span><span>i</span><span>n</span><span>x</span><span>u</span><span>a</span><span>n</span></div>
+    <div class="ld-roles"><span class="ld-role">Engineer.</span><span class="ld-role">Builder.</span><span class="ld-role">Founder.</span><i class="ld-mark"></i></div>
+  </div>
+  <div class="ld-bottom"><span>Singapore</span><span>Robotics · Software · Business</span></div>
+  <div class="ld-line"><i></i></div>
+</div>
 <div class="cursor" aria-hidden="true"></div>
 
 <header class="site-head">
@@ -1224,11 +1248,26 @@ heroTl.to(words,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.12})
   .add(reelRun);
 
 if(!root.classList.contains('no-intro')){
-  const lt=gsap.timeline({onComplete:()=>{try{sessionStorage.setItem('seenIntro','1')}catch(e){}const l=document.querySelector('.loader');if(l)l.remove();}});
-  lt.from('.loader-name span',{yPercent:110,duration:.8,ease:'expo.out',stagger:.08})
-    .to('.loader-bar',{scaleX:1,duration:.7,ease:'expo.inOut'},'-=.3')
-    .to('.loader',{yPercent:-100,duration:.9,ease:'expo.inOut'},'+=.15')
-    .add(()=>heroTl.play(),'-=.45');
+  const L=document.querySelector('.loader'),cnt=L.querySelector('.ld-count'),roles=[...L.querySelectorAll('.ld-role')];
+  const counter={v:0};
+  const lt=gsap.timeline({onComplete:()=>{try{sessionStorage.setItem('seenIntro','1')}catch(e){}L.remove();}});
+  lt.to('.ld-grid',{opacity:1,duration:.8,ease:'power2.out'})
+    .from('.ld-top span,.ld-bottom span',{y:14,opacity:0,duration:.6,stagger:.06,ease:'expo.out'},'<.1')
+    .from('.ld-name span',{yPercent:120,rotate:6,duration:.9,stagger:.05,ease:'expo.out'},'<.1')
+    .to(counter,{v:100,duration:2.1,ease:'power2.inOut',onUpdate:()=>cnt.textContent=String(Math.round(counter.v)).padStart(3,'0')},'<')
+    .to('.ld-line i',{scaleX:1,duration:2.1,ease:'power2.inOut'},'<');
+  gsap.set(roles,{y:0,yPercent:110,visibility:'visible'});
+  const rt=gsap.timeline();
+  roles.forEach((r,i)=>{
+    rt.fromTo(r,{yPercent:110},{yPercent:0,duration:.4,ease:'expo.out'})
+      .fromTo('.ld-mark',{scaleX:0},{scaleX:1,duration:.3,ease:'expo.out'},'<.05');
+    if(i<roles.length-1) rt.to(r,{yPercent:-110,duration:.3,ease:'expo.in'},'+=.25').to('.ld-mark',{scaleX:0,transformOrigin:'right',duration:.25,ease:'expo.in'},'<').set('.ld-mark',{transformOrigin:'left'});
+  });
+  lt.add(rt,.5);
+  lt.to('.ld-name span',{yPercent:-120,duration:.6,stagger:.03,ease:'expo.in'},'+=.15')
+    .to('.ld-roles,.ld-top,.ld-bottom,.ld-line',{opacity:0,duration:.3},'<')
+    .to(L,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut'},'-=.15')
+    .add(()=>heroTl.play(),'-=.5');
 }else heroTl.play();
 
 /* hero scroll parallax */
