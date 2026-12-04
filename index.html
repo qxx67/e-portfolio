@@ -605,6 +605,31 @@ p,li,.cap,.sec-note{text-wrap:pretty}
 .ld-mark{position:absolute;left:0;bottom:.06em;width:8.5em;max-width:60%;height:.32em;background:var(--marker);transform:scaleX(0);transform-origin:left;opacity:.9}
 .ld-line{position:absolute;left:var(--pad);right:var(--pad);bottom:1.4rem;height:1px;background:rgba(255,255,255,.15)}
 .ld-line i{position:absolute;inset:0;background:var(--marker);transform:scaleX(0);transform-origin:left}
+
+/* profile: education, grades, achievements, skills */
+.prof2{display:flex;flex-direction:column;gap:clamp(2.5rem,5vw,4rem)}
+.prof2 .prof-main{max-width:none}
+.prof2 .prof-say{max-width:30ch}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3.5rem) clamp(2rem,5vw,5rem);border-top:1px solid var(--ink);padding-top:clamp(1.75rem,3vw,2.5rem)}
+.pblock h3{font-size:.875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:1rem;font-family:var(--bd)}
+.pb-title{font-family:var(--dp);font-size:clamp(1.35rem,2vw,1.75rem);font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.pb-sub{font-size:1.0625rem;color:var(--mute);margin-top:.35rem}
+.pb-note{font-size:1.0625rem;line-height:1.6;margin-top:1rem;color:#2b3038;max-width:46ch}
+.pb-note b{font-weight:600;color:var(--ink)}
+.glist,.alist{list-style:none}
+.glist li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);font-size:1.0625rem}
+.glist li:first-child{padding-top:0}
+.glist b{font-weight:700;font-size:.9375rem;min-width:2.6rem;text-align:center;background:var(--marker);border-radius:99px;padding:.15rem .6rem}
+.alist li{padding:.7rem 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.15rem}
+.alist li:first-child{padding-top:0}
+.alist b{font-weight:600;font-size:1.0625rem}
+.alist span{font-size:.9375rem;color:var(--mute)}
+.slist div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.slist div:first-child{padding-top:0}
+.slist dt{font-weight:600;font-size:1rem}
+.slist dd{font-size:1rem;line-height:1.55;color:#2b3038}
+@media(max-width:880px){.pgrid{grid-template-columns:1fr}.slist div{grid-template-columns:1fr;gap:.2rem}}
+.nw{white-space:nowrap}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -662,13 +687,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="reel" data-hero-fade>
     <div class="reel-frame">
       <div class="reel-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler at an outdoor site">
-      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Two Urban Coolers at an indoor venue">
-      <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="Urban Cooler in a garden area">
-      <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="Urban Cooler with a custom printed wrap">
-      <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="Urban Cooler in a covered walkway">
+      <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, outdoors">
+      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Two units at an indoor venue">
+      <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="In a garden area">
+      <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="With a custom printed wrap">
+      <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="In a covered walkway">
     </div>
-    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler at an outdoor site</span><span class="ct">1 / 5</span></div>
+    <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, outdoors</span><span class="ct">1 / 5</span></div>
   </div>
 </section>
 
@@ -1038,12 +1063,44 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
 <!-- PROFILE -->
 <section class="sec" id="profile">
-  <div class="prof">
+  <div class="prof2">
     <div class="prof-main"><p class="prof-k">About</p><p class="prof-say" data-reveal>Robotics &amp; Mechatronics at Nanyang Polytechnic, class of 2027. From sales orders to customer support to my own watch business, I find the slow, manual steps and <mark>replace them with tools that work.</mark></p></div>
-    <div class="prof-side">
-      <div data-reveal><h3>Selected grades</h3><div class="chips"><span><b>A+</b>Probability &amp; Statistics</span><span><b>A</b>AI Applications</span><span><b>A</b>Calculus</span><span><b>A</b>Automatic Control</span><span><b>A</b>Motion Control &amp; Drives</span><span><b>A</b>Device Interfacing &amp; Programming</span></div></div>
-      <div data-reveal><h3>Achievements</h3><div class="chips"><span>Top 3, Singapore Physics League 2026</span><span>Senior Peer Support Leader, NYP</span><span>NUS Hydrogen Innovations Challenge 2026</span><span>Huawei Tech4City 2026</span></div></div>
-      <div data-reveal><h3>Skills</h3><div class="chips soft"><span>Python</span><span>HTML/CSS/JS</span><span>Flask</span><span>C++</span><span>Power Automate</span><span>Apps Script</span><span>Excel</span><span>PLC</span><span>Microcontrollers</span><span>IoT</span><span>Inventor CAD</span><span>Technical writing</span><span>Pricing</span><span>Negotiation</span></div></div>
+    <div class="pgrid">
+      <div class="pblock" data-reveal>
+        <h3>Education</h3>
+        <p class="pb-title">Diploma in Robotics &amp; Mechatronics</p>
+        <p class="pb-sub">Nanyang Polytechnic<span class="meta-sep" aria-hidden="true"></span><span class="vh">, </span><span class="nw">2024 – 2027 (expected)</span></p>
+        <p class="pb-note"><b>Relevant coursework:</b> Automation Systems Design, Technopreneurship, Microcontroller Applications, Quality Assurance</p>
+      </div>
+      <div class="pblock" data-reveal>
+        <h3>Selected grades</h3>
+        <ul class="glist">
+          <li><span>Probability &amp; Statistics</span><b>A+</b></li>
+          <li><span>AI Applications</span><b>A</b></li>
+          <li><span>Calculus</span><b>A</b></li>
+          <li><span>Automatic Control</span><b>A</b></li>
+          <li><span>Motion Control &amp; Drives</span><b>A</b></li>
+          <li><span>Device Interfacing &amp; Programming</span><b>A</b></li>
+        </ul>
+      </div>
+      <div class="pblock" data-reveal>
+        <h3>Achievements &amp; leadership</h3>
+        <ul class="alist">
+          <li><b>Top 3, Singapore Physics League</b><span>Casual Category, 2026</span></li>
+          <li><b>Senior Peer Support Leader, NYP</b><span>Peer Support Leadership Training, Levels 1 &amp; 2</span></li>
+          <li><b>NUS Centre for Hydrogen Innovations Challenge</b><span>Participant, 2026</span></li>
+          <li><b>Huawei Tech4City Competition</b><span>Participant, 2026</span></li>
+        </ul>
+      </div>
+      <div class="pblock" data-reveal>
+        <h3>Skills</h3>
+        <dl class="slist">
+          <div><dt>Programming</dt><dd>Python, C++, HTML/CSS/JavaScript, Flask, Tkinter</dd></div>
+          <div><dt>Data &amp; automation</dt><dd>PDF data extraction, reconciliation, Excel automation, Power Automate, Apps Script, statistical analysis</dd></div>
+          <div><dt>Engineering</dt><dd>PLC, microcontrollers, IoT, CAD (Autodesk Inventor), 3D modelling</dd></div>
+          <div><dt>Business</dt><dd>Pricing, negotiation, market research, quotations, inventory management, technical writing</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
