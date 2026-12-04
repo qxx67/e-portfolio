@@ -630,6 +630,63 @@ p,li,.cap,.sec-note{text-wrap:pretty}
 .slist dd{font-size:1rem;line-height:1.55;color:#2b3038}
 @media(max-width:880px){.pgrid{grid-template-columns:1fr}.slist div{grid-template-columns:1fr;gap:.2rem}}
 .nw{white-space:nowrap}
+
+/* ===== art-direction pass ===== */
+:root{--rad:10px;--rad-sm:6px;--fs-meta:.9375rem;--fs-body:1.0625rem;--fs-lead:1.1875rem}
+/* radii, consistent media frames */
+.reel-frame,.strip figure,.air-ph,.stage,.browser,.jg img,.rail img,.strip6 img,.biz-photos figure,.man-3d,.frame3d,.thumb img,.xl,.mini-sheet,.wf,.letter,.sheet,.cs-shot{border-radius:var(--rad)}
+.browser,.stage,.frame3d,.xl{overflow:hidden}
+.thumb img,.strip6 img,.rail img{border-radius:var(--rad-sm)}
+.letter,.sheet,.mini-sheet,.wf{border-radius:var(--rad-sm)}
+.lb-stage img{border-radius:var(--rad-sm)}
+/* type hierarchy: one scale */
+.show-txt h3,.proj-head h3{font-weight:700;font-size:clamp(2.1rem,3.4vw,3.2rem);letter-spacing:-.035em}
+.mini-txt h3,.rail-head h4,.pb-title,.biz-row b,.air-did a b{font-weight:600}
+.show-txt p,.proj-head p{font-size:var(--fs-lead);line-height:1.6;max-width:36ch}
+.proj-head p{max-width:44ch}
+.show-txt .out,.pts li{font-size:var(--fs-body)}
+.show-txt .yr,.proj-head .yr{font-size:var(--fs-meta)}
+.pts li{display:grid;grid-template-columns:9.5rem 1fr;gap:.75rem;align-items:baseline}
+.pts b{font-weight:600}
+/* larger image area for internship projects */
+.show-vis{grid-column:1/9}
+.show-txt{grid-column:9/13}
+.show.flip .show-vis{grid-column:5/13}
+.show.flip .show-txt{grid-column:1/5}
+/* subtle hovers */
+.browser,.stage,.air-ph,.jg img,.rail img{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.browser:hover,.stage:hover{transform:translateY(-3px);box-shadow:0 46px 90px -50px rgba(17,20,24,.55)}
+.stack span{transition:background .25s,color .25s}
+.stack span:hover{background:var(--ink);color:#fff}
+/* internship week timeline */
+.wk{margin:0 0 clamp(1rem,3vw,2rem);padding:clamp(1.25rem,3vw,2rem);background:#fff;border:1px solid var(--rule);border-radius:var(--rad)}
+.wk-scale,.wk-row{display:grid;grid-template-columns:minmax(10rem,15rem) 1fr 5.5rem;gap:1rem;align-items:center}
+.wk-scale{border-bottom:1px solid var(--rule)!important;padding-top:0!important}
+.wk-scale .wk-name{font-size:.8125rem;font-weight:500;color:var(--mute)}
+.wk-ticks{position:relative;height:1.2rem;font-size:.8125rem;color:var(--mute)}
+.wk-ticks i{position:absolute;left:calc((var(--s) - 1) * 5% + 2.5%);transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.wk-row{padding:.6rem 0;border-bottom:1px solid #EEF0F3;text-decoration:none;color:inherit}
+.wk-row:last-child{border-bottom:0}
+a.wk-row:hover .wk-name{color:var(--cobalt)}
+a.wk-row:hover .wk-track i{background:var(--cobalt)}
+.wk-name{font-weight:600;font-size:1rem;transition:color .25s}
+.wk-when{font-size:.875rem;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.wk-track{position:relative;height:12px;background:repeating-linear-gradient(90deg,#EEF0F3 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);border-radius:99px}
+.wk-track i{position:absolute;top:0;bottom:0;left:calc((var(--s) - 1) * 5%);width:calc((var(--e) - var(--s) + 1) * 5%);background:var(--ink);border-radius:99px;transition:background .25s}
+.wk-track i.open{background:linear-gradient(90deg,var(--ink) 60%,rgba(17,20,24,.15))}
+.wk-miles .wk-track{background:none;height:34px}
+.wk-miles b{position:absolute;top:0;left:calc((var(--s) - 1) * 5% + 2.5%);width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--marker);border:2px solid var(--ink)}
+.wk-miles em{position:absolute;top:16px;left:calc((var(--s) - 1) * 5%);font-style:normal;font-size:.8125rem;color:var(--mute);white-space:nowrap}
+.wk-miles .wk-name{color:var(--mute);font-weight:500}
+@media(max-width:880px){
+  .show-vis,.show.flip .show-vis,.show-txt,.show.flip .show-txt{grid-column:1/-1}
+  .wk-scale{display:none}
+  .wk-row{grid-template-columns:1fr auto;grid-template-areas:"n w" "t t";row-gap:.45rem}
+  .wk-name{grid-area:n;font-size:.9375rem}.wk-when{grid-area:w}.wk-track{grid-area:t}
+  .pts li{grid-template-columns:1fr;gap:.1rem}
+}
+.wk-mtext{display:none}
+@media(max-width:880px){.wk-miles .wk-track{display:none}.wk-mtext{display:block;grid-area:t;font-size:.875rem;color:var(--mute);line-height:1.5}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -643,9 +700,9 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="ld-top"><span>Portfolio · 2026</span><span class="ld-count">000</span></div>
   <div class="ld-mid">
     <div class="ld-name"><span>Q</span><span>i</span><span>n</span><span>x</span><span>u</span><span>a</span><span>n</span></div>
-    <div class="ld-roles"><span class="ld-role">Engineer.</span><span class="ld-role">Builder.</span><span class="ld-role">Founder.</span><i class="ld-mark"></i></div>
+    <div class="ld-roles"><span class="ld-role">Robotics.</span><span class="ld-role">Software.</span><span class="ld-role">Business.</span><i class="ld-mark"></i></div>
   </div>
-  <div class="ld-bottom"><span>Singapore</span><span>Robotics · Software · Business</span></div>
+  <div class="ld-bottom"><span>Singapore</span><span>Engineer · Builder · Founder</span></div>
   <div class="ld-line"><i></i></div>
 </div>
 <div class="cursor" aria-hidden="true"></div>
@@ -677,7 +734,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span></span>
     </h1>
     <div class="hero-foot" data-hero-fade>
-      <div class="hero-intro"><p class="hero-hi">Hi, I'm Qinxuan<span>.</span></p><p>I study Robotics &amp; Mechatronics at NYP, build software as an AI Intern at ST Engineering Innosparks, and run a luxury watch business I started with S$300.</p></div>
+      <div class="hero-intro"><p class="hero-hi">Hi, I'm Qinxuan<span>.</span></p><p>I study robotics at NYP, build software at ST Engineering Innosparks, and run a watch business I started with S$300.</p></div>
       <div class="hero-actions">
         <a href="#work" class="btn btn-solid magnetic">See my work</a>
         <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé</a>
@@ -764,6 +821,16 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span><span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
     <p class="sec-note">Six projects, in the order I built them. Confidential data is replaced with samples or blurred.</p>
+  </div>
+  <div class="wk" data-reveal>
+    <div class="wk-row wk-scale" aria-hidden="true"><span class="wk-name">Internship week</span><span class="wk-ticks"><i style="--s:1">Wk 1</i><i style="--s:5">5</i><i style="--s:9">9</i><i style="--s:13">13</i><i style="--s:17">17</i><i style="--s:20">20</i></span><span class="wk-when"></span></div>
+    <a class="wk-row" href="#p-so"><span class="wk-name">Sales order automation</span><span class="wk-track"><i style="--s:1;--e:4"></i></span><span class="wk-when">Wk 1–4</span></a>
+    <a class="wk-row" href="#p-dash"><span class="wk-name">Sales dashboard</span><span class="wk-track"><i style="--s:2;--e:2"></i></span><span class="wk-when">Wk 2</span></a>
+    <a class="wk-row" href="#p-acc"><span class="wk-name">Account hierarchy</span><span class="wk-track"><i style="--s:2;--e:2"></i></span><span class="wk-when">Wk 2</span></a>
+    <a class="wk-row" href="#p-faq"><span class="wk-name">Support website</span><span class="wk-track"><i style="--s:5;--e:12"></i></span><span class="wk-when">Wk 5–12</span></a>
+    <a class="wk-row" href="#p-man"><span class="wk-name">Guides and 3D model</span><span class="wk-track"><i style="--s:11;--e:12"></i></span><span class="wk-when">Wk 11–12</span></a>
+    <a class="wk-row" href="#p-cs"><span class="wk-name">Customer service and quotation tools</span><span class="wk-track"><i style="--s:13;--e:20" class="open"></i></span><span class="wk-when">Wk 13 on</span></a>
+    <div class="wk-row wk-miles"><span class="wk-name">On site</span><span class="wk-track"><b style="--s:1" title="Factory walkthrough"></b><b style="--s:9" title="Mandai site visit"></b><em style="--s:1">Factory walkthrough</em><em style="--s:9">Mandai site visit</em></span><span class="wk-when"></span><span class="wk-mtext">Wk 1: factory walkthrough<br>Wk 9: Mandai site visit</span></div>
   </div>
   <!-- SO -->
   <article class="show" id="p-so">
@@ -876,8 +943,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Week 2</span>
       <h3>Account Hierarchy Builder</h3>
-      <p>The team had over 160 Excel exports, one per customer account, so seeing what sat under each account meant opening them one by one.</p>
-      <div class="out"><b>What I built</b>A Python script that reads every export in a folder, links each user and device to its group and account, and writes the full hierarchy to a single workbook.</div>
+      <p>The team had over 160 Excel exports, one per customer account. Seeing what sat under each account meant opening them one by one.</p>
+      <div class="out"><b>Outcome</b>A Python script that links every user and device to its group and account, so the whole hierarchy sits in one workbook instead of 160+ files.</div>
       <div class="stack"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
     </div>
   </article>
@@ -914,7 +981,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 5–12</span>
       <h3>Airbitat Support Form</h3>
-      <p>Customers troubleshot from an Excel sheet that was hard to follow, and the service team couldn't see what they had already tried. I designed and built a website that guides customers through the checks and sends anything unresolved to the team, with photos and a record of every step.</p>
+      <p>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried. I designed and built a website that guides them through the checks and sends anything unresolved to the team, with photos and a record of each step.</p>
       <div class="out"><b>Outcome</b>Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
       <div class="stack"><span>HTML/CSS/JS</span><span>Render</span><span>Cloudinary</span><span>Apps Script</span></div>
       <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
@@ -943,14 +1010,14 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 11–12</span>
       <h3>Guides and 3D model</h3>
-      <p>Installation and servicing guidance was scattered across training slides and manufacturer sheets. I turned it into four illustrated guides, and built a 3D model of the cooler to draw them from.</p>
+      <p>Installation and servicing guidance was scattered across training slides and manufacturer sheets. I turned it into four illustrated guides.</p>
       <ul class="pts">
-        <li><b>Hoisting:</b> manufacturer guidance rewritten as lifting steps A–G, with key data (2,460 mm tall, 380 kg dry) and indicative lifting points</li>
-        <li><b>Installation:</b> clearances, placement and setup</li>
-        <li><b>Major servicing:</b> the 12-month service in 9 steps, with tool checklists</li>
-        <li><b>Part replacement:</b> pump, level sensor, inlet valve and drain valve</li>
-        <li><b>3D model:</b> checked against CAD drawings and site photos</li>
+        <li><b>Hoisting</b> Lifting steps A–G with key data and indicative lifting points</li>
+        <li><b>Installation</b> Clearances, placement and setup</li>
+        <li><b>Major servicing</b> The 12-month service in 9 steps</li>
+        <li><b>Part replacement</b> Pump, level sensor and valves</li>
       </ul>
+      <div class="out"><b>Outcome</b>Four guides handed over to the team, illustrated from a 3D model I checked against CAD drawings and site photos.</div>
       <div class="stack"><span>Technical writing</span><span>3D modelling</span><span>three.js</span></div>
     </div>
   </article>
@@ -994,13 +1061,14 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span><span class="vh"> · </span>Weeks 13–16</span>
       <h3>Quotation tools</h3>
-      <p>In week 13 I took over quotations, purchase orders and customer enquiries. I learned the process from handwritten SOP notes, then built tools so every quotation email goes out complete and consistent.</p>
+      <p>In week 13 I took over quotations, purchase orders and enquiries. I learned the process from handwritten SOP notes, then built tools around it.</p>
       <ul class="pts">
-        <li><b>Process map:</b> six steps from quotation to job planner, with an owner for each</li>
-        <li><b>Email templates:</b> one per step, from approval requests to fault replies, with a fixed subject format</li>
-        <li><b>Email Helper:</b> fills in the QT number, customer, cooler model and job type</li>
-        <li><b>Trackers:</b> quotation follow-ups, and open tasks in the team's handover format</li>
+        <li><b>Process map</b> Six steps from quotation to job planner, each with an owner</li>
+        <li><b>Email templates</b> One per step, with a fixed subject format</li>
+        <li><b>Email Helper</b> Fills in the QT number, customer, model and job type</li>
+        <li><b>Trackers</b> Quotation follow-ups and open tasks</li>
       </ul>
+      <div class="out"><b>Outcome</b>One consistent format for every quotation email, from approval request to fault reply.</div>
       <div class="stack"><span>HTML/CSS/JS</span><span>Excel</span><span>SOP design</span></div>
       <a href="email-templates.html" class="btn btn-line" target="_blank" rel="noopener">Try the email templates ↗</a>
     </div>
