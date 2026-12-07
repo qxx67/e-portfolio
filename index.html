@@ -726,6 +726,29 @@ a.wk-row:hover .wk-track i{background:var(--cobalt)}
 
 /* v19 SO demo fit */
 @media(min-width:900px){.sheet{font-size:.8125rem}.sheet table{min-width:0}.sheet th,.sheet td{padding:.5rem .45rem}.sheet td:nth-child(2){white-space:normal;min-width:7.5rem}}
+
+/* v22 hero identity */
+.hero-ids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.5rem clamp(1.5rem,3vw,2.75rem)}
+.hero-ids li{display:flex;flex-direction:column;gap:.15rem;padding-left:.85rem;border-left:2px solid var(--marker)}
+.hero-ids b{font-size:var(--fs-meta);font-weight:600}
+.hero-ids span{font-size:var(--fs-meta);color:var(--mute)}
+.hero-social{list-style:none;display:flex;gap:1.5rem;margin:0;padding:0;align-self:center}
+.hero-social a{font-weight:600;font-size:var(--fs-meta);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .3s}
+.hero-social a:hover{background-size:0 1px;background-position:100% 100%}
+.hero-foot{align-items:center;justify-content:flex-start}
+@media(max-width:1100px){.hero-ids{grid-template-columns:1fr}}
+@media(max-width:700px){.hero-social{gap:1.25rem}}
+/* v22 case studies */
+.case{margin:1.25rem 0 0;display:grid;gap:0}
+.case>div{display:grid;grid-template-columns:1fr;gap:.2rem;padding:.75rem 0;border-top:1px solid var(--rule)}
+.case>div:first-child{border-top:0;padding-top:0}
+.case dt{font-size:var(--fs-meta);font-weight:600;color:var(--mute);line-height:1.6}
+.case dd{margin:0;font-size:var(--fs-body);line-height:1.6}
+
+.out{border-top:0;margin-top:1.25rem;padding:1rem 1.15rem;background:#fff;border-radius:var(--rad-sm);box-shadow:inset 3px 0 0 var(--marker)}
+.out b,.show-txt .out b,section .out b{text-transform:none;letter-spacing:0;font-size:var(--fs-meta);color:var(--ink);font-weight:700}
+.biz .out,.dark .out{background:rgba(255,255,255,.06)}
+.show-txt .pts{margin-top:1rem}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -768,27 +791,36 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="hero-left">
     <p class="hero-hi hero-greet" data-hero-fade>Hi, I'm Qinxuan<span>.</span></p>
     <h1 class="hero-lines">
-      <span class="vh">Ng Qin Xuan: engineer, builder and founder.</span>
+      <span class="vh">Ng Qin Xuan: robotics engineer, software builder and founder.</span>
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Engineer.</span></span></span>
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Builder.</span></span></span>
       <span class="hl" aria-hidden="true"><span class="hl-word"><span class="hlbar"></span><span class="ink">Founder.</span></span></span>
     </h1>
+    <ul class="hero-ids" data-hero-fade>
+      <li><b>Robotics &amp; Mechatronics</b> <span>Diploma, Nanyang Polytechnic</span></li>
+      <li><b>Software &amp; automation</b> <span>AI Intern, ST Engineering Innosparks</span></li>
+      <li><b>Watch resale</b> <span>Founder, started with S$300</span></li>
+    </ul>
     <div class="hero-foot" data-hero-fade>
-      <div class="hero-intro"><p>I study robotics at NYP, develop software at ST Engineering Innosparks, and run a watch business I started with S$300.</p></div>
       <div class="hero-actions">
         <a href="#work" class="btn btn-solid magnetic">See my work</a>
-        <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé</a>
+        <a href="Resume_Ng_Qin_Xuan.pdf" class="btn btn-line magnetic" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
+      <ul class="hero-social">
+        <li><a href="https://linkedin.com/in/ngqinxuan" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/qxx67" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:qx703@proton.me">Email</a></li>
+      </ul>
     </div>
   </div>
   <div class="reel" data-hero-fade>
     <div class="reel-frame">
       <div class="reel-bars"><i><b></b></i> <i><b></b></i> <i><b></b></i> <i><b></b></i> <i><b></b></i></div>
-      <img class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, outdoors">
-      <img src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Two units at an indoor venue">
-      <img src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="In a garden area">
-      <img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="With a custom printed wrap">
-      <img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="In a covered walkway">
+      <img decoding="async" fetchpriority="high" class="on" src="cooler-jungle.webp" alt="Airbitat Urban Cooler with a jungle wrap, on site" data-cap="Airbitat Urban Cooler, outdoors">
+      <img decoding="async" src="cooler-pair.webp" alt="Two Airbitat Urban Coolers side by side" data-cap="Two units at an indoor venue">
+      <img decoding="async" src="cooler-garden-wrap.webp" alt="Urban Cooler among plants" data-cap="In a garden area">
+      <img decoding="async" src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" data-cap="With a custom printed wrap">
+      <img decoding="async" src="cooler-forest.webp" alt="Urban Cooler with a forest wrap" data-cap="In a covered walkway">
     </div>
     <div class="reel-cap"><span class="rl">Airbitat Urban Cooler, outdoors</span> <span class="ct">1 / 5</span></div>
   </div>
@@ -797,22 +829,22 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- MARQUEE -->
 <section class="strip" aria-label="Photo strip">
   <div class="strip-track">
-    <figure><img src="cooler-garden.webp" alt="Urban Cooler in a garden setting" loading="lazy"></figure>
-    <figure><img src="cooler-fleet.webp" alt="A row of Urban Coolers" loading="lazy"></figure>
-    <figure><img src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"></figure>
-    <figure><img src="cooler-closeup.webp" alt="Close-up of an Urban Cooler" loading="lazy"></figure>
-    <figure><img src="cooler-indoor.webp" alt="Urban Cooler indoors" loading="lazy"></figure>
-    <figure><img src="cooler-amber.webp" alt="Urban Cooler with an amber wrap" loading="lazy"></figure>
-    <figure><img src="cooler-pavilion.webp" alt="Urban Cooler in a pavilion" loading="lazy"></figure>
-    <figure><img src="cooler-wall.webp" alt="Urban Cooler against a wall" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-garden.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-fleet.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-blue.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-closeup.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-indoor.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-amber.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-pavilion.webp" alt="" loading="lazy"></figure>
-    <figure aria-hidden="true"><img src="cooler-wall.webp" alt="" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-garden.webp" alt="Urban Cooler in a garden setting" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-fleet.webp" alt="A row of Urban Coolers" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-blue.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-closeup.webp" alt="Close-up of an Urban Cooler" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-indoor.webp" alt="Urban Cooler indoors" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-amber.webp" alt="Urban Cooler with an amber wrap" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-pavilion.webp" alt="Urban Cooler in a pavilion" loading="lazy"></figure>
+    <figure><img decoding="async" src="cooler-wall.webp" alt="Urban Cooler against a wall" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-garden.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-fleet.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-blue.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-closeup.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-indoor.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-amber.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-pavilion.webp" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img decoding="async" src="cooler-wall.webp" alt="" loading="lazy"></figure>
   </div>
 </section>
 
@@ -821,7 +853,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="air-pin">
     <div class="air-track">
       <div class="air-intro">
-        <span class="k"><img src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"> <br>AI Intern, Innosparks<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Sep 2026 – Apr 2027</span>
+        <span class="k"><img decoding="async" src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"> <br>AI Intern, Innosparks<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Sep 2026 – Apr 2027</span>
         <h2 class="dp">Interning on the <span>Airbitat</span> team.</h2>
         <p>Airbitat builds the Urban Cooler, an evaporative cooler. I spent twelve weeks building software and technical guides for the team, then moved into customer service and sales.</p>
       </div>
@@ -834,19 +866,19 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <a href="#p-man"><i>→</i> <b>Guides and 3D model</b> <span>Docs</span></a>
         <a href="#p-cs"><i>→</i> <b>Quotation tools</b> <span>Sales</span></a>
       </div>
-      <figure class="air-ph" data-lb="air"><img src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"> <figcaption>Week 1: factory walkthrough</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"> <figcaption>Inside the frame</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-fan.webp" alt="The cooler's fan housing, seen from inside the frame" loading="lazy"> <figcaption>Fan housing</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-pad.webp" alt="A cooler with its cooling pad exposed" loading="lazy"> <figcaption>Cooling pad</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="factory-controls.webp" alt="The cooler's control box and water valve" loading="lazy"> <figcaption>Control box and valve</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"> <figcaption>Week 9: site visit, Mandai</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"> <figcaption>Several units at one venue</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"> <figcaption>Fitting the new wrap</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"> <figcaption>Installing the side panels</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"> <figcaption>Deployed indoors</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"> <figcaption>Two units side by side</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"> <figcaption>Custom printed wrap</figcaption></figure>
-      <figure class="air-ph" data-lb="air"><img src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"> <figcaption>Grille and wrap detail</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="factory-frame.webp" alt="An Urban Cooler frame at the factory, before panels are fitted" loading="lazy"> <figcaption>Week 1: factory walkthrough</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="factory-inside.webp" alt="Inside the cooler body, looking through the frame" loading="lazy"> <figcaption>Inside the frame</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="factory-fan.webp" alt="The cooler's fan housing, seen from inside the frame" loading="lazy"> <figcaption>Fan housing</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="factory-pad.webp" alt="A cooler with its cooling pad exposed" loading="lazy"> <figcaption>Cooling pad</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="factory-controls.webp" alt="The cooler's control box and water valve" loading="lazy"> <figcaption>Control box and valve</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="cooler-forest.webp" alt="Urban Cooler with a forest wrap, deployed on site" loading="lazy"> <figcaption>Week 9: site visit, Mandai</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="cooler-fleet.webp" alt="Several Urban Coolers lined up at a site" loading="lazy"> <figcaption>Several units at one venue</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="install-wrap.webp" alt="A technician fitting a printed wrap onto a cooler" loading="lazy"> <figcaption>Fitting the new wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="install-panels.webp" alt="Cooler panels being installed" loading="lazy"> <figcaption>Installing the side panels</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="cooler-indoor-dark.webp" alt="Urban Cooler in an indoor dining area" loading="lazy"> <figcaption>Deployed indoors</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="cooler-pair.webp" alt="Two Urban Coolers side by side" loading="lazy"> <figcaption>Two units side by side</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="cooler-blue-2.webp" alt="Urban Cooler with a light blue wrap" loading="lazy"> <figcaption>Custom printed wrap</figcaption></figure>
+      <figure class="air-ph" data-lb="air"><img decoding="async" src="cooler-closeup.webp" alt="Close-up of the cooler's top and patterned wrap" loading="lazy"> <figcaption>Grille and wrap detail</figcaption></figure>
 
     </div>
   </div>
@@ -857,7 +889,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <section class="sec" id="work">
   <div class="sec-head st-head">
     <div>
-      <img src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
+      <img decoding="async" src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
       <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span> <span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
     <p class="sec-note">Six projects, in the order I built them, starting 7 Sep 2026 (week 1). Confidential data is replaced with samples or blurred.</p>
@@ -905,15 +937,15 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Interactive demo with sample data.</p>
       <div class="browser so-real" data-lb-one>
         <div class="bar"><i></i> <i></i> <i></i> <span>SO List dashboard</span></div>
-        <figure data-lb="so" style="margin:0"><img src="so-list.webp" alt="The real SO List dashboard, with customer details blurred" loading="lazy"></figure>
+        <figure data-lb="so" style="margin:0"><img decoding="async" src="so-list.webp" alt="The real SO List dashboard, with customer details blurred" loading="lazy"></figure>
       </div>
       <p class="cap">The real dashboard, with customer details blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 1–4</span>
       <h3>Sales Order Automation</h3>
-      <p>Sales and delivery orders arrived as PDFs in two different layouts, and each one was typed into the SO list by hand. I built a Python pipeline that reads them, matches every delivery order to its sales order and keeps one master list.</p>
-      <div class="out"><b>Outcome</b> Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop, reads straight from SharePoint, flags overdue servicing and refreshes on a schedule.</div>
+      <dl class="case"><div><dt>Problem</dt> <dd>Sales and delivery orders arrived as PDFs in two different layouts, and each one was typed into the SO list by hand.</dd></div> <div><dt>Solution</dt> <dd>A Python pipeline that reads both layouts, matches every delivery order to its sales order and keeps one master list.</dd></div> <div><dt>How it works</dt> <dd>Reads new PDFs straight from SharePoint, handles revisions, cancellations and duplicates, flags overdue servicing and refreshes on a schedule.</dd></div> <div><dt>My role</dt> <dd>Designed, built and tested the pipeline.</dd></div></dl>
+      <div class="out"><b>Outcome</b> Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop.</div>
       <div class="stack"><span>Python</span> <span>pdfplumber</span> <span>openpyxl</span> <span>Power Automate</span> <span>Flask</span></div>
     </div>
   </article>
@@ -949,7 +981,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <h3>Sales Dashboard</h3>
-      <p>The team's sales summary broke with #REF! errors whenever a filter changed. I rebuilt it around two pivot tables and one shared slicer.</p>
+      <dl class="case"><div><dt>Problem</dt> <dd>The team's sales summary broke with #REF! errors whenever a filter changed.</dd></div> <div><dt>Solution</dt> <dd>Rebuilt it around two pivot tables and one shared slicer.</dd></div> </dl>
       <div class="out"><b>Outcome</b> Revenue and units now filter by year and country from one place, without errors. The real figures are confidential, so the visual is an illustration.</div>
       <div class="stack"><span>Excel</span> <span>PivotTables</span> <span>Slicers</span></div>
     </div>
@@ -983,8 +1015,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <h3>Account Hierarchy Builder</h3>
-      <p>The team had over 160 Excel exports, one per customer account. Seeing what sat under each account meant opening them one by one.</p>
-      <div class="out"><b>Outcome</b> A Python script that links every user and device to its group and account, so the whole hierarchy sits in one workbook instead of 160+ files.</div>
+      <dl class="case"><div><dt>Problem</dt> <dd>The team had over 160 Excel exports, one per customer account. Seeing what sat under each account meant opening them one by one.</dd></div> <div><dt>Solution</dt> <dd>A Python script that merges the exports and links every user and device to its group and account.</dd></div> <div><dt>My role</dt> <dd>Wrote the tool.</dd></div></dl>
+      <div class="out"><b>Outcome</b> The whole account hierarchy sits in one workbook instead of 160+ files.</div>
       <div class="stack"><span>Python</span> <span>openpyxl</span> <span>Excel</span></div>
     </div>
   </article>
@@ -995,25 +1027,25 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <div class="browser">
           <div class="bar"><i></i> <i></i> <i></i> <span>airbitat-faq.onrender.com</span></div>
           <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
-            <img class="on" src="faq-signin.webp" alt="Sign-in page" loading="lazy">
-            <img src="faq-home.webp" alt="Troubleshooting home with the three-step guide" loading="lazy">
-            <img src="faq-checks.webp" alt="An issue opened, with checks ticked" loading="lazy">
-            <img src="faq-enquiry.webp" alt="Contact service form with the checks already done" loading="lazy">
-            <img src="faq-admin.webp" alt="Admin page listing enquiries (sample entries)" loading="lazy">
-            <img src="svc-steps.webp" alt="Staff Service Steps page: water pump replacement, with language switch" loading="lazy">
-            <img src="svc-steps-zh.webp" alt="Service Steps page in Chinese" loading="lazy">
-            <img src="svc-step-detail.webp" alt="Service Steps: each step with an instruction, a manual reference and a Done tick" loading="lazy">
+            <img decoding="async" class="on" src="faq-signin.webp" alt="Sign-in page" loading="lazy">
+            <img decoding="async" src="faq-home.webp" alt="Troubleshooting home with the three-step guide" loading="lazy">
+            <img decoding="async" src="faq-checks.webp" alt="An issue opened, with checks ticked" loading="lazy">
+            <img decoding="async" src="faq-enquiry.webp" alt="Contact service form with the checks already done" loading="lazy">
+            <img decoding="async" src="faq-admin.webp" alt="Admin page listing enquiries (sample entries)" loading="lazy">
+            <img decoding="async" src="svc-steps.webp" alt="Staff Service Steps page: water pump replacement, with language switch" loading="lazy">
+            <img decoding="async" src="svc-steps-zh.webp" alt="Service Steps page in Chinese" loading="lazy">
+            <img decoding="async" src="svc-step-detail.webp" alt="Service Steps: each step with an instruction, a manual reference and a Done tick" loading="lazy">
           </div>
         </div>
         <div class="thumbs">
-          <button type="button" class="thumb on" data-i="0" aria-label="Show Sign in"><img src="faq-signin.webp" alt="" loading="lazy"> <span>Sign in</span></button>
-          <button type="button" class="thumb" data-i="1" aria-label="Show Troubleshooting"><img src="faq-home.webp" alt="" loading="lazy"> <span>Troubleshooting</span></button>
-          <button type="button" class="thumb" data-i="2" aria-label="Show Checklist"><img src="faq-checks.webp" alt="" loading="lazy"> <span>Checklist</span></button>
-          <button type="button" class="thumb" data-i="3" aria-label="Show Contact service"><img src="faq-enquiry.webp" alt="" loading="lazy"> <span>Contact service</span></button>
-          <button type="button" class="thumb" data-i="4" aria-label="Show Admin"><img src="faq-admin.webp" alt="" loading="lazy"> <span>Admin</span></button>
-          <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img src="svc-steps.webp" alt="" loading="lazy"> <span>Service Steps</span></button>
-          <button type="button" class="thumb" data-i="6" aria-label="Show Service Steps in Chinese"><img src="svc-steps-zh.webp" alt="" loading="lazy"> <span>中文 version</span></button>
-          <button type="button" class="thumb" data-i="7" aria-label="Show step detail"><img src="svc-step-detail.webp" alt="" loading="lazy"> <span>Step detail</span></button>
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Sign in"><img decoding="async" src="faq-signin.webp" alt="" loading="lazy"> <span>Sign in</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Troubleshooting"><img decoding="async" src="faq-home.webp" alt="" loading="lazy"> <span>Troubleshooting</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show Checklist"><img decoding="async" src="faq-checks.webp" alt="" loading="lazy"> <span>Checklist</span></button>
+          <button type="button" class="thumb" data-i="3" aria-label="Show Contact service"><img decoding="async" src="faq-enquiry.webp" alt="" loading="lazy"> <span>Contact service</span></button>
+          <button type="button" class="thumb" data-i="4" aria-label="Show Admin"><img decoding="async" src="faq-admin.webp" alt="" loading="lazy"> <span>Admin</span></button>
+          <button type="button" class="thumb" data-i="5" aria-label="Show Service Steps"><img decoding="async" src="svc-steps.webp" alt="" loading="lazy"> <span>Service Steps</span></button>
+          <button type="button" class="thumb" data-i="6" aria-label="Show Service Steps in Chinese"><img decoding="async" src="svc-steps-zh.webp" alt="" loading="lazy"> <span>中文 version</span></button>
+          <button type="button" class="thumb" data-i="7" aria-label="Show step detail"><img decoding="async" src="svc-step-detail.webp" alt="" loading="lazy"> <span>Step detail</span></button>
         </div>
       </div>
       <p class="cap">Screenshots of the live site. The admin page shows sample entries.</p>
@@ -1021,7 +1053,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 5–12</span>
       <h3>Airbitat Support Form</h3>
-      <p>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried. I designed and built a website that guides them through the checks and sends anything unresolved to the team, with photos and a record of each step.</p>
+      <dl class="case"><div><dt>Problem</dt> <dd>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried.</dd></div> <div><dt>Solution</dt> <dd>A website that guides customers through the checks and sends anything unresolved to the team, with photos and a record of each step.</dd></div> <div><dt>My role</dt> <dd>Designed and built it, from requirements to handover.</dd></div></dl>
       <div class="out"><b>Outcome</b> Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
       <div class="stack"><span>HTML/CSS/JS</span> <span>Render</span> <span>Cloudinary</span> <span>Apps Script</span></div>
       <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
@@ -1038,19 +1070,19 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         </div>
       </div>
       <div class="strip6">
-        <figure data-lb="man"><img src="m3d-rig.webp" alt="3D model with the lifting rig shown" loading="lazy"> <figcaption>Lifting rig</figcaption></figure>
-        <figure data-lb="man"><img src="m3d-parts.webp" alt="3D model with the parts separated" loading="lazy"> <figcaption>Parts separated</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
-        <figure data-lb="man" class="doc"><img src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
+        <figure data-lb="man"><img decoding="async" src="m3d-rig.webp" alt="3D model with the lifting rig shown" loading="lazy"> <figcaption>Lifting rig</figcaption></figure>
+        <figure data-lb="man"><img decoding="async" src="m3d-parts.webp" alt="3D model with the parts separated" loading="lazy"> <figcaption>Parts separated</figcaption></figure>
+        <figure data-lb="man" class="doc"><img decoding="async" src="man-install.webp" alt="Urban Cooler Installation Guide, first page" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+        <figure data-lb="man" class="doc"><img decoding="async" src="man-hoist.webp" alt="Urban Cooler Hoisting Guide, first page" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+        <figure data-lb="man" class="doc"><img decoding="async" src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+        <figure data-lb="man" class="doc"><img decoding="async" src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
       </div>
       <p class="cap">Live 3D model. Drag to rotate, or use its buttons to show the lifting rig and separate the parts.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 11–12</span>
-      <h3>Guides and 3D model</h3>
-      <p>Installation and servicing guidance was scattered across training slides and manufacturer sheets. I turned it into four illustrated guides.</p>
+      <h3>Guides and 3D Model</h3>
+      <dl class="case"><div><dt>Problem</dt> <dd>Installation and servicing guidance was scattered across training slides and manufacturer sheets.</dd></div> <div><dt>Solution</dt> <dd>Four illustrated guides (19 pages), drawn from a 3D model of the cooler.</dd></div> <div><dt>My role</dt> <dd>Wrote and illustrated the guides, and built the 3D model.</dd></div></dl>
       <ul class="pts">
         <li><b>Hoisting</b> Lifting steps A–G with key data and indicative lifting points</li>
         <li><b>Installation</b> Clearances, placement and setup</li>
@@ -1064,18 +1096,18 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="rail-wrap" data-reveal>
     <div class="rail-head"><h4>Inside the guides</h4> <span>12 of the 19 pages I wrote and illustrated. Scroll sideways, or click a page to read it.</span></div>
     <div class="rail" data-lenis-prevent tabindex="0" aria-label="Pages from the guides">
-      <figure data-lb="pages"><img src="pg-hoist-2.webp" alt="Hoisting guide: lifting with a spreader beam" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-hoist-3.webp" alt="Hoisting guide: sling angles and trial lift" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-hoist-5.webp" alt="Hoisting guide: what not to do" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-inst-2.webp" alt="Installation guide: maintenance clearances" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-inst-3.webp" alt="Installation guide: clearances for servicing" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-inst-5.webp" alt="Installation guide: placement mistakes to avoid" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-2.webp" alt="Major servicing: louvers, filters and covers" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-4.webp" alt="Major servicing: media and heat exchangers" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-5.webp" alt="Major servicing: accessories and water tank" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-serv-6.webp" alt="Major servicing: reinstating the unit" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-part-2.webp" alt="Part replacement: water pump and level sensor" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
-      <figure data-lb="pages"><img src="pg-part-3.webp" alt="Part replacement: inlet and drain valves" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-hoist-2.webp" alt="Hoisting guide: lifting with a spreader beam" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-hoist-3.webp" alt="Hoisting guide: sling angles and trial lift" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-hoist-5.webp" alt="Hoisting guide: what not to do" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-inst-2.webp" alt="Installation guide: maintenance clearances" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-inst-3.webp" alt="Installation guide: clearances for servicing" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-inst-5.webp" alt="Installation guide: placement mistakes to avoid" loading="lazy"> <figcaption>Installation guide</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-serv-2.webp" alt="Major servicing: louvers, filters and covers" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-serv-4.webp" alt="Major servicing: media and heat exchangers" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-serv-5.webp" alt="Major servicing: accessories and water tank" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-serv-6.webp" alt="Major servicing: reinstating the unit" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-part-2.webp" alt="Part replacement: water pump and level sensor" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
+      <figure data-lb="pages"><img decoding="async" src="pg-part-3.webp" alt="Part replacement: inlet and drain valves" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
     </div>
   </div>
   <!-- QUOTATION TOOLS -->
@@ -1085,23 +1117,23 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <div class="browser">
           <div class="bar"><i></i> <i></i> <i></i> <span>Customer service tools</span></div>
           <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
-            <img class="on" src="tool-templates.webp" alt="Sales email templates tool: nine steps from quotation to fault reply, with fill-in details and a live preview" loading="lazy">
-            <img src="tool-email-helper.webp" alt="Email Helper: pick an email type, fill in the quotation details and copy a formatted subject and body" loading="lazy">
-            <img src="tool-sop.webp" alt="Quotation process mind map: six steps from quotation to job planner, with who owns each step" loading="lazy">
+            <img decoding="async" class="on" src="tool-templates.webp" alt="Sales email templates tool: nine steps from quotation to fault reply, with fill-in details and a live preview" loading="lazy">
+            <img decoding="async" src="tool-email-helper.webp" alt="Email Helper: pick an email type, fill in the quotation details and copy a formatted subject and body" loading="lazy">
+            <img decoding="async" src="tool-sop.webp" alt="Quotation process mind map: six steps from quotation to job planner, with who owns each step" loading="lazy">
           </div>
         </div>
         <div class="thumbs t3">
-          <button type="button" class="thumb on" data-i="0" aria-label="Show Email templates"><img src="tool-templates.webp" alt="" loading="lazy"> <span>Email templates</span></button>
-          <button type="button" class="thumb" data-i="1" aria-label="Show Email Helper"><img src="tool-email-helper.webp" alt="" loading="lazy"> <span>Email Helper</span></button>
-          <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img src="tool-sop.webp" alt="" loading="lazy"> <span>Quotation process map</span></button>
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Email templates"><img decoding="async" src="tool-templates.webp" alt="" loading="lazy"> <span>Email templates</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Email Helper"><img decoding="async" src="tool-email-helper.webp" alt="" loading="lazy"> <span>Email Helper</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img decoding="async" src="tool-sop.webp" alt="" loading="lazy"> <span>Quotation process map</span></button>
         </div>
       </div>
       <p class="cap">Screenshots of my tools. Names, amounts and quotation numbers are placeholders.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 13–16</span>
-      <h3>Quotation tools</h3>
-      <p>In week 13 I took over quotations, purchase orders and enquiries. I learned the process from handwritten SOP notes, then built tools around it.</p>
+      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>From week 13</span>
+      <h3>Quotation Tools</h3>
+      <dl class="case"><div><dt>Problem</dt> <dd>In week 13 I took over quotations, purchase orders and enquiries, with only handwritten SOP notes to learn from.</dd></div> <div><dt>Solution</dt> <dd>Mapped the process, then built templates and tools around it.</dd></div> <div><dt>My role</dt> <dd>Handle enquiries, quotations and purchase orders. Mapped the workflow and built the tools below.</dd></div></dl>
       <ul class="pts">
         <li><b>Process map</b> Six steps from quotation to job planner, each with an owner</li>
         <li><b>Email templates</b> One per step, with a fixed subject format</li>
@@ -1126,23 +1158,23 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="proj-head" data-reveal>
       <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>2026<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Group project</span> <h3>EcoPaw</h3></div>
       <div>
-        <p>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app. I developed the business model and competitor analysis, designed the app's UI/UX and pitched the concept.</p>
+        <dl class="case"><div><dt>The project</dt> <dd>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app.</dd></div> <div><dt>My part</dt> <dd>The business model and competitor analysis, the rewards app's UI/UX, and the pitch.</dd></div></dl>
         <div class="stack"><span>Business model</span> <span>UI/UX</span> <span>Pitching</span></div>
         <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
       </div>
     </div>
-    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="eco" style="--r:0.716"><img src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"> <figcaption>Rewards app</figcaption></figure> <figure data-lb="eco" style="--r:1.421"><img src="eco-screens.webp" alt="EcoPaw app screens: scan the bin, earn points, redeem rewards" loading="lazy"> <figcaption>App screens I designed</figcaption></figure> <figure data-lb="eco" style="--r:1.202"><img src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"> <figcaption>Smart bin</figcaption></figure></div> <div class="jg-row"><figure data-lb="eco" style="--r:1.636"><img src="eco-bin-views.webp" alt="EcoPaw bin from the back, front, side, bottom and top" loading="lazy"> <figcaption>Bin views</figcaption></figure> <figure data-lb="eco" style="--r:1.942"><img src="eco-scoop-parts.webp" alt="EcoPawScoop CAD model with its parts list" loading="lazy"> <figcaption>Scoop and parts list</figcaption></figure></div> <div class="jg-row solo"><figure data-lb="eco" style="--r:2.02"><img src="eco-storyboard.webp" alt="Storyboard of how a dog owner uses the EcoPaw system" loading="lazy"> <figcaption>How the system is used</figcaption></figure></div></div>
+    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="eco" style="--r:0.716"><img decoding="async" src="eco-phone.webp" alt="EcoPaw app on a phone" loading="lazy"> <figcaption>Rewards app</figcaption></figure> <figure data-lb="eco" style="--r:1.421"><img decoding="async" src="eco-screens.webp" alt="EcoPaw app screens: scan the bin, earn points, redeem rewards" loading="lazy"> <figcaption>App screens I designed</figcaption></figure> <figure data-lb="eco" style="--r:1.202"><img decoding="async" src="eco-bin.webp" alt="EcoPaw smart bin render" loading="lazy"> <figcaption>Smart bin</figcaption></figure></div> <div class="jg-row"><figure data-lb="eco" style="--r:1.636"><img decoding="async" src="eco-bin-views.webp" alt="EcoPaw bin from the back, front, side, bottom and top" loading="lazy"> <figcaption>Bin views</figcaption></figure> <figure data-lb="eco" style="--r:1.942"><img decoding="async" src="eco-scoop-parts.webp" alt="EcoPawScoop CAD model with its parts list" loading="lazy"> <figcaption>Scoop and parts list</figcaption></figure></div> <div class="jg-row solo"><figure data-lb="eco" style="--r:2.02"><img decoding="async" src="eco-storyboard.webp" alt="Storyboard of how a dog owner uses the EcoPaw system" loading="lazy"> <figcaption>How the system is used</figcaption></figure></div></div>
   </article>
   <!-- PILL -->
   <article class="proj" id="p-pill">
     <div class="proj-head" data-reveal>
       <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>2025<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>IoT project</span> <h3>Smart Pill Dispenser</h3></div>
       <div>
-        <p>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts. I built the cloud-connected Python dashboard, then traced and fixed the sync faults between the hardware and the cloud.</p>
+        <dl class="case"><div><dt>The project</dt> <dd>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts.</dd></div> <div><dt>My part</dt> <dd>The cloud-connected Python dashboard, and tracing and fixing the sync faults between the hardware and the cloud.</dd></div></dl>
         <div class="stack"><span>Raspberry Pi</span> <span>Python</span> <span>Tkinter</span> <span>Adafruit IO</span></div>
       </div>
     </div>
-    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="pill" style="--r:0.722"><img src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"> <figcaption>Prototype</figcaption></figure> <figure data-lb="pill" style="--r:0.751"><img src="pill-mechanism.webp" alt="Inside the dispenser: wiring, sensors and the servo locking mechanism" loading="lazy"> <figcaption>Wiring and locking mechanism</figcaption></figure> <figure data-lb="pill" style="--r:1.263"><img src="pill-dashboard.webp" alt="My Python dashboard showing status, pills remaining and alerts" loading="lazy"> <figcaption>My Python dashboard</figcaption></figure></div> <div class="jg-row"><figure data-lb="pill" style="--r:1.012"><img src="pill-code-sensehat.webp" alt="Python code for the SenseHat passcode check and LED feedback" loading="lazy"> <figcaption>Passcode check (Python)</figcaption></figure> <figure data-lb="pill" style="--r:1.322"><img src="pill-code-servo.webp" alt="Python code configuring the servo motors for the panel lock and dispenser" loading="lazy"> <figcaption>Servo control (Python)</figcaption></figure></div></div>
+    <div class="jg" data-reveal><div class="jg-row"><figure data-lb="pill" style="--r:0.722"><img decoding="async" src="pill-proto.webp" alt="Assembled pill dispenser with labelled components" loading="lazy"> <figcaption>Prototype</figcaption></figure> <figure data-lb="pill" style="--r:0.751"><img decoding="async" src="pill-mechanism.webp" alt="Inside the dispenser: wiring, sensors and the servo locking mechanism" loading="lazy"> <figcaption>Wiring and locking mechanism</figcaption></figure> <figure data-lb="pill" style="--r:1.263"><img decoding="async" src="pill-dashboard.webp" alt="My Python dashboard showing status, pills remaining and alerts" loading="lazy"> <figcaption>My Python dashboard</figcaption></figure></div> <div class="jg-row"><figure data-lb="pill" style="--r:1.012"><img decoding="async" src="pill-code-sensehat.webp" alt="Python code for the SenseHat passcode check and LED feedback" loading="lazy"> <figcaption>Passcode check (Python)</figcaption></figure> <figure data-lb="pill" style="--r:1.322"><img decoding="async" src="pill-code-servo.webp" alt="Python code configuring the servo motors for the panel lock and dispenser" loading="lazy"> <figcaption>Servo control (Python)</figcaption></figure></div></div>
   </article>
 </section>
 
@@ -1152,9 +1184,9 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <div class="biz-wrap">
     <div class="biz-big" data-reveal>S$300<br> <span>→</span> 5 figures</div>
     <div class="biz-photos">
-      <figure data-lb="watch"><img src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
-      <figure data-lb="watch"><img src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
-      <figure data-lb="watch"><img src="watch2.webp" alt="Dive watch" loading="lazy"></figure>
+      <figure data-lb="watch"><img decoding="async" src="watch3.webp" alt="Pre-owned luxury watches laid out" loading="lazy"></figure>
+      <figure data-lb="watch"><img decoding="async" src="watch1.webp" alt="Two dress watches" loading="lazy"></figure>
+      <figure data-lb="watch"><img decoding="async" src="watch2.webp" alt="Dive watch" loading="lazy"></figure>
     </div>
   </div>
   <div class="biz-row">
@@ -1223,6 +1255,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <dl class="contact-links">
       <div><dt>Phone</dt> <dd><a href="tel:+6592308839">+65 9230 8839</a></dd></div>
       <div><dt>LinkedIn</dt> <dd><a href="https://linkedin.com/in/ngqinxuan" target="_blank" rel="noopener">linkedin.com/in/ngqinxuan</a></dd></div>
+      <div><dt>GitHub</dt> <dd><a href="https://github.com/qxx67" target="_blank" rel="noopener">github.com/qxx67</a></dd></div>
       <div><dt>Résumé</dt> <dd><a href="Resume_Ng_Qin_Xuan.pdf" target="_blank" rel="noopener">Download PDF</a></dd></div>
       <div><dt>Watch shop</dt> <dd><a href="https://carousell.app.link/qBIrn3XiW3b" target="_blank" rel="noopener">Carousell</a></dd></div>
     </dl>
@@ -1235,7 +1268,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <!-- LIGHTBOX -->
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="lb-top"><span class="lb-ct">1 / 1</span> <button type="button" class="lb-close">Close</button></div>
-  <div class="lb-stage"><img alt=""></div>
+  <div class="lb-stage"><img decoding="async" alt=""></div>
   <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous image">←</button> <span class="lb-cap"></span> <button type="button" class="lb-next" aria-label="Next image">→</button></div>
 </div>
 
