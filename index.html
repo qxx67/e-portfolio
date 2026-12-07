@@ -773,6 +773,14 @@ a.wk-row:hover .wk-track i{background:var(--cobalt)}
 .gtiles{grid-template-columns:1fr 1fr}
 @media(max-width:700px){.gtiles{grid-template-columns:1fr}}
 @media(min-width:1025px){.biz-row{grid-template-columns:repeat(5,1fr)}}
+
+/* v25 details */
+.more{margin-top:.9rem;border-top:1px solid var(--rule);padding-top:.75rem}
+.more summary{cursor:pointer;font-size:var(--fs-meta);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:.5rem}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";display:inline-grid;place-items:center;width:1.2rem;height:1.2rem;border:1px solid var(--ink);border-radius:50%;font-size:.85rem;line-height:1;transition:transform .25s}
+.more[open] summary::before{content:"–"}
+.more .pts{margin-top:.75rem}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -879,7 +887,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="air-intro">
         <span class="k"><img decoding="async" src="qx-st-logo-white.png" alt="ST Engineering" class="st-logo-w"> <br>AI Intern, Innosparks<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Sep 2026 – Apr 2027</span>
         <h2 class="dp">Interning on the <span>Airbitat</span> team.</h2>
-        <p>Airbitat builds the Urban Cooler, an evaporative cooler. I spent twelve weeks building software and technical guides for the team, then moved into customer service and sales.</p>
+        <p>Airbitat makes the Urban Cooler, an evaporative cooler. I spent twelve weeks on software and technical guides, then moved into customer service and sales.</p>
       </div>
       <div class="air-did">
         <h3>What I built</h3>
@@ -906,7 +914,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 
     </div>
   </div>
-  <p class="air-src">Photos I took during the week 1 factory walkthrough and the week 9 site visit to Mandai Wildlife Reserve, where I supervised the installation, wrapping and commissioning of new coolers. Click any photo to enlarge it.</p>
+  <p class="air-src">From my week 1 factory walkthrough and week 9 visit to Mandai Wildlife Reserve, where I supervised installation, wrapping and commissioning of new units.</p>
 </section>
 
 <!-- WORK AT ST ENGINEERING -->
@@ -916,7 +924,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <img decoding="async" src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
       <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span> <span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
-    <p class="sec-note">Six projects, in the order I built them, starting 7 Sep 2026 (week 1). Confidential data is replaced with samples or blurred.</p>
+    <p class="sec-note">Six projects in the order I built them. Week 1 began on 7 Sep 2026. Confidential data is blurred or replaced with samples.</p>
   </div>
   <div class="wk" data-reveal>
     <div class="wk-row wk-scale" aria-hidden="true"><span class="wk-name">Week starting</span> <span class="wk-ticks"><i style="--s:1">Wk 1<small>7 Sep</small></i> <i style="--s:5">Wk 5<small>5 Oct</small></i> <i style="--s:9">Wk 9<small>2 Nov</small></i> <i style="--s:13">Wk 13<small>30 Nov</small></i> <i style="--s:17">Wk 17<small>28 Dec</small></i> <i style="--s:20">Wk 20<small>18 Jan</small></i></span> <span class="wk-when"></span></div>
@@ -968,8 +976,8 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 1–4</span>
       <span class="pnum" aria-hidden="true">01<i>/06</i></span> <h3>Sales Order Automation</h3>
-      <dl class="case"><div><dt>Problem</dt> <dd>Sales and delivery orders arrived as PDFs in two different layouts, and each one was typed into the SO list by hand.</dd></div> <div><dt>Solution</dt> <dd>A Python pipeline that reads both layouts, matches every delivery order to its sales order and keeps one master list.</dd></div> <div><dt>How it works</dt> <dd>Reads new PDFs straight from SharePoint, handles revisions, cancellations and duplicates, flags overdue servicing and refreshes on a schedule.</dd></div> <div><dt>My role</dt> <dd>Designed, built and tested the pipeline.</dd></div></dl>
-      <div class="out"><b>Outcome</b> Passed all 15 test cases, covering both layouts, revisions and cancellations. It runs on the team's work laptop.</div>
+      <dl class="case"><div><dt>Problem</dt> <dd>Sales and delivery orders came in as PDFs in two layouts, and each one was typed into the SO list by hand.</dd></div> <div><dt>What I built</dt> <dd>A Python pipeline that pulls PDFs from SharePoint, reads both layouts and matches each delivery order to its sales order. Handles revisions, cancellations and duplicates; flags overdue servicing.</dd></div></dl>
+      <div class="out"><b>Outcome</b> Passed all 15 test cases. It refreshes on a schedule from the team's work laptop.</div>
       <div class="stack"><span>Python</span> <span>pdfplumber</span> <span>openpyxl</span> <span>Power Automate</span> <span>Flask</span></div>
     </div>
   </article>
@@ -991,13 +999,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <button type="button" class="thumb" data-i="2" aria-label="Show By year"><img decoding="async" src="dash-real-3.webp" alt="" loading="lazy"> <span>By year</span></button>
         </div>
       </div>
-      <p class="cap">Screenshots of the rebuilt dashboard. All figures are blurred.</p>
+      <p class="cap">The rebuilt dashboard, with every figure blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <span class="pnum" aria-hidden="true">02<i>/06</i></span> <h3>Sales Dashboard</h3>
-      <dl class="case"><div><dt>Problem</dt> <dd>The team's sales summary broke with #REF! errors whenever a filter changed.</dd></div> <div><dt>Solution</dt> <dd>Rebuilt it around two pivot tables and one shared slicer.</dd></div> </dl>
-      <div class="out"><b>Outcome</b> Revenue and units now filter by year and country from one place, without errors. The screenshots show the real dashboard with every figure blurred.</div>
+      <dl class="case"><div><dt>Problem</dt> <dd>The sales summary broke with #REF! errors whenever a filter changed.</dd></div> <div><dt>What I built</dt> <dd>Rebuilt it around two pivot tables and one shared slicer.</dd></div></dl>
+      <div class="out"><b>Outcome</b> Revenue and units filter by year and country from one place, with no errors.</div>
       <div class="stack"><span>Excel</span> <span>PivotTables</span> <span>Slicers</span></div>
     </div>
   </article>
@@ -1025,13 +1033,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           </table>
         </div>
       </div>
-      <p class="cap">Sample data. The real account data is confidential.</p>
+      <p class="cap">Sample data. The real accounts are confidential.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <span class="pnum" aria-hidden="true">03<i>/06</i></span> <h3>Account Hierarchy Builder</h3>
-      <dl class="case"><div><dt>Problem</dt> <dd>The team had over 160 Excel exports, one per customer account. Seeing what sat under each account meant opening them one by one.</dd></div> <div><dt>Solution</dt> <dd>A Python script that merges the exports and links every user and device to its group and account.</dd></div> <div><dt>My role</dt> <dd>Wrote the tool.</dd></div></dl>
-      <div class="out"><b>Outcome</b> The whole account hierarchy sits in one workbook instead of 160+ files.</div>
+      <dl class="case"><div><dt>Problem</dt> <dd>160+ Excel exports, one per customer account. Checking an account meant opening files one by one.</dd></div> <div><dt>What I built</dt> <dd>A Python script that merges the exports and links every user and device to its group and account.</dd></div></dl>
+      <div class="out"><b>Outcome</b> One workbook instead of 160+ files.</div>
       <div class="stack"><span>Python</span> <span>openpyxl</span> <span>Excel</span></div>
     </div>
   </article>
@@ -1063,13 +1071,13 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <button type="button" class="thumb" data-i="7" aria-label="Show step detail"><img decoding="async" src="svc-step-detail.webp" alt="" loading="lazy"> <span>Step detail</span></button>
         </div>
       </div>
-      <p class="cap">Screenshots of the live site. The admin page shows sample entries.</p>
+      <p class="cap">The live site. Admin entries are samples.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 5–12</span>
       <span class="pnum" aria-hidden="true">04<i>/06</i></span> <h3>Airbitat Support Form</h3>
-      <dl class="case"><div><dt>Problem</dt> <dd>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried.</dd></div> <div><dt>Solution</dt> <dd>A website that guides customers through the checks and sends anything unresolved to the team, with photos and a record of each step.</dd></div> <div><dt>My role</dt> <dd>Designed and built it, from requirements to handover.</dd></div></dl>
-      <div class="out"><b>Outcome</b> Deployed on Render and handed over to the service team for testing ahead of customer release. It covers 13 issue categories and includes an admin page and a staff Service Steps page in English, Chinese and Tamil.</div>
+      <dl class="case"><div><dt>Problem</dt> <dd>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried.</dd></div> <div><dt>What I built</dt> <dd>A troubleshooting website, from requirements to handover. Customers work through the checks; unresolved cases reach the team with photos and a log of each step.</dd></div></dl>
+      <div class="out"><b>Outcome</b> 13 issue categories, an admin page and a staff Service Steps page in English, Chinese and Tamil. Live on Render and with the service team for testing before customer release.</div>
       <div class="stack"><span>HTML/CSS/JS</span> <span>Render</span> <span>Cloudinary</span> <span>Apps Script</span></div>
       <a href="https://airbitat-faq.onrender.com/login" class="btn btn-line" target="_blank" rel="noopener">Open the live site ↗</a>
     </div>
@@ -1092,24 +1100,24 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <figure data-lb="man" class="doc"><img decoding="async" src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
         <figure data-lb="man" class="doc"><img decoding="async" src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
       </div>
-      <p class="cap">Live 3D model. Drag to rotate, or use its buttons to show the lifting rig and separate the parts.</p>
+      <p class="cap">Live 3D model. Drag to rotate; the buttons show the lifting rig and separate the parts.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 11–12</span>
       <span class="pnum" aria-hidden="true">05<i>/06</i></span> <h3>Guides and 3D Model</h3>
-      <dl class="case"><div><dt>Problem</dt> <dd>Installation and servicing guidance was scattered across training slides and manufacturer sheets.</dd></div> <div><dt>Solution</dt> <dd>Four illustrated guides (19 pages), drawn from a 3D model of the cooler.</dd></div> <div><dt>My role</dt> <dd>Wrote and illustrated the guides, and built the 3D model.</dd></div></dl>
-      <ul class="pts">
+      <dl class="case"><div><dt>Problem</dt> <dd>Installation and servicing guidance was spread across training slides and manufacturer sheets.</dd></div> <div><dt>What I built</dt> <dd>Four illustrated guides (19 pages), drawn from a 3D model of the cooler I built and checked against CAD drawings and site photos.</dd></div></dl>
+      <details class="more"><summary>What each guide covers</summary> <ul class="pts">
         <li><b>Hoisting</b> Lifting steps A–G with key data and indicative lifting points</li>
         <li><b>Installation</b> Clearances, placement and setup</li>
         <li><b>Major servicing</b> The 12-month service in 9 steps</li>
         <li><b>Part replacement</b> Pump, level sensor and valves</li>
-      </ul>
-      <div class="out"><b>Outcome</b> Four guides handed over to the team, illustrated from a 3D model I checked against CAD drawings and site photos.</div>
+      </ul></details>
+      <div class="out"><b>Outcome</b> All four guides handed over to the team.</div>
       <div class="stack"><span>Technical writing</span> <span>3D modelling</span> <span>three.js</span></div>
     </div>
   </article>
   <div class="rail-wrap" data-reveal>
-    <div class="rail-head"><h4>Inside the guides</h4> <span>12 of the 19 pages I wrote and illustrated. Scroll sideways, or click a page to read it.</span></div>
+    <div class="rail-head"><h4>Inside the guides</h4> <span>12 of the 19 pages. Scroll sideways, or click a page to read it.</span></div>
     <div class="rail" data-lenis-prevent tabindex="0" aria-label="Pages from the guides">
       <figure data-lb="pages"><img decoding="async" src="pg-hoist-2.webp" alt="Hoisting guide: lifting with a spreader beam" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
       <figure data-lb="pages"><img decoding="async" src="pg-hoist-3.webp" alt="Hoisting guide: sling angles and trial lift" loading="lazy"> <figcaption>Hoisting guide</figcaption></figure>
@@ -1143,12 +1151,12 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
           <button type="button" class="thumb" data-i="2" aria-label="Show Quotation process map"><img decoding="async" src="tool-sop.webp" alt="" loading="lazy"> <span>Quotation process map</span></button>
         </div>
       </div>
-      <p class="cap">Screenshots of my tools. Names, amounts and quotation numbers are placeholders.</p>
+      <p class="cap">My tools, with placeholder names, amounts and quotation numbers.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>From week 13</span>
       <span class="pnum" aria-hidden="true">06<i>/06</i></span> <h3>Quotation Tools</h3>
-      <dl class="case"><div><dt>Problem</dt> <dd>In week 13 I took over quotations, purchase orders and enquiries, with only handwritten SOP notes to learn from.</dd></div> <div><dt>Solution</dt> <dd>Mapped the process, then built templates and tools around it.</dd></div> <div><dt>My role</dt> <dd>Handle enquiries, quotations and purchase orders. Mapped the workflow and built the tools below.</dd></div></dl>
+      <dl class="case"><div><dt>Problem</dt> <dd>From week 13 I took over quotations, purchase orders and enquiries, learning the process from handwritten SOP notes.</dd></div> <div><dt>What I built</dt> <dd>Four tools for the workflow:</dd></div></dl>
       <ul class="pts">
         <li><b>Process map</b> Six steps from quotation to job planner, each with an owner</li>
         <li><b>Email templates</b> One per step, with a fixed subject format</li>
@@ -1173,7 +1181,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="proj-head" data-reveal>
       <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>2026<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Group project</span> <h3>EcoPaw</h3></div>
       <div>
-        <dl class="case"><div><dt>The project</dt> <dd>A smart dog-waste system made up of a hands-free scoop, an IoT bin and a rewards app.</dd></div> <div><dt>My part</dt> <dd>The business model and competitor analysis, the rewards app's UI/UX, and the pitch.</dd></div></dl>
+        <dl class="case"><div><dt>The project</dt> <dd>A smart dog-waste system: a hands-free scoop, an IoT bin and a rewards app.</dd></div> <div><dt>My part</dt> <dd>Business model, competitor analysis, the rewards app UI/UX and the pitch.</dd></div></dl>
         <div class="stack"><span>Business model</span> <span>UI/UX</span> <span>Pitching</span></div>
         <button type="button" class="btn btn-line" data-deck="eco">View the pitch deck (18 slides)</button>
       </div>
@@ -1185,7 +1193,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     <div class="proj-head" data-reveal>
       <div><span class="yr">NYP<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>2025<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>IoT project</span> <h3>Smart Pill Dispenser</h3></div>
       <div>
-        <dl class="case"><div><dt>The project</dt> <dd>A Raspberry Pi dispenser with a passcode lock, pill counting and tamper alerts.</dd></div> <div><dt>My part</dt> <dd>The cloud-connected Python dashboard, and tracing and fixing the sync faults between the hardware and the cloud.</dd></div></dl>
+        <dl class="case"><div><dt>The project</dt> <dd>A Raspberry Pi pill dispenser with a passcode lock, pill counting and tamper alerts.</dd></div> <div><dt>My part</dt> <dd>The cloud-connected Python dashboard, and fixing the sync faults between hardware and cloud.</dd></div></dl>
         <div class="stack"><span>Raspberry Pi</span> <span>Python</span> <span>Tkinter</span> <span>Adafruit IO</span></div>
       </div>
     </div>
@@ -1205,14 +1213,14 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     </div>
   </div>
   <div class="biz-row">
-    <div data-reveal><b>2024</b> <span>Started with S$300 of my own money</span></div>
+    <div data-reveal><b>2024</b> <span>Started with my own S$300</span></div>
     <div data-reveal><b>Sourcing</b> <span>I source, authenticate and grade every watch myself</span></div>
     <div data-reveal><b>Pricing</b> <span>I price from market research and negotiate every deal myself</span></div>
     <div data-reveal><b>Operations</b> <span>I run inventory, cash flow and customer relationships on my own</span></div>
-<div data-reveal><b>First year</b> <span>Five-figure revenue and a base of repeat customers</span></div>
+<div data-reveal><b>First year</b> <span>Five-figure revenue and repeat customers</span></div>
   </div>
   <div class="biz-cta">
-    <p>A luxury watch resale business. Self-funded and still running.</p>
+    <p>Self-funded and still running.</p>
     <a href="https://carousell.app.link/qBIrn3XiW3b" class="btn magnetic" target="_blank" rel="noopener">See the shop on Carousell ↗</a>
   </div>
 </section>
@@ -1256,7 +1264,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <div class="prow-body sk4">
         <div><h4 class="prow-sub">Software Development</h4> <ul class="sk"><li>Python</li> <li>C++</li> <li>HTML, CSS, JavaScript</li> <li>Flask</li> <li>Tkinter</li> <li>three.js</li> <li>GitHub, Render</li></ul></div>
         <div><h4 class="prow-sub">Engineering</h4> <ul class="sk"><li>Raspberry Pi</li> <li>PLC</li> <li>Microcontrollers</li> <li>IoT</li> <li>CAD (Autodesk Inventor)</li> <li>3D modelling</li></ul></div>
-        <div><h4 class="prow-sub">Automation</h4> <ul class="sk"><li>PDF data extraction</li> <li>Excel automation</li> <li>Power Automate</li> <li>Google Apps Script</li> <li>openpyxl, pdfplumber</li> <li>Data reconciliation</li> <li>Statistical analysis</li></ul></div>
+        <div><h4 class="prow-sub">Automation</h4> <ul class="sk"><li>PDF extraction (pdfplumber)</li> <li>Excel automation (openpyxl)</li> <li>Power Automate</li> <li>Google Apps Script</li> <li>Data reconciliation</li></ul></div>
         <div><h4 class="prow-sub">Business</h4> <ul class="sk"><li>Pricing</li> <li>Negotiation</li> <li>Market research</li> <li>Quotations</li> <li>Inventory management</li> <li>Technical writing</li></ul></div>
       </div>
     </div>
