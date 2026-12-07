@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban Cooler rubber pad, 3D view</title>
+<style>@font-face{font-family:"Instrument Sans";src:url(instrument-400.woff2) format("woff2");font-weight:400}@font-face{font-family:"Instrument Sans";src:url(instrument-600.woff2) format("woff2");font-weight:600 700}</style>
+<style>
+:root{
+  --bg:#F4F5F7; --panel:#FFFFFF; --ink:#1F2933; --muted:#5B6470; --line:#DDE1E6; --red:#C8202B; --note:#FFF4D6; --noteink:#5E4600;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1A1D21; --panel:#23272C; --ink:#E8EBEE; --muted:#A3ABB4; --line:#353A41; --red:#E0464F; --note:#3A3220; --noteink:#F0D89A; } }
+:root[data-theme="dark"]{ --bg:#1A1D21; --panel:#23272C; --ink:#E8EBEE; --muted:#A3ABB4; --line:#353A41; --red:#E0464F; --note:#3A3220; --noteink:#F0D89A; }
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45}
+.wrap{display:grid;grid-template-columns:1fr 320px;height:100%}
+.stage{position:relative;min-height:340px}
+#c{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#c:active{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--muted);pointer-events:none}
+.tools{position:absolute;right:14px;top:14px;display:flex;gap:8px}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:22px 20px;overflow-y:auto}
+h1{font-size:22px;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+ol{list-style:none;padding:0;margin:0 0 18px;border-top:1px solid var(--line)}
+li button{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px;background:none;font-weight:400}
+li button[aria-pressed="true"]{background:none;color:var(--ink)}
+li button[aria-pressed="true"] b{color:var(--red)}
+.sw{width:14px;height:14px;border-radius:3px;margin-top:4px;border:1px solid rgba(0,0,0,.25)}
+li b{display:block;font-weight:700}
+li span.d{display:block;color:var(--muted);font-size:14px}
+.note{background:var(--note);color:var(--noteink);border-radius:8px;padding:10px 12px;font-size:14px}
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr;height:100%}
+  .stage{height:100%;min-height:0}
+  aside{display:none}
+  .tools{top:10px;right:10px}
+  button{font-size:13px;padding:6px 10px}
+  .hint{font-size:12px;left:12px;bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the Urban Cooler rubber pad mount. Drag to rotate, scroll or pinch to zoom."></canvas>
+    <div class="tools">
+      <button type="button" id="explode" aria-pressed="false">Separate parts</button>
+      <button type="button" id="reset">Reset view</button>
+    </div>
+    <p class="hint">Drag to rotate. Scroll or pinch to zoom. Tap a part to name it.</p>
+  </div>
+  <aside>
+    <h1>Rubber pad mount</h1>
+    <p class="sub">Urban Cooler, optional support fitted in place of each castor wheel. One under each of the 4 legs.</p>
+    <ol id="parts"></ol>
+    <p class="note"><b>Shape only.</b> Modelled from the 3D CAD views supplied. Sizes are not dimensioned on the drawings, so proportions are approximate. Confirm dimensions with the service team before use.</p>
+  </aside>
+</div>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('c');
+  if (!window.THREE) { canvas.parentNode.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:40% 20px auto;text-align:center">The 3D viewer could not load. Check your connection and refresh.</p>'); return; }
+
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+  var controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, canvas) : null;
+  if (controls){ controls.enableDamping = true; controls.minDistance = 160; controls.maxDistance = 1200; controls.target.set(0,70,0); controls.maxPolarAngle = Math.PI*0.62; }
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a929b, 0.75));
+  var key = new THREE.DirectionalLight(0xffffff, 0.9);
+  key.position.set(260, 420, 300); key.castShadow = true;
+  key.shadow.mapSize.set(2048,2048);
+  var sc = key.shadow.camera; sc.left=-250; sc.right=250; sc.top=250; sc.bottom=-250; sc.near=50; sc.far=1200;
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-300, 200, -260); scene.add(rim);
+
+  var floor = new THREE.Mesh(new THREE.CircleGeometry(420, 64), new THREE.ShadowMaterial({opacity:0.18}));
+  floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  var grid = new THREE.GridHelper(600, 24, 0x9aa1a9, 0xc9ced4); grid.material.opacity = 0.35; grid.material.transparent = true; grid.position.y = 0.2; scene.add(grid);
+
+  // ---------- materials
+  var steel = new THREE.MeshStandardMaterial({color:0xB9C0C7, metalness:0.75, roughness:0.32});
+  var legMat = new THREE.MeshStandardMaterial({color:0xA9B0B8, metalness:0.7, roughness:0.38});
+  var rubber = new THREE.MeshStandardMaterial({color:0x26292D, metalness:0.0, roughness:0.85});
+  var rubberBase = new THREE.MeshStandardMaterial({color:0x1E2124, metalness:0.0, roughness:0.9});
+
+  [steel, legMat, rubber, rubberBase].forEach(function(m){ m.color.convertSRGBToLinear(); });
+
+  function roundedRect(w, d, r){
+    var s = new THREE.Shape(), x = -w/2, y = -d/2;
+    s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r);
+    s.lineTo(x+w, y+d-r); s.quadraticCurveTo(x+w, y+d, x+w-r, y+d);
+    s.lineTo(x+r, y+d); s.quadraticCurveTo(x, y+d, x, y+d-r);
+    s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y);
+    return s;
+  }
+  function slab(shape, h, mat, bevel){
+    var g = new THREE.ExtrudeGeometry(shape, {depth:h, bevelEnabled:!!bevel, bevelThickness:bevel||0, bevelSize:bevel||0, bevelSegments:3, curveSegments:24});
+    g.rotateX(-Math.PI/2);  // extrude upwards
+    var m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+  }
+
+  // ---------- parts (mm). Heights from floor: flange 0-12, rubber 12-66, plate 66-80, collar 80-112, leg above.
+  var parts = [];
+  function addPart(obj, info){ obj.userData.info = info; obj.userData.home = obj.position.y; scene.add(obj); parts.push(obj); return obj; }
+
+  // base flange: lozenge with 2 anchor holes
+  var fl = roundedRect(200, 100, 44);
+  [-76, 76].forEach(function(cx){ var h = new THREE.Path(); h.absarc(cx, 0, 8, 0, Math.PI*2, true); fl.holes.push(h); });
+  var flange = slab(fl, 10, rubberBase, 2); flange.rotation.y = Math.PI/4;
+  addPart(flange, {name:'Base flange', desc:'Black rubber base that sits on the floor. Two anchor holes for floor bolts.', color:'#1E2124', lift:0});
+
+  // rubber body: slightly tapered cylinder
+  var bodyG = new THREE.CylinderGeometry(38, 44, 54, 48, 1);
+  var body = new THREE.Mesh(bodyG, rubber); body.position.y = 12 + 27; body.castShadow = body.receiveShadow = true;
+  addPart(body, {name:'Rubber mount', desc:'Cylindrical rubber body that carries the load and damps vibration.', color:'#26292D', lift:40});
+
+  // steel base plate
+  var plate = slab(roundedRect(140, 140, 16), 12, steel, 1.5); plate.position.y = 66;
+  addPart(plate, {name:'Steel base plate', desc:'Square plate fixed to the bottom of the leg. Rests on the rubber mount.', color:'#B9C0C7', lift:90});
+
+  // collar + leg stub (square tube)
+  var collar = new THREE.Mesh(new THREE.BoxGeometry(64, 32, 64), steel); collar.position.y = 80 + 16; collar.castShadow = collar.receiveShadow = true;
+  addPart(collar, {name:'Collar on leg', desc:'Short square sleeve joining the leg to the base plate.', color:'#A9B0B8', lift:125});
+
+  var legOuter = slab(roundedRect(50, 50, 3), 230, legMat); legOuter.position.y = 112;
+  var legHole = new THREE.Mesh(new THREE.BoxGeometry(40, 2, 40), new THREE.MeshStandardMaterial({color:0x3a3f45, roughness:1}));
+  legHole.position.y = 230 + 0.6; legOuter.add(legHole);
+  addPart(legOuter, {name:'Stand leg (cut away)', desc:'Bottom of one of the 4 stand legs, shown short so the mount is clear.', color:'#A9B0B8', lift:160});
+
+  // ---------- part list UI
+  var list = document.getElementById('parts');
+  var selected = null;
+  parts.slice().reverse().forEach(function(p){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-pressed','false');
+    b.innerHTML = '<span class="sw" style="background:'+p.userData.info.color+'"></span><span><b>'+p.userData.info.name+'</b><span class="d">'+p.userData.info.desc+'</span></span>';
+    b.addEventListener('click', function(){ select(selected === p ? null : p); });
+    p.userData.btn = b; li.appendChild(b); list.appendChild(li);
+  });
+
+  function setFocus(mesh, on){
+    mesh.traverse(function(o){ if (!o.material) return;
+      if (!o.userData.base) o.userData.base = o.material;
+      if (on === null){ o.material = o.userData.base; return; }
+      var m = o.userData.base.clone();
+      if (on){ m.emissive = new THREE.Color(0xC8202B); m.emissiveIntensity = 0.35; }
+      else { m.transparent = true; m.opacity = 0.22; m.depthWrite = false; }
+      o.material = m; });
+  }
+  function select(p){
+    selected = p;
+    parts.forEach(function(q){ setFocus(q, p ? (q === p) : null); q.userData.btn.setAttribute('aria-pressed', String(q === p)); });
+  }
+
+  // tap a part in the 3D view
+  var ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), down = null;
+  canvas.addEventListener('pointerdown', function(e){ down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', function(e){
+    if (!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 5) return;
+    var r = canvas.getBoundingClientRect();
+    ptr.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ptr, camera);
+    var hit = ray.intersectObjects(parts, true)[0];
+    if (!hit) { select(null); return; }
+    var o = hit.object; while (o && parts.indexOf(o) < 0) o = o.parent;
+    select(o === selected ? null : o);
+  });
+
+  // ---------- explode
+  var exploded = false, t = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var exBtn = document.getElementById('explode');
+  exBtn.addEventListener('click', function(){ exploded = !exploded; exBtn.setAttribute('aria-pressed', String(exploded)); exBtn.textContent = exploded ? 'Assemble parts' : 'Separate parts'; if (reduce) t = exploded ? 1 : 0; });
+
+  var HOME = new THREE.Vector3(430, 320, 500);
+  function resetView(){ camera.position.copy(HOME); if (controls){ controls.target.set(0,95,0); controls.update(); } else camera.lookAt(0,95,0); }
+  document.getElementById('reset').addEventListener('click', resetView);
+  resetView();
+
+  function resize(){
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.floor(w*renderer.getPixelRatio()) || canvas.height !== Math.floor(h*renderer.getPixelRatio())){
+      renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    }
+  }
+  function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+  function frame(){
+    resize();
+    var goal = exploded ? 1 : 0;
+    if (!reduce) t += (goal - t) * 0.0 + Math.sign(goal - t) * Math.min(Math.abs(goal - t), 0.04);
+    var k = ease(t);
+    parts.forEach(function(p){ p.position.y = p.userData.home + p.userData.info.lift * k; });
+    if (controls) controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
