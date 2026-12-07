@@ -749,6 +749,12 @@ a.wk-row:hover .wk-track i{background:var(--cobalt)}
 .out b,.show-txt .out b,section .out b{text-transform:none;letter-spacing:0;font-size:var(--fs-meta);color:var(--ink);font-weight:700}
 .biz .out,.dark .out{background:rgba(255,255,255,.06)}
 .show-txt .pts{margin-top:1rem}
+
+/* v23 dashboard shots */
+.dash-how{margin-top:clamp(1.5rem,3vw,2.25rem)}
+#p-dash .view{aspect-ratio:1017/568;background:#fff}
+#p-dash .view img{object-fit:contain;object-position:center top}
+#p-dash .thumbs{grid-template-columns:repeat(3,1fr)}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -952,37 +958,28 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <!-- DASH -->
   <article class="show flip" id="p-dash">
     <div class="show-vis" data-clip>
-      <div class="stage dash2">
-        <div class="d-before">
-          <span class="d-tag bad">Before</span>
-          <div class="mini-sheet">
-            <div class="ms-row ms-h"><span>Country</span> <span>Revenue</span> <span>Units</span></div>
-            <div class="ms-row"><span>Country A</span> <span class="ref">#REF!</span> <span class="ref">#REF!</span></div>
-            <div class="ms-row"><span>Country B</span> <span class="ref">#REF!</span> <span>···</span></div>
-            <div class="ms-row"><span>Country C</span> <span>···</span> <span class="ref">#REF!</span></div>
-            <div class="ms-row"><span>Total</span> <span class="ref">#REF!</span> <span class="ref">#REF!</span></div>
+      <div class="shots" data-shots>
+        <div class="browser">
+          <div class="bar"><i></i> <i></i> <i></i> <span>Excel · Sales Performance Dashboard</span></div>
+          <div class="view" role="button" tabindex="0" aria-label="Enlarge screenshot">
+            <img decoding="async" class="on" src="dash-real-1.webp" alt="Rebuilt sales dashboard: summary cards and monthly orders won versus revenue invoiced, figures blurred" loading="lazy">
+            <img decoding="async" src="dash-real-2.webp" alt="Cumulative orders won versus revenue invoiced, figures blurred" loading="lazy">
+            <img decoding="async" src="dash-real-3.webp" alt="Won orders, booking and invoiced revenue by year, figures blurred" loading="lazy">
           </div>
-          <p>Summary formulas pointed at pivot rows. Filter a country out, and they broke.</p>
         </div>
-        <div class="d-arrow" aria-hidden="true">→</div>
-        <div class="d-after">
-          <span class="d-tag good">After</span>
-          <div class="wf">
-            <div class="wf-slicer"><b>Slicer</b> <i class="on">Year</i> <i>Country</i></div>
-            <div class="wf-kpis"><i></i> <i></i> <i></i></div>
-            <div class="wf-charts"><div class="wf-bars"><i style="--h:70%"></i> <i style="--h:45%"></i> <i style="--h:85%"></i> <i style="--h:30%"></i> <i style="--h:55%"></i></div> <div class="wf-donut"></div></div>
-            <div class="wf-legend"><span>Revenue pivot</span> <span>Units pivot</span></div>
-          </div>
-          <p>Two pivot tables, one shared slicer, summary cards and charts on one page.</p>
+        <div class="thumbs">
+          <button type="button" class="thumb on" data-i="0" aria-label="Show Overview"><img decoding="async" src="dash-real-1.webp" alt="" loading="lazy"> <span>Overview</span></button>
+          <button type="button" class="thumb" data-i="1" aria-label="Show Cumulative"><img decoding="async" src="dash-real-2.webp" alt="" loading="lazy"> <span>Cumulative</span></button>
+          <button type="button" class="thumb" data-i="2" aria-label="Show By year"><img decoding="async" src="dash-real-3.webp" alt="" loading="lazy"> <span>By year</span></button>
         </div>
       </div>
-      <p class="cap">Illustration of the rebuild. No real figures are shown.</p>
+      <p class="cap">Screenshots of the rebuilt dashboard. All figures are blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
       <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
       <h3>Sales Dashboard</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>The team's sales summary broke with #REF! errors whenever a filter changed.</dd></div> <div><dt>Solution</dt> <dd>Rebuilt it around two pivot tables and one shared slicer.</dd></div> </dl>
-      <div class="out"><b>Outcome</b> Revenue and units now filter by year and country from one place, without errors. The real figures are confidential, so the visual is an illustration.</div>
+      <div class="out"><b>Outcome</b> Revenue and units now filter by year and country from one place, without errors. The screenshots show the real dashboard with every figure blurred.</div>
       <div class="stack"><span>Excel</span> <span>PivotTables</span> <span>Slicers</span></div>
     </div>
   </article>
