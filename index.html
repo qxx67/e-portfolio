@@ -781,6 +781,16 @@ a.wk-row:hover .wk-track i{background:var(--cobalt)}
 .more summary::before{content:"+";display:inline-grid;place-items:center;width:1.2rem;height:1.2rem;border:1px solid var(--ink);border-radius:50%;font-size:.85rem;line-height:1;transition:transform .25s}
 .more[open] summary::before{content:"–"}
 .more .pts{margin-top:.75rem}
+
+/* v26 declutter + 3D tabs */
+.pnum em{font-style:normal;font-family:var(--bd);font-weight:500;font-size:var(--fs-meta);color:var(--mute);margin-left:.6rem}
+.m3d-tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);background:#fff}
+.m3d-tabs button{font:inherit;font-size:var(--fs-meta);font-weight:600;color:var(--mute);background:none;border:0;padding:.7rem 1rem;cursor:pointer;box-shadow:inset 0 -2px 0 transparent;transition:color .2s,box-shadow .2s}
+.m3d-tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.m3d-tabs button:hover{color:var(--ink)}
+.m3d-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:700px){.frame3d{aspect-ratio:4/3}.m3d-tabs button{flex:1;padding:.65rem .5rem}}
+.out b,.show-txt .out b,section .out b{display:table;margin-bottom:.55rem}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -921,7 +931,6 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
 <section class="sec" id="work">
   <div class="sec-head st-head">
     <div>
-      <img decoding="async" src="qx-st-logo-dark.png" alt="ST Engineering" class="st-logo">
       <h2 class="sec-title"><span class="line-mask"><span>My work at</span></span> <span class="line-mask"><span>ST Engineering.</span></span></h2>
     </div>
     <p class="sec-note">Six projects in the order I built them. Week 1 began on 7 Sep 2026. Confidential data is blurred or replaced with samples.</p>
@@ -974,8 +983,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">The real dashboard, with customer details blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 1–4</span>
-      <span class="pnum" aria-hidden="true">01<i>/06</i></span> <h3>Sales Order Automation</h3>
+            <span class="pnum">01<i>/06</i> <em>Weeks 1–4</em></span> <h3>Sales Order Automation</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>Sales and delivery orders came in as PDFs in two layouts, and each one was typed into the SO list by hand.</dd></div> <div><dt>What I built</dt> <dd>A Python pipeline that pulls PDFs from SharePoint, reads both layouts and matches each delivery order to its sales order. Handles revisions, cancellations and duplicates; flags overdue servicing.</dd></div></dl>
       <div class="out"><b>Outcome</b> Passed all 15 test cases. It refreshes on a schedule from the team's work laptop.</div>
       <div class="stack"><span>Python</span> <span>pdfplumber</span> <span>openpyxl</span> <span>Power Automate</span> <span>Flask</span></div>
@@ -1002,8 +1010,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">The rebuilt dashboard, with every figure blurred.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
-      <span class="pnum" aria-hidden="true">02<i>/06</i></span> <h3>Sales Dashboard</h3>
+            <span class="pnum">02<i>/06</i> <em>Week 2</em></span> <h3>Sales Dashboard</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>The sales summary broke with #REF! errors whenever a filter changed.</dd></div> <div><dt>What I built</dt> <dd>Rebuilt it around two pivot tables and one shared slicer.</dd></div></dl>
       <div class="out"><b>Outcome</b> Revenue and units filter by year and country from one place, with no errors.</div>
       <div class="stack"><span>Excel</span> <span>PivotTables</span> <span>Slicers</span></div>
@@ -1036,8 +1043,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">Sample data. The real accounts are confidential.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Week 2</span>
-      <span class="pnum" aria-hidden="true">03<i>/06</i></span> <h3>Account Hierarchy Builder</h3>
+            <span class="pnum">03<i>/06</i> <em>Week 2</em></span> <h3>Account Hierarchy Builder</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>160+ Excel exports, one per customer account. Checking an account meant opening files one by one.</dd></div> <div><dt>What I built</dt> <dd>A Python script that merges the exports and links every user and device to its group and account.</dd></div></dl>
       <div class="out"><b>Outcome</b> One workbook instead of 160+ files.</div>
       <div class="stack"><span>Python</span> <span>openpyxl</span> <span>Excel</span></div>
@@ -1074,8 +1080,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">The live site. Admin entries are samples.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 5–12</span>
-      <span class="pnum" aria-hidden="true">04<i>/06</i></span> <h3>Airbitat Support Form</h3>
+            <span class="pnum">04<i>/06</i> <em>Weeks 5–12</em></span> <h3>Airbitat Support Form</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>Customers troubleshot from a hard-to-follow Excel sheet, and the service team couldn't see what they had tried.</dd></div> <div><dt>What I built</dt> <dd>A troubleshooting website, from requirements to handover. Customers work through the checks; unresolved cases reach the team with photos and a log of each step.</dd></div></dl>
       <div class="out"><b>Outcome</b> 13 issue categories, an admin page and a staff Service Steps page in English, Chinese and Tamil. Live on Render and with the service team for testing before customer release.</div>
       <div class="stack"><span>HTML/CSS/JS</span> <span>Render</span> <span>Cloudinary</span> <span>Apps Script</span></div>
@@ -1086,7 +1091,11 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
   <article class="show" id="p-man">
     <div class="show-vis" data-clip>
       <div class="browser">
-        <div class="bar"><i></i> <i></i> <i></i> <span>Urban Cooler 3D model</span></div>
+        <div class="bar"><i></i> <i></i> <i></i> <span>Urban Cooler 3D models</span></div>
+        <div class="m3d-tabs" role="tablist" aria-label="Choose a 3D model">
+          <button type="button" role="tab" aria-selected="true" data-src="cooler-3d.html" data-title="Interactive 3D model of the Urban Cooler">Whole cooler</button>
+          <button type="button" role="tab" aria-selected="false" data-src="pad-3d.html" data-title="Interactive 3D model of the rubber pad mount">Rubber pad mount</button>
+        </div>
         <div class="frame3d">
           <iframe src="cooler-3d.html" title="Interactive 3D model of the Urban Cooler" loading="lazy"></iframe>
           <button type="button" class="shield">Click to explore the 3D model</button>
@@ -1100,11 +1109,10 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <figure data-lb="man" class="doc"><img decoding="async" src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
         <figure data-lb="man" class="doc"><img decoding="async" src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
       </div>
-      <p class="cap">Live 3D model. Drag to rotate; the buttons show the lifting rig and separate the parts.</p>
+      <p class="cap">Live 3D models. Drag to rotate; the buttons separate the parts.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Weeks 11–12</span>
-      <span class="pnum" aria-hidden="true">05<i>/06</i></span> <h3>Guides and 3D Model</h3>
+            <span class="pnum">05<i>/06</i> <em>Weeks 11–12</em></span> <h3>Guides and 3D Model</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>Installation and servicing guidance was spread across training slides and manufacturer sheets.</dd></div> <div><dt>What I built</dt> <dd>Four illustrated guides (19 pages), drawn from a 3D model of the cooler I built and checked against CAD drawings and site photos.</dd></div></dl>
       <details class="more"><summary>What each guide covers</summary> <ul class="pts">
         <li><b>Hoisting</b> Lifting steps A–G with key data and indicative lifting points</li>
@@ -1154,8 +1162,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
       <p class="cap">My tools, with placeholder names, amounts and quotation numbers.</p>
     </div>
     <div class="show-txt" data-reveal>
-      <span class="yr">Internship<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>Customer service<span class="meta-sep" aria-hidden="true"></span> <span class="vh"> · </span>From week 13</span>
-      <span class="pnum" aria-hidden="true">06<i>/06</i></span> <h3>Quotation Tools</h3>
+            <span class="pnum">06<i>/06</i> <em>From week 13</em></span> <h3>Quotation Tools</h3>
       <dl class="case"><div><dt>Problem</dt> <dd>From week 13 I took over quotations, purchase orders and enquiries, learning the process from handwritten SOP notes.</dd></div> <div><dt>What I built</dt> <dd>Four tools for the workflow:</dd></div></dl>
       <ul class="pts">
         <li><b>Process map</b> Six steps from quotation to job planner, each with an owner</li>
@@ -1402,6 +1409,7 @@ document.querySelectorAll('[data-shots]').forEach(box=>{
 });
 
 /* 3D model: click to interact so page scrolling isn't captured */
+document.querySelectorAll('.m3d-tabs').forEach(t=>{const fr=t.parentElement.querySelector('.frame3d iframe');t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true')return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));fr.src=b.dataset.src;fr.title=b.dataset.title;}));});
 document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').addEventListener('click',()=>{f.classList.add('live');f.querySelector('iframe').focus();});});
 /* SO demo */
 const demo=document.getElementById('diag-so');
