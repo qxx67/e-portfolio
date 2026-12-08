@@ -65,6 +65,14 @@ li span{display:block;color:var(--muted);font-size:14px}
 .embed .hint{display:none}
 @media (max-width:1000px){.embed .dims{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}.embed .dims div{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 2px;display:flex;gap:6px;align-items:baseline}.embed .dims b{display:inline;font-size:15px}.embed .dims span{font-size:13px}}
 @media (max-width:600px){.embed .seg,.embed #reset{display:none}}
+/* embed: model only */
+.embed .wrap{grid-template-columns:1fr!important;height:100%!important}
+.embed .stage{height:100%!important;min-height:0}
+.embed aside{display:none!important}
+.embed .seg,.embed #reset{display:none}
+.embed .tools{left:auto;right:14px;top:14px;justify-content:flex-end}
+.embed .tools button{font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.92)}
+.embed .tools button[aria-pressed="true"]{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>

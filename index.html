@@ -811,6 +811,28 @@ a.wk-row:hover .wk-track i{background:var(--cobalt)}
 @media(max-width:370px){#diag-so .sheet{font-size:.62rem}#diag-so .sheet th,#diag-so .sheet td{padding:.45rem .25rem}}
 @media(min-width:601px) and (max-width:1399px){#diag-so .letter{transform:rotate(-1.2deg);margin-left:.5rem}#diag-so .sheet{position:relative;margin:-2.25rem 0 0 clamp(2rem,6vw,4.5rem)}}
 #p-man .strip6{margin-top:clamp(1rem,2vw,1.5rem)}
+
+/* v31 standalone 3D showcase */
+.product3d{margin:clamp(3rem,7vw,6rem) 0;padding:clamp(1.5rem,3vw,2.5rem);background:#EEF0F3;border-radius:var(--rad)}
+.p3-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(1rem,2vw,1.5rem)}
+.p3-title{font-family:var(--dp);font-size:clamp(2.1rem,3.4vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 .6rem}
+.p3-sub{margin:0;max-width:44ch;font-size:var(--fs-body);color:var(--mute);line-height:1.55}
+.product3d .m3d-tabs{background:none;border:0;gap:.4rem}
+.product3d .m3d-tabs button{border:1px solid var(--ink);border-radius:999px;padding:.55rem 1.1rem;box-shadow:none;color:var(--ink);background:transparent}
+.product3d .m3d-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.product3d .m3d-tabs button:hover{background:rgba(17,20,24,.06)}
+.product3d .m3d-tabs button[aria-selected="true"]:hover{background:var(--ink)}
+.p3-stage{aspect-ratio:auto;width:100%;height:clamp(360px,42vw,640px);border-radius:var(--rad-sm);overflow:hidden;background:#EEF0F3}
+.p3-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-top:clamp(1rem,2vw,1.5rem)}
+.p3-specs{display:flex;gap:clamp(1.5rem,4vw,3.5rem);margin:0;flex-wrap:wrap}
+.p3-specs div{display:flex;flex-direction:column;gap:.15rem}
+.p3-specs dt{font-size:var(--fs-meta);color:var(--mute)}
+.p3-specs dd{margin:0;font-family:var(--dp);font-size:clamp(1.15rem,1.6vw,1.4rem);font-weight:600;letter-spacing:-.01em}
+.p3-open{font-weight:600;font-size:var(--fs-meta);color:var(--ink);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.p3-open:hover{background-size:0 1px;background-position:100% 100%;transition:background-size .3s}
+@media(max-width:700px){.p3-stage{height:min(115vw,520px)}.product3d{padding:1.25rem 1rem}.product3d .m3d-tabs{width:100%}.product3d .m3d-tabs button{flex:1}}
+#p-man .strip6{margin-top:0;grid-template-columns:repeat(3,1fr);gap:.75rem}
+@media(max-width:700px){.product3d .m3d-tabs button{white-space:nowrap;font-size:.875rem;padding:.55rem .6rem}.p3-specs{gap:1rem 1.75rem}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -1108,19 +1130,32 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
     </div>
   </article>
   <!-- GUIDES + 3D -->
+  <section class="product3d" id="model3d" aria-labelledby="p3-title" data-reveal>
+    <div class="p3-head">
+      <div>
+        <h3 class="p3-title" id="p3-title">Urban Cooler, in 3D.</h3>
+        <p class="p3-sub">The model behind the guides, built in three.js and checked against CAD drawings and site photos.</p>
+      </div>
+      <div class="m3d-tabs" role="tablist" aria-label="Choose a 3D model">
+        <button type="button" role="tab" aria-selected="true" data-src="cooler-3d.html?v=31&embed=1" data-title="Interactive 3D model of the Urban Cooler">Whole cooler</button>
+        <button type="button" role="tab" aria-selected="false" data-src="pad-3d.html?v=31&embed=1" data-title="Interactive 3D model of the rubber pad mount">Rubber pad mount</button>
+      </div>
+    </div>
+    <div class="frame3d p3-stage">
+      <iframe src="cooler-3d.html?v=31&embed=1" title="Interactive 3D model of the Urban Cooler" loading="lazy"></iframe>
+      <button type="button" class="shield">Click to explore the 3D model</button>
+    </div>
+    <div class="p3-foot">
+      <dl class="p3-specs">
+        <div><dt>Height</dt> <dd>2460 mm on castors</dd></div>
+        <div><dt>Footprint</dt> <dd>1320 × 1320 mm</dd></div>
+        <div><dt>Dry weight</dt> <dd>380 kg</dd></div>
+      </dl>
+      <a class="p3-open" href="cooler-3d.html" target="_blank" rel="noopener">Open the full model with parts list</a>
+    </div>
+  </section>
   <article class="show" id="p-man">
     <div class="show-vis" data-clip>
-      <div class="browser">
-        <div class="bar"><i></i> <i></i> <i></i> <span>Urban Cooler 3D models</span></div>
-        <div class="m3d-tabs" role="tablist" aria-label="Choose a 3D model">
-          <button type="button" role="tab" aria-selected="true" data-src="cooler-3d.html?v=29&embed=1" data-title="Interactive 3D model of the Urban Cooler">Whole cooler</button>
-          <button type="button" role="tab" aria-selected="false" data-src="pad-3d.html?v=29&embed=1" data-title="Interactive 3D model of the rubber pad mount">Rubber pad mount</button>
-        </div>
-        <div class="frame3d">
-          <iframe src="cooler-3d.html?v=29&embed=1" title="Interactive 3D model of the Urban Cooler" loading="lazy"></iframe>
-          <button type="button" class="shield">Click to explore the 3D model</button>
-        </div>
-      </div>
       <div class="strip6">
         <figure data-lb="man"><img decoding="async" src="m3d-rig.webp" alt="3D model with the lifting rig shown" loading="lazy"> <figcaption>Lifting rig</figcaption></figure>
         <figure data-lb="man"><img decoding="async" src="m3d-parts.webp" alt="3D model with the parts separated" loading="lazy"> <figcaption>Parts separated</figcaption></figure>
@@ -1129,7 +1164,7 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.ge
         <figure data-lb="man" class="doc"><img decoding="async" src="man-service.webp" alt="Urban Cooler Major Servicing Manual, first page" loading="lazy"> <figcaption>Major servicing</figcaption></figure>
         <figure data-lb="man" class="doc"><img decoding="async" src="man-parts.webp" alt="Urban Cooler Part Replacement Manual, first page" loading="lazy"> <figcaption>Part replacement</figcaption></figure>
       </div>
-      <p class="cap">Live 3D models. Drag to rotate; the buttons separate the parts.</p>
+      <p class="cap">Renders from my 3D model, and the first page of each guide. Click to enlarge.</p>
     </div>
     <div class="show-txt" data-reveal>
             <span class="pnum">05<i>/06</i> <em>Weeks 11–12</em></span> <h3>Guides and 3D Model</h3>
@@ -1429,7 +1464,7 @@ document.querySelectorAll('[data-shots]').forEach(box=>{
 });
 
 /* 3D model: click to interact so page scrolling isn't captured */
-document.querySelectorAll('.m3d-tabs').forEach(t=>{const fr=t.parentElement.querySelector('.frame3d iframe');t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true')return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));fr.src=b.dataset.src;fr.title=b.dataset.title;}));});
+document.querySelectorAll('.m3d-tabs').forEach(t=>{const box=t.closest('.product3d')||t.parentElement;const fr=box.querySelector('.frame3d iframe');const op=box.querySelector('.p3-open');t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true')return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));fr.src=b.dataset.src;fr.title=b.dataset.title;if(op)op.href=b.dataset.src.split('?')[0];}));});
 document.querySelectorAll('.frame3d').forEach(f=>{f.querySelector('.shield').addEventListener('click',()=>{f.classList.add('live');f.querySelector('iframe').focus();});});
 /* SO demo */
 const demo=document.getElementById('diag-so');

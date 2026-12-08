@@ -11,6 +11,14 @@
 .embed li{padding:8px 2px}
 .embed li b{font-weight:600;font-size:15px}
 .embed .hint{display:none}
+/* embed: model only */
+.embed .wrap{grid-template-columns:1fr!important;height:100%!important}
+.embed .stage{height:100%!important;min-height:0}
+.embed aside{display:none!important}
+.embed .seg,.embed #reset{display:none}
+.embed .tools{left:auto;right:14px;top:14px;justify-content:flex-end}
+.embed .tools button{font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.92)}
+.embed .tools button[aria-pressed="true"]{background:var(--ink);color:#fff}
 </style>
 <style>
 :root{
